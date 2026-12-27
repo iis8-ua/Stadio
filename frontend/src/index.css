@@ -28,21 +28,12 @@
 
 body {
   margin: 0;
-  min-height: 100svh;
   font-family: var(--font-sans);
-  background-color: var(--color-stadio-white);
-  color: var(--color-stadio-black);
-}
-
-.dark body {
-  background-color: var(--color-stadio-black);
-  color: var(--color-stadio-white);
 }
 
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
-
 .scrollbar-none {
   -ms-overflow-style: none;
   scrollbar-width: none;

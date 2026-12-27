@@ -3,8 +3,7 @@ import { useTheme } from '../../hooks/useTheme'
 import { Button } from '../ui/Button'
 
 export function ThemeToggle() {
-  const { theme, toggleTheme } = useTheme()
-  const isDark = theme === 'dark'
+  const { isDark, toggleTheme } = useTheme()
   const label = isDark ? 'Activar modo claro' : 'Activar modo oscuro'
 
   return (

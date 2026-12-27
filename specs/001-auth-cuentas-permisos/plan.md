@@ -174,6 +174,7 @@ frontend/
 │   │   ├── ToggleSwitch.tsx
 │   │   ├── Avatar.tsx
 │   │   ├── AvatarUpload.tsx
+│   │   ├── Sidebar.tsx
 │   │   ├── ProfileView.tsx
 │   │   ├── ProfileMenu.tsx
 │   │   ├── ProfilePreferencesCard.tsx
@@ -208,6 +209,14 @@ docs/
 ```
 
 **Structure Decision**: Se mantiene el monorepo de la fundación. El backend incorpora controladores finos, Form Requests, Resources, Policies/Gates y servicios de dominio bajo `app/Services/Auth`; los modelos Eloquent se limitan a datos, relaciones, casts y scopes. El frontend sustituye la base mínima de la fundación por los componentes, hooks, layouts y páginas reales de `mockup/v4` en las áreas de autenticación, perfil, seguridad 2FA y roles/permisos, con una capa API centralizada y hooks de estado propios; los módulos de otras specs se incorporarán después manteniendo la misma estructura del mockup.
+
+## Implementation Phases
+
+1. **Fase 0 — Contrato 2FA primero**: ampliar `docs/api/openapi.yaml` con `TwoFactorChallenge`, `TwoFactorVerifyRequest`, `/auth/2fa/verify` y `TooManyRequests`; validar con `npm --prefix frontend run api:lint`, regenerar tipos con `api:types` y comprobar deriva con `api:check`. Ninguna implementación 2FA empieza antes de esta fase.
+2. **Fase 1 — Portado fiel de la base compartida de `mockup/v4`** (primera fase de implementación frontend, antes de conectar flujos de negocio de autenticación): copiar literalmente `mockup/v4/src/index.css` (tokens, Inter, modo oscuro, foco visible, movimiento reducido) y portar los componentes, hooks y layouts compartidos reales del mockup —`Logo`, `Button`, `Card`, `Input`, `Badge`, `ToggleSwitch`, `Modal`, `Confirmation`, `ToastProvider`/`useToast`, `useTheme`, `Avatar`, `AvatarUpload`, `Sidebar`, `LayoutShell` y layouts de portal necesarios, `ProfileView`, `ProfileMenu`, `ProfilePreferencesCard`, `SecuritySettings`, `RolesPermissions`— manteniendo markup, clases Tailwind, textos, estados y comportamiento. Portar las páginas exactas de login, recuperación/activación, perfil por rol, seguridad 2FA y roles/permisos con su estructura visual; retirar la `FoundationHomePage` como pantalla pública. En esta fase no se importan `mockup/v4/src/data/*` ni stores locales de dominio ni se conservan accesos demo; los datos se obtienen desde la capa API (se permiten fixtures de test solo en tests, nunca en la aplicación).
+3. **Fase 2 — Backend de cuentas, sesión, 2FA y permisos**: migraciones y modelos (`users`, `user_profiles`, `role_permissions`, `account_action_tokens`, `two_factor_challenges`, `account_emails`, `audit_logs`), `RolePermissionSeeder`, servicios `AuthService`, `AccountService`, `PermissionService`, `TwoFactorService`, `PasswordResetService`, `EmailVerificationService`, `SessionService`, `AuditService`, Form Requests/Resources/Policies, middleware de inactividad y cuentas activas, notificaciones encoladas, endpoints `Auth`/`/me`/`/settings/roles` y pruebas PHPUnit.
+4. **Fase 3 — Conexión frontend-backend y flujos completos**: servicios `frontend/src/api/{auth,profile,roles}.ts`, `AuthProvider` basado en `GET /me`, guardas `RequireRole`/`RequireProfile`, login real sin atajos demo, recuperación/activación/verificación, 2FA en dos pasos, perfil/avatar/preferencias/contraseña, cambio de perfil activo y matriz de roles/permisos; eliminar por completo datos mock y almacenes locales de dominio; pruebas Vitest/Testing Library y contraste con `mockup/v4` (claro/oscuro, 390–1440, estados, textos y modales).
+5. **Fase 4 — Calidad, paridad y cierre**: ejecutar `./scripts/quality.sh`, pruebas negativas (401/403/419/422/429, 2FA, tokens caducados/revocados, permisos críticos), auditoría de ausencia de imports mock/demo/localStorage de dominio y comentarios, revisión de `contracts/ui-parity.md` y validación de `quickstart.md`. Cada tarea de todas las fases se detiene para revisión y commit del usuario (constitución v1.4.0).
 
 ## Design Notes
 

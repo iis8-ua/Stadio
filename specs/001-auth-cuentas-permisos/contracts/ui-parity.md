@@ -1,6 +1,6 @@
 # Contrato de paridad con `mockup/v4`
 
-`mockup/v4` es la referencia visual y funcional obligatoria del frontend web (constitución IX). En esta spec se portan exactamente las piezas de autenticación, perfil, seguridad 2FA y roles/permisos, sustituyendo datos mock y stores locales por API real. No se rediseñan componentes ni se cambian textos/estados visuales.
+`mockup/v4` es la referencia visual y funcional obligatoria del frontend web (constitución IX). En esta spec se portan exactamente las piezas de autenticación, perfil, seguridad 2FA y roles/permisos, sustituyendo datos mock y stores locales por API real. No se rediseñan componentes ni se cambian textos/estados visuales. La **Fase 1 del plan** ejecuta primero el portado literal de la base compartida (`index.css`, componentes, hooks, Sidebar y layouts) y de las páginas exactas, antes de conectar los flujos de negocio.
 
 ## Archivos del mockup a portar y adaptar
 
@@ -13,6 +13,7 @@
 | `hooks/ToastProvider.tsx`, `hooks/useToast.ts` | iguales | Igual; proveedor en `main.tsx`. |
 | `hooks/useTheme.ts` | `hooks/useTheme.ts` | Igual; mantiene `localStorage` solo para preferencia visual de tema. |
 | `components/Avatar.tsx`, `AvatarUpload.tsx` | iguales | `AvatarUpload` deja de guardar data URL: envía `file` a `POST /me/avatar` y muestra error de backend; `DELETE /me/avatar` al quitar. |
+| `components/Sidebar.tsx` | `components/Sidebar.tsx` | Portado exacto; navegación filtrada por rol/perfil/permisos de la API; las entradas de módulos de otras specs se incorporan en sus specs sin alterar el diseño. |
 | `components/ProfileView.tsx`, `ProfileMenu.tsx`, `ProfilePreferencesCard.tsx`, `ProfileAvatar.tsx` | iguales | Datos desde `GET /me`; preferencias desde `GET/PATCH /me/preferences`; avatar desde `avatarUrl`; menú con logout API. |
 | `features/auth/authContext.ts`, `AuthProvider.tsx`, `RequireRole.tsx`, `RequireProfile.tsx` | `features/auth/...` | `AuthProvider` hidrata con `GET /me`, expone rol/perfiles/perfil activo/permisos desde API; login/logout/cambio de perfil llaman a la API; sin `localStorage` de rol/perfil/ids; guardas mantienen lógica y redirecciones del mockup. |
 | `pages/LoginPage.tsx` | `pages/LoginPage.tsx` | Conservar layout, tarjeta, campos, modal de recuperación, modal 2FA, selector de perfiles y textos. Eliminar listas de usuarios demo/atajos de acceso e imports de `data/*`; login real, recuperación real, paso 2FA real y selector de perfil con datos de `AuthSession`. |

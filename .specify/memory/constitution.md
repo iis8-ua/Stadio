@@ -108,11 +108,11 @@ El proyecto es de desarrollo individual. Se mantiene un Git Flow simplificado:
 - Todos los commits MUST ser Conventional Commits antes de integrar.
 - Los cambios de una feature se agrupan en commits atómicos y trazables.
 
-### Implementación de specs: una tarea, un commit
+### Implementación de specs: parada por tarea
 
-Al implementar una spec con `/speckit.implement`, el agente MUST completar **cada** tarea del listado de tareas en orden, resumir brevemente lo hecho, crear el commit atómico correspondiente con Conventional Commits sin alcance (`tipo: descripción`) y continuar automáticamente con la siguiente tarea sin esperar revisión intermedia. Ninguna tarea se da por completada hasta que su commit existe y las comprobaciones aplicables pasan.
+Al implementar una spec con `/speckit.implement`, el agente MUST detenerse al completar **cada** tarea del listado de tareas: no encadena tareas sin intervención ni crea commits por su cuenta. Tras terminar una tarea, MUST resumir lo hecho y esperar a que el usuario la revise y realice el commit correspondiente antes de continuar con la siguiente. Ninguna tarea se da por completada hasta que el usuario la ha revisado y commiteado.
 
-**Rationale**: mantiene commits atómicos y trazables por tarea, conserva el historial Conventional Commits y permite avanzar sin bloqueos de revisión intermedia.
+**Rationale**: permite revisar y commitear cada incremento por separado, mantiene commits atómicos y trazables y da control real sobre el avance.
 
 ## Gobernanza
 
@@ -122,4 +122,4 @@ Las enmiendas se proponen mediante un cambio documentado, quedan registradas en 
 
 Versionado: MAYOR si se elimina o redefine un principio; MENOR si se añade un principio o se amplía de forma material; PARCHE para aclaraciones o correcciones de redacción.
 
-**Version**: 1.3.0 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-27
+**Version**: 1.4.0 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-27

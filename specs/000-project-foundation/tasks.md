@@ -10,7 +10,7 @@ description: "Task list for STADIO project foundation"
 
 **Tests**: La spec exige pruebas base en backend y frontend (FR-024) y validación del contrato OpenAPI (FR-021/FR-022); las tareas de prueba se incluyen por requisito explícito.
 
-**Organization**: Tareas agrupadas por historia de usuario para que cada una sea implementable y verificable de forma independiente. El proyecto es individual: cada tarea se completa, se commitea con Conventional Commits sin alcance y se continúa con la siguiente, según la constitución.
+**Organization**: Tareas agrupadas por historia de usuario para que cada una sea implementable y verificable de forma independiente. El proyecto es individual: cada tarea se completa, se resume y se espera a que el usuario la revise y cree el commit con Conventional Commits sin alcance antes de continuar, según la constitución.
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -209,7 +209,7 @@ Task: "Crear script npm api:check de comprobación de deriva"
 2. Completar Phase 2: Foundational.
 3. Completar Phase 3: User Story 1.
 4. **VALIDAR** con el Independent Test de US1 (`quickstart.md` secciones 2 y 7).
-5. Crear un commit atómico por tarea y continuar con la siguiente (constitución: una tarea, un commit).
+5. Esperar a que el usuario revise y cree el commit de cada tarea antes de continuar (constitución: parada por tarea).
 
 ### Incremental Delivery
 
@@ -223,5 +223,5 @@ Task: "Crear script npm api:check de comprobación de deriva"
 ### Notas
 
 - `[P]` implica archivos distintos y sin dependencia de tareas incompletas.
-- Cada tarea debe commitearse por separado siguiendo Conventional Commits en español de España, sin alcance entre paréntesis.
+- Cada tarea debe revisarse y commitearse por el usuario por separado siguiendo Conventional Commits en español de España, sin alcance entre paréntesis.
 - No se modifica `docs/api/openapi.yaml`, no se crean módulos funcionales ni datos de dominio y no se introducen secretos reales.

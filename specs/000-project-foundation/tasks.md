@@ -10,7 +10,7 @@ description: "Task list for STADIO project foundation"
 
 **Tests**: La spec exige pruebas base en backend y frontend (FR-024) y validación del contrato OpenAPI (FR-021/FR-022); las tareas de prueba se incluyen por requisito explícito.
 
-**Organization**: Tareas agrupadas por historia de usuario para que cada una sea implementable y verificable de forma independiente. El proyecto es individual: cada tarea se revisa y se commitea antes de continuar con la siguiente, según la constitución.
+**Organization**: Tareas agrupadas por historia de usuario para que cada una sea implementable y verificable de forma independiente. El proyecto es individual: cada tarea se completa, se commitea con Conventional Commits sin alcance y se continúa con la siguiente, según la constitución.
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -24,7 +24,7 @@ description: "Task list for STADIO project foundation"
 
 **Purpose**: Crear la estructura raíz y los proyectos iniciales de backend, frontend y móvil con dependencias fijadas.
 
-- [ ] T001 Crear la estructura raíz del monorepo (`backend/`, `frontend/`, `mobile/`, `docker/nginx/`, `docker/mysql/init/`, `scripts/`, `.github/workflows/`) y el `.gitignore` raíz que excluya `.env`, `vendor/`, `node_modules/`, `dist/`, logs, cachés y artefactos de build.
+- [X] T001 Crear la estructura raíz del monorepo (`backend/`, `frontend/`, `mobile/`, `docker/nginx/`, `docker/mysql/init/`, `scripts/`, `.github/workflows/`) y el `.gitignore` raíz que excluya `.env`, `vendor/`, `node_modules/`, `dist/`, logs, cachés y artefactos de build.
 - [ ] T002 [P] Inicializar el proyecto Laravel 13 / PHP 8.3 en `backend/` con versiones fijadas en `backend/composer.json` y `backend/composer.lock`, sin módulos de negocio.
 - [ ] T003 [P] Inicializar el proyecto React 19 + TypeScript + Vite 8 en `frontend/` con Tailwind CSS 4, React Router 7, Recharts, Lucide Icons, oxlint, Vitest 5, Testing Library, `openapi-typescript` y `@redocly/cli` fijados en `frontend/package.json` y `frontend/package-lock.json`.
 - [ ] T004 [P] Inicializar el proyecto Expo + TypeScript en `mobile/` con versiones fijadas en `mobile/package.json` y `mobile/package-lock.json`, usando npm y TypeScript estricto.
@@ -208,8 +208,8 @@ Task: "Crear scripts/check-api-types.sh"
 1. Completar Phase 1: Setup.
 2. Completar Phase 2: Foundational.
 3. Completar Phase 3: User Story 1.
-4. **STOP y VALIDAR** con el Independent Test de US1 (`quickstart.md` secciones 2 y 7).
-5. Revisar y commitear cada tarea antes de continuar (constitución: parada por tarea).
+4. **VALIDAR** con el Independent Test de US1 (`quickstart.md` secciones 2 y 7).
+5. Crear un commit atómico por tarea y continuar con la siguiente (constitución: una tarea, un commit).
 
 ### Incremental Delivery
 
@@ -223,5 +223,5 @@ Task: "Crear scripts/check-api-types.sh"
 ### Notas
 
 - `[P]` implica archivos distintos y sin dependencia de tareas incompletas.
-- Cada tarea debe revisarse y commitearse por separado siguiendo Conventional Commits en español de España.
+- Cada tarea debe commitearse por separado siguiendo Conventional Commits en español de España, sin alcance entre paréntesis.
 - No se modifica `docs/api/openapi.yaml`, no se crean módulos funcionales ni datos de dominio y no se introducen secretos reales.

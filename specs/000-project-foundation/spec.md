@@ -177,7 +177,7 @@ Esta spec no introduce entidades de dominio. El esquema inicial solo incluye las
 
 ### Measurable Outcomes
 
-Los criterios de infraestructura (SC-002, SC-003, SC-007, SC-008 y SC-009) se verifican mediante comandos documentados, la salida de la integración continua e inspección del repositorio conforme al principio IV de la constitución (v1.1.0).
+Los criterios de infraestructura (SC-002, SC-003, SC-007, SC-008 y SC-009) se verifican mediante comandos documentados, la salida de la integración continua e inspección del repositorio conforme al principio IV de la constitución vigente.
 
 - **SC-001**: Una persona con acceso a una máquina con Docker y el README puede obtener todos los servicios en estado saludable y ver la pantalla inicial de STADIO en su navegador en 10 minutos o menos, sin editar archivos ni introducir secretos.
 - **SC-002**: El comando local de calidad termina con éxito sobre una copia limpia en 10 minutos o menos y muestra explícitamente el resultado de lint, tipos, pruebas, build y validación del contrato.

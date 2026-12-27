@@ -30,7 +30,7 @@ Se piden solo los datos imprescindibles para cada funcionalidad. No se recogen n
 **Rationale**: respeta a las personas usuarias, reduce riesgos de seguridad y cumple las obligaciones legales del proyecto.
 
 ### VI. Conventional Commits obligatorios
-Todo commit MUST seguir la especificación Conventional Commits (`tipo(alcance): descripción`), con tipos como `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `style` o `perf`. La descripción se escribe en español de España, en imperativo y en minúscula. Los cambios incompatibles MUST marcarse con `!` o con el pie `BREAKING CHANGE:`. Los commits que no cumplan este formato MUST corregirse antes de fusionar.
+Todo commit MUST seguir la especificación Conventional Commits sin alcance entre paréntesis (`tipo: descripción`), con tipos como `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `style` o `perf`. La descripción se escribe en español de España, en imperativo y en minúscula. Los cambios incompatibles MUST marcarse con `!` o con el pie `BREAKING CHANGE:`. Los commits que no cumplan este formato MUST corregirse antes de fusionar.
 
 **Rationale**: un historial uniforme y legible facilita la revisión, el seguimiento de cambios y la generación automática de versiones.
 
@@ -103,11 +103,11 @@ El proyecto es de desarrollo individual. Se mantiene un Git Flow simplificado:
 - Todos los commits MUST ser Conventional Commits antes de integrar.
 - Los cambios de una feature se agrupan en commits atómicos y trazables.
 
-### Implementación de specs: parada por tarea
+### Implementación de specs: una tarea, un commit
 
-Al implementar una spec con `/speckit.implement`, el agente MUST detenerse al completar **cada** tarea del listado de tareas: no encadena tareas sin intervención. Tras terminar una tarea, MUST resumir lo hecho y esperar a que el usuario la revise y realice el commit correspondiente antes de continuar con la siguiente. Ninguna tarea se da por completada hasta que el usuario la ha revisado.
+Al implementar una spec con `/speckit.implement`, el agente MUST completar **cada** tarea del listado de tareas en orden, resumir brevemente lo hecho, crear el commit atómico correspondiente con Conventional Commits sin alcance (`tipo: descripción`) y continuar automáticamente con la siguiente tarea sin esperar revisión intermedia. Ninguna tarea se da por completada hasta que su commit existe y las comprobaciones aplicables pasan.
 
-**Rationale**: permite revisar y commitear cada incremento por separado, mantiene commits atómicos y trazables y da control real sobre el avance.
+**Rationale**: mantiene commits atómicos y trazables por tarea, conserva el historial Conventional Commits y permite avanzar sin bloqueos de revisión intermedia.
 
 ## Gobernanza
 
@@ -117,4 +117,4 @@ Las enmiendas se proponen mediante un cambio documentado, quedan registradas en 
 
 Versionado: MAYOR si se elimina o redefine un principio; MENOR si se añade un principio o se amplía de forma material; PARCHE para aclaraciones o correcciones de redacción.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-27
+**Version**: 1.2.0 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-27

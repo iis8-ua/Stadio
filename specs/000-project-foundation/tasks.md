@@ -140,7 +140,7 @@ description: "Task list for STADIO project foundation"
 **Purpose**: Documentación completa, auditoría de alcance/seguridad y validación final end-to-end.
 
 - [X] T040 [P] Completar `README.md` en español con todos los requisitos de FR-026: requisitos previos, arranque único, URLs/puertos, variables de entorno, comandos de calidad, estructura del proyecto, app móvil, CI, solución de problemas, alcance de la fundación y flujo de Conventional Commits/parada por tarea.
-- [ ] T041 [P] Realizar auditoría final de alcance y seguridad del repositorio: confirmar que `docs/api/openapi.yaml` no cambió, que no hay secretos en `.env` versionados ni en el código, que `backend/database/migrations/` solo contiene tablas técnicas, que no hay rutas/pantallas de negocio y que `.gitignore` cubre artefactos; corregir lo necesario en `.gitignore` y `README.md`.
+- [X] T041 [P] Realizar auditoría final de alcance y seguridad del repositorio: confirmar que `docs/api/openapi.yaml` no cambió, que no hay secretos en `.env` versionados ni en el código, que `backend/database/migrations/` solo contiene tablas técnicas, que no hay rutas/pantallas de negocio y que `.gitignore` cubre artefactos; corregir lo necesario en `.gitignore` y `README.md`.
 - [ ] T042 Ejecutar la validación completa de `specs/000-project-foundation/quickstart.md` (secciones 1 a 7), incluida la batería `./scripts/quality.sh`, el arranque desde copia limpia y las comprobaciones visuales/móviles, y corregir cualquier defecto encontrado en los archivos afectados.
 
 ---

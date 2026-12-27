@@ -37,3 +37,5 @@
 - No quedan marcadores [NEEDS CLARIFICATION]: las decisiones no especificadas se resolvieron con valores por defecto razonables documentados en Assumptions, incluido el tiempo de inactividad de 30 minutos, la política de contraseñas y el encaje del desafío 2FA con el contrato.
 - El alcance de la app móvil completa queda excluido y asignado a la spec 020; el backend mantiene el acceso Bearer necesario para esa spec.
 - Restricción transversal de paridad registrada: el frontend web debe reproducir fielmente `mockup/v4` (rutas, layouts, componentes, estilos, textos, estados e interacciones) conectado al backend real, sin datos mock, almacenes locales de dominio ni accesos demo.
+- Alcance de alta de cuentas concretado: la spec 001 implementa el servicio de cuentas de acceso, correo, activación y reenvío; los endpoints y pantallas de ficha completa de cliente/empleado quedan en las specs 003 y 004, que consumen ese servicio.
+- Flujo 2FA concretado: se ampliará primero `docs/api/openapi.yaml` con un login en dos pasos (desafío temporal + operación de verificación del código) y se validará con Redocly antes de implementar.

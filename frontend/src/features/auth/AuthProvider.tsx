@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
+import { useNavigate } from 'react-router-dom'
 import {
   getMe,
   login as loginRequest,
@@ -7,6 +8,8 @@ import {
   type AuthSession,
   type UserSummary,
 } from '../../api/auth'
+import { UNAUTHENTICATED_EVENT } from '../../api/client'
+import { useToast } from '../../hooks/useToast'
 import type { Role, TrainerProfile } from '../../types'
 import { AuthContext, type AuthContextValue, type AuthUserSummary } from './authContext'
 
@@ -33,6 +36,8 @@ function mapUser(summary: UserSummary, sessionActiveProfile?: TrainerProfile | n
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUserSummary | null>(null)
   const [isLoading, setIsLoading] = useState(true)
+  const navigate = useNavigate()
+  const { notify } = useToast()
 
   useEffect(() => {
     let active = true
@@ -53,6 +58,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
+  useEffect(() => {
+    const handleUnauthenticated = (event: Event) => {
+      if (!user) return
+
+      const detail = (event as CustomEvent<{ message?: string }>).detail
+      setUser(null)
+      notify(
+        detail?.message ?? 'La sesión ha expirado. Vuelve a iniciar sesión.',
+        'warning',
+      )
+      navigate('/login', { replace: true, state: { sessionExpired: true } })
+    }
+
+    window.addEventListener(UNAUTHENTICATED_EVENT, handleUnauthenticated)
+
+    return () => {
+      window.removeEventListener(UNAUTHENTICATED_EVENT, handleUnauthenticated)
+    }
+  }, [user, notify, navigate])
+
   const login = useCallback(async (email: string, password: string): Promise<AuthSession> => {
     const session = await loginRequest(email, password)
     setUser(mapUser(session.user, (session.activeProfile as TrainerProfile | null) ?? null))
@@ -62,7 +87,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = useCallback(async () => {
     await logoutRequest().catch(() => undefined)
     setUser(null)
-  }, [])
+    navigate('/login', { replace: true })
+  }, [navigate])
 
   const setTrainerProfile = useCallback(async (profile: TrainerProfile) => {
     setUser((current) => {

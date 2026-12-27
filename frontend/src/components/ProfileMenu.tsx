@@ -10,7 +10,7 @@ interface ProfileMenuProps {
   name: string;
   role: string;
   profileTo: string;
-  onLogout: () => void;
+  onLogout: () => void | Promise<void>;
 }
 
 export function ProfileMenu({ initials, avatar, name, role, profileTo, onLogout }: ProfileMenuProps) {
@@ -41,7 +41,7 @@ export function ProfileMenu({ initials, avatar, name, role, profileTo, onLogout 
 
   const handleLogout = () => {
     setOpen(false);
-    onLogout();
+    void onLogout();
   };
 
   return (

@@ -9,6 +9,7 @@ use App\Http\Resources\UserResource;
 use App\Services\Auth\AuthService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -21,7 +22,7 @@ class AuthController extends Controller
         $key = 'login:'.$email.'|'.$request->ip();
         $maxAttempts = max(1, (int) config('security.rate_limits.login_per_minute', 5));
 
-        //error si supera los maximos intentos permitidos 
+        //error si supera los maximos intentos permitidos
         if (RateLimiter::tooManyAttempts($key, $maxAttempts)) {
             $seconds = max(1, RateLimiter::availableIn($key));
 
@@ -49,5 +50,12 @@ class AuthController extends Controller
         return response()->json(
             (new UserResource($request->user()->load('profiles')))->resolve($request),
         );
+    }
+
+    public function logout(Request $request, AuthService $authService): Response
+    {
+        $authService->logout($request);
+
+        return response()->noContent();
     }
 }

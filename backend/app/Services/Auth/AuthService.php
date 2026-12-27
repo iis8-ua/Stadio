@@ -3,9 +3,11 @@
 namespace App\Services\Auth;
 
 use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
+use Laravel\Sanctum\PersonalAccessToken;
 
 class AuthService
 {
@@ -34,7 +36,7 @@ class AuthService
 
         $user->forceFill(['last_login_at' => now()])->save();
 
-        //entrada en el log con este inicio de sesion 
+        //entrada en el log con este inicio de sesion
         $this->auditService->log(
             'auth.login',
             $user,
@@ -45,5 +47,42 @@ class AuthService
         );
 
         return $user->load('profiles');
+    }
+
+    public function logout(Request $request): void
+    {
+        $user = $request->user();
+
+        if ($user === null) {
+            return;
+        }
+
+        //mira si tiene token
+        $viaBearer = $request->bearerToken() !== null;
+
+        if ($viaBearer) {
+            $token = $user->currentAccessToken();
+
+            //hacer logout es borrar el token del usuario
+            if ($token instanceof PersonalAccessToken) {
+                $token->delete();
+            }
+        } else {
+            Auth::guard('web')->logout();
+
+            if ($request->hasSession()) {
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+            }
+        }
+
+        $this->auditService->log(
+            'auth.logout',
+            $user,
+            'user',
+            $user->getKey(),
+            ['channel' => $viaBearer ? 'bearer' : 'session'],
+            $request->ip(),
+        );
     }
 }

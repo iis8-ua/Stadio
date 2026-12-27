@@ -84,13 +84,13 @@ description: "Task list for STADIO authentication, accounts and permissions"
 
 ### Tests for User Story 2
 
-- [ ] T021 [P] [US2] Escribir `backend/tests/Feature/Auth/LogoutTest.php` y completar `backend/tests/Unit/Auth/SessionTimeoutTest.php` para logout 204 con sesión/token invalidado, petición posterior 401, expiración tras inactividad y renovación con actividad reciente.
-- [ ] T022 [P] [US2] Escribir `frontend/src/features/auth/AuthProvider.session.test.tsx` y `frontend/src/components/ProfileMenu.test.tsx` para logout, limpieza de estado, redirección a login tras 401/sesión expirada y ausencia de tokens en `localStorage`.
+- [X] T021 [P] [US2] Escribir `backend/tests/Feature/Auth/LogoutTest.php` y completar `backend/tests/Unit/Auth/SessionTimeoutTest.php` para logout 204 con sesión/token invalidado, petición posterior 401, expiración tras inactividad y renovación con actividad reciente.
+- [X] T022 [P] [US2] Escribir `frontend/src/features/auth/AuthProvider.session.test.tsx` y `frontend/src/components/ProfileMenu.test.tsx` para logout, limpieza de estado, redirección a login tras 401/sesión expirada y ausencia de tokens en `localStorage`.
 
 ### Implementation for User Story 2
 
-- [ ] T023 [US2] Implementar logout en `backend/app/Http/Controllers/Api/Auth/AuthController.php` y `AuthService.php` (invalidar sesión web/revocar token actual, 204), registrar `POST /auth/logout` en `backend/routes/api.php`, auditar el evento y aplicar `EnforceSessionTimeout` a rutas protegidas.
-- [ ] T024 [US2] Completar `frontend/src/features/auth/AuthProvider.tsx`, `frontend/src/features/auth/authContext.ts` y `frontend/src/components/ProfileMenu.tsx` con logout API, escucha del evento 401 de `frontend/src/api/client.ts`, redirección a login con aviso de sesión expirada y conservación de datos ya guardados.
+- [X] T023 [US2] Implementar logout en `backend/app/Http/Controllers/Api/Auth/AuthController.php` y `AuthService.php` (invalidar sesión web/revocar token actual, 204), registrar `POST /auth/logout` en `backend/routes/api.php`, auditar el evento y aplicar `EnforceSessionTimeout` a rutas protegidas.
+- [X] T024 [US2] Completar `frontend/src/features/auth/AuthProvider.tsx`, `frontend/src/features/auth/authContext.ts` y `frontend/src/components/ProfileMenu.tsx` con logout API, escucha del evento 401 de `frontend/src/api/client.ts`, redirección a login con aviso de sesión expirada y conservación de datos ya guardados.
 
 **Checkpoint**: US1 y US2 funcionan de forma independiente y conjunta.
 

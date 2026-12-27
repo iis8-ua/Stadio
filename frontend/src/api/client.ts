@@ -141,7 +141,11 @@ async function sendRequest<T>(
   if (!response.ok) {
     const payload = await parseErrorPayload(response)
     if (response.status === 401 && typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent(UNAUTHENTICATED_EVENT))
+      window.dispatchEvent(
+        new CustomEvent(UNAUTHENTICATED_EVENT, {
+          detail: { message: payload.message, code: payload.code },
+        }),
+      )
     }
     throw new ApiError(response.status, payload)
   }

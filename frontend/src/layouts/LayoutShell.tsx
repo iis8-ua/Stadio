@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { Outlet, useLocation } from 'react-router-dom'
 import type { ReactNode } from 'react'
 import { Menu, Moon, Sun } from 'lucide-react'
 import { SidebarContent } from '../components/Sidebar'
@@ -51,7 +51,6 @@ export function LayoutShell({
     })
   }, [navItems, permissions, role, trainerProfile])
   const { isDark, toggleTheme } = useTheme()
-  const navigate = useNavigate()
   const location = useLocation()
   const drawerSwipe = useSwipe(
     () => setDrawerOpen(false),
@@ -68,8 +67,7 @@ export function LayoutShell({
   }, [drawerOpen])
 
   const handleLogout = () => {
-    logout()
-    navigate('/login')
+    void logout()
   }
 
   const [idleWarning, setIdleWarning] = useState(false)

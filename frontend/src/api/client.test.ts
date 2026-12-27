@@ -67,16 +67,16 @@ describe('cliente API centralizado', () => {
 
   it('reintenta una vez tras refrescar CSRF cuando recibe 419', async () => {
     document.cookie = 'XSRF-TOKEN=token-viejo; path=/'
-    const fetchMock = mockFetchWithResponses(
-      mockResponse(204),
-      mockResponse(419, { message: 'CSRF token mismatch.' }),
-      mockResponse(204),
-      mockResponse(200, { ok: true }),
-    )
-    fetchMock.mockImplementationOnce(async () => {
-      document.cookie = 'XSRF-TOKEN=token-nuevo; path=/'
-      return mockResponse(204)
-    })
+    const fetchMock = vi.fn<typeof fetch>()
+    fetchMock
+      .mockResolvedValueOnce(mockResponse(204))
+      .mockResolvedValueOnce(mockResponse(419, { message: 'CSRF token mismatch.' }))
+      .mockImplementationOnce(async () => {
+        document.cookie = 'XSRF-TOKEN=token-nuevo; path=/'
+        return mockResponse(204)
+      })
+      .mockResolvedValueOnce(mockResponse(200, { ok: true }))
+    vi.stubGlobal('fetch', fetchMock)
 
     await expect(apiRequest('/items', { method: 'PUT', body: { name: 'Nuevo' } })).resolves.toEqual({
       ok: true,
@@ -117,6 +117,7 @@ describe('cliente API centralizado', () => {
   it('normaliza errores 403 y 422 al esquema Error', async () => {
     mockFetchWithResponses(
       mockResponse(403, { message: 'Sin permiso.', code: 'FORBIDDEN' }),
+      mockResponse(204),
       mockResponse(422, {
         message: 'Los datos no son válidos.',
         code: 'VALIDATION_ERROR',

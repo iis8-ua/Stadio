@@ -87,7 +87,7 @@ description: "Task list for STADIO project foundation"
 
 ### Implementation for User Story 2
 
-- [ ] T023 [P] [US2] Implementar el cliente API centralizado en `frontend/src/api/client.ts` usando tipos de `frontend/src/api/schema.d.ts`, base configurable por entorno, `fetch` con credenciales, obtención de `/sanctum/csrf-cookie`, envío de `X-XSRF-TOKEN`, reintento único en 419, manejo de 401/403/422 y forma de error `Error` del contrato.
+- [X] T023 [P] [US2] Implementar el cliente API centralizado en `frontend/src/api/client.ts` usando tipos de `frontend/src/api/schema.d.ts`, base configurable por entorno, `fetch` con credenciales, obtención de `/sanctum/csrf-cookie`, envío de `X-XSRF-TOKEN`, reintento único en 419, manejo de 401/403/422 y forma de error `Error` del contrato.
 - [ ] T024 [P] [US2] Crear los tokens visuales y estilos base desde `mockup/v4/src/index.css` en `frontend/src/index.css` (paleta `stadio-*`, tipografía Inter, variante `dark`, foco visible, movimiento reducido y scrollbar), copiar `mockup/v4/public/logo.png` a `frontend/public/logo.png` y actualizar `frontend/index.html` con idioma español, título, `theme-color` y fuente Inter.
 - [ ] T025 [P] [US2] Crear las primitivas base derivadas de `mockup/v4` en `frontend/src/components/ui/Button.tsx`, `frontend/src/components/ui/Card.tsx`, `frontend/src/components/ui/Input.tsx`, `frontend/src/components/ui/Badge.tsx` y `frontend/src/components/ui/AsyncState.tsx` con estados de carga, vacío y error accesibles.
 - [ ] T026 [US2] Implementar el hook de tema y su control en `frontend/src/hooks/useTheme.ts` y `frontend/src/components/layout/ThemeToggle.tsx`, gestionando la clase `dark`, `localStorage` solo para `stadio.theme` y el cambio visible claro/oscuro.

@@ -250,7 +250,7 @@ Estas condiciones están fijadas por la constitución y el contrato del proyecto
 - **FR-013**: Un usuario MUST poder restablecer su contraseña mediante un token válido; la nueva contraseña debe cumplir la política de seguridad y confirmarse, el token no puede reutilizarse y tras completar el proceso el usuario puede iniciar sesión con la nueva contraseña.
 - **FR-014**: Un usuario autenticado MUST poder cambiar su contraseña desde su perfil solicitando la contraseña actual, la nueva y su confirmación; si la actual es incorrecta o la nueva no cumple la política, no se modifica y se muestran errores de validación.
 - **FR-015**: La política de contraseñas MUST exigir como mínimo 8 caracteres, mayúsculas y minúsculas y al menos un número por defecto, y MUST ser aplicable de forma configurable a los cambios, restablecimientos y activaciones de cuenta.
-- **FR-016**: El sistema MUST limitar la frecuencia de intentos en inicio de sesión, recuperación, restablecimiento, verificación, activación y 2FA, y registrar los eventos sensibles de seguridad sin incluir secretos.
+- **FR-016**: El sistema MUST limitar la frecuencia de intentos en inicio de sesión, recuperación, restablecimiento, verificación, activación, 2FA y emisión de tokens Bearer, y registrar los eventos sensibles de seguridad sin incluir secretos.
 
 #### Cuentas y activación
 
@@ -262,7 +262,7 @@ Estas condiciones están fijadas por la constitución y el contrato del proyecto
 #### Perfil, avatar, preferencias y verificación de correo
 
 - **FR-021**: El usuario autenticado MUST poder consultar su perfil con sus datos personales, correo, rol, perfiles, perfil activo, estado de verificación de correo y estado de 2FA.
-- **FR-022**: El usuario MUST poder editar los datos personales permitidos por el contrato (nombre, correo, teléfono, sexo, fecha de nacimiento, objetivo y datos de peso/frecuencia cuando correspondan) con validación y mensajes de error en español.
+- **FR-022**: El usuario MUST poder editar los datos personales permitidos por el contrato —nombre, apellidos, correo, teléfono, sexo, fecha de nacimiento, dirección, ciudad, código postal, objetivo, peso, peso objetivo y frecuencia, además de competencias, certificaciones, idiomas y biografía cuando correspondan a su perfil— con validación y mensajes de error en español; `GET /me` devuelve además el avatar y la fecha de incorporación cuando existan.
 - **FR-023**: Si el usuario cambia su correo electrónico, el sistema MUST marcarlo como no verificado y solicitar una nueva verificación en la nueva dirección; un correo ya registrado por otra cuenta MUST rechazarse con error de validación.
 - **FR-024**: El usuario MUST poder subir, cambiar o quitar su avatar con validación de formato y tamaño; si no tiene avatar, la interfaz MUST mostrar sus iniciales. El almacenamiento del avatar será gestionado por el backend y su acceso debe respetar permisos.
 - **FR-025**: El usuario MUST poder consultar y actualizar sus preferencias (tema, idioma, unidad de peso y canales de notificación) persistidas en su perfil; las preferencias visuales permitidas pueden mantenerse en el navegador sin almacenar datos de dominio.
@@ -322,10 +322,12 @@ Estas condiciones están fijadas por la constitución y el contrato del proyecto
 - **SC-009**: Con 2FA obligatoria en administración, el 100% de los intentos de acceder al panel administrativo sin un segundo factor válido es rechazado; los códigos de recuperación válidos funcionan una sola vez.
 - **SC-010**: El 100% de los cambios de perfil activo permitidos actualizan el menú y las rutas del empleado; el 100% de los intentos de activar un perfil no asignado es rechazado.
 - **SC-011**: El 100% de los cambios en la matriz de roles y permisos aplicados por administración se reflejan para los usuarios afectados y quedan registrados en auditoría; los intentos de dejar permisos críticos de administración sin control son rechazados.
-- **SC-012**: No existe ningún mecanismo de autorregistro público; las cuentas creadas por administración/recepción reciben un correo de acceso sin contraseña en claro, consultable y reenviable, y solo pueden activarse con un enlace válido de un solo uso.
-- **SC-013**: El backend permite obtener, usar y revocar tokens Bearer con abilities mínimas y caducidad; el 100% de los tokens revocados o caducados es rechazado y la aplicación web no almacena tokens de acceso en el navegador.
-- **SC-014**: El 100% de los flujos de autenticación, permisos y seguridad críticos dispone de pruebas automatizadas de backend y web que pueden ejecutarse en local y en integración continua sin errores.
+- **SC-012**: No existe ninguna pantalla ni flujo público de autorregistro en la aplicación web; una persona invitada puede activar su cuenta desde un enlace válido de un solo uso estableciendo su contraseña y acceder después, y los enlaces caducados o reutilizados muestran un rechazo comprensible.
+- **SC-013**: Los formularios de autenticación, perfil y permisos muestran errores de validación comprensibles en español, conservan los datos introducidos cuando corresponde y nunca dejan contraseñas visibles ni mensajes técnicos internos.
+- **SC-014**: Tras cualquier acción de escritura visible (guardar perfil o preferencias, cambiar contraseña, subir o quitar avatar, cambiar permisos), la persona recibe confirmación inmediata o un error claro y el cambio se refleja al recargar la pantalla.
 - **SC-015**: El 100% de las pantallas web entregadas en esta spec coincide con la estructura, estilos, textos, estados e interacciones de `mockup/v4` y funciona con datos reales del backend; ninguna pantalla depende de datos mock, almacenes locales de dominio ni accesos demo.
+
+La verificación técnica del backend (emisión/revocación de tokens Bearer, auditoría, correo registrado y batería automatizada de pruebas) se documenta en `plan.md`, `contracts/` y `quickstart.md` como puerta de calidad y CI, no como criterio de éxito visible para una persona no técnica.
 
 ## Assumptions
 

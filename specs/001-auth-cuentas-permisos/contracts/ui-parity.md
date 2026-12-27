@@ -31,9 +31,9 @@
 - No se usan `features/accounts/accountsStore.ts`, `accountEmails.ts`, `features/clients/clientsStore.ts`, `features/settings/auditLog.ts`, `securitySettings.ts` (store), `preferences.ts` (store), `rolePermissions.ts` (store) como almacenamiento; solo se conservan constantes de presentación cuando sean etiquetas puras.
 - No se mantienen usuarios demo, contraseñas temporales, listas de cuentas de prueba ni credenciales visibles en la UI.
 
-## Campos del mockup sin contrato explícito
+## Campos del mockup en el contrato de esta spec
 
-Algunos campos editables del mockup (por ejemplo, apellidos, dirección, ciudad, código postal o datos profesionales del perfil) no existen en `ProfileUpdateRequest`/`UserSummary` actuales. Se aplica la regla spec-first: si el campo pertenece a autenticación/perfil de esta spec se amplía primero `docs/api/openapi.yaml` y se regeneran tipos; si pertenece a la ficha de cliente o empleado (specs 003/004) se conserva la estructura visual del mockup y su edición se conecta en la spec correspondiente, sin datos mock como fuente de verdad.
+Los campos editables del perfil del mockup que pertenecen a esta spec se amplían primero en `docs/api/openapi.yaml` (T002): `lastName`, `name`, `email`, `phone`, `sex`, `birthDate`, `address`, `city`, `postalCode`, `goal`, `weight`, `targetWeight`, `frequency`, `skills`, `certifications`, `languages` y `bio`; `UserSummary` incorpora `avatarUrl` y `joinedAt` como campos de solo lectura. Los campos de ficha de cliente o empleado que no formen parte de este perfil (por ejemplo, datos específicos de negocio de las specs 003/004) conservan la estructura visual del mockup y se conectan en su spec correspondiente, sin datos mock como fuente de verdad.
 
 ## Rutas y experiencia de esta spec
 

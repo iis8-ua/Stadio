@@ -39,3 +39,5 @@
 - Restricción transversal de paridad registrada: el frontend web debe reproducir fielmente `mockup/v4` (rutas, layouts, componentes, estilos, textos, estados e interacciones) conectado al backend real, sin datos mock, almacenes locales de dominio ni accesos demo.
 - Alcance de alta de cuentas concretado: la spec 001 implementa el servicio de cuentas de acceso, correo, activación y reenvío; los endpoints y pantallas de ficha completa de cliente/empleado quedan en las specs 003 y 004, que consumen ese servicio.
 - Flujo 2FA concretado: se ampliará primero `docs/api/openapi.yaml` con un login en dos pasos (desafío temporal + operación de verificación del código) y se validará con Redocly antes de implementar.
+- Criterios de éxito SC-012 a SC-014 reformulados para ser observables desde la interfaz web; las verificaciones técnicas de backend/API/pruebas quedan como puertas de calidad en `plan.md`, `contracts/` y `quickstart.md`.
+- Campos exactos de perfil ampliados en `spec.md`, `data-model.md`, `contracts/` y tareas T002/T005/T048; auditoría y rate limiting reforzados en las tareas correspondientes.

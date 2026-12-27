@@ -51,8 +51,8 @@ Validación obligatoria antes de implementar: `npm --prefix frontend run api:lin
 
 | Método y ruta | Seguridad | Comportamiento |
 |---|---|---|
-| `GET /me` | Autenticado | Devuelve `UserSummary`: `id`, `email`, `name`, `role`, `clientId`, `employeeId`, `trainerProfiles`, `activeProfile`, `emailVerified`, `twoFactorEnabled`. Hero: nunca datos sensibles. |
-| `PATCH /me` | Autenticado | Actualiza campos permitidos de `ProfileUpdateRequest`; valida email único; si cambia email → `email_verified_at=null` y nueva verificación; devuelve `UserSummary`. |
+| `GET /me` | Autenticado | Devuelve `UserSummary`: `id`, `email`, `name`, `role`, `clientId`, `employeeId`, `trainerProfiles`, `activeProfile`, `emailVerified`, `twoFactorEnabled`, `avatarUrl` y `joinedAt`. Nunca devuelve datos sensibles. |
+| `PATCH /me` | Autenticado | Actualiza campos permitidos de `ProfileUpdateRequest` ampliado (`lastName`, `name`, `email`, `phone`, `sex`, `birthDate`, `address`, `city`, `postalCode`, `goal`, `weight`, `targetWeight`, `frequency`, `skills`, `certifications`, `languages`, `bio`); valida email único; si cambia email → `email_verified_at=null` y nueva verificación; devuelve `UserSummary` con `avatarUrl` y `joinedAt`. |
 | `PUT /me/password` | Autenticado | Valida contraseña actual, nueva y confirmación; aplica política; `200` con cuerpo `Error` (`message`) o `422`; no registra contraseñas. |
 | `POST /me/avatar` | Autenticado | Multipart `file` JPG/PNG/WebP ≤ 2 MB; guarda en Storage; devuelve `AvatarResponse.avatarUrl`; `422` si inválido. |
 | `DELETE /me/avatar` | Autenticado | Elimina avatar y referencia; `204`. |

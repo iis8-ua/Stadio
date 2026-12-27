@@ -57,7 +57,7 @@ description: "Task list for STADIO project foundation"
 
 ### Tests for User Story 1
 
-- [ ] T012 [P] [US1] Escribir las pruebas de backend para la salud en `/up` y la cookie CSRF en `/sanctum/csrf-cookie` en `backend/tests/Feature/HealthTest.php` y `backend/tests/Feature/CsrfCookieTest.php`, usando la base de pruebas MySQL configurada en `backend/phpunit.xml` y verificándolas con la infraestructura de contenedores.
+- [X] T012 [P] [US1] Escribir las pruebas de backend para la salud en `/up` y la cookie CSRF en `/sanctum/csrf-cookie` en `backend/tests/Feature/HealthTest.php` y `backend/tests/Feature/CsrfCookieTest.php`, usando la base de pruebas MySQL configurada en `backend/phpunit.xml` y verificándolas con la infraestructura de contenedores.
 
 ### Implementation for User Story 1
 

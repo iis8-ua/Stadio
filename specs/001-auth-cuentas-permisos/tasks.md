@@ -37,7 +37,7 @@ description: "Task list for STADIO authentication, accounts and permissions"
 
 **⚠️ CRITICAL**: Ninguna historia de usuario puede completarse hasta terminar esta fase.
 
-- [ ] T005 Crear las migraciones de backend en `backend/database/migrations/`: ampliación de `users`, `user_profiles`, `role_permissions`, `account_action_tokens`, `two_factor_challenges`, `account_emails` y `audit_logs` según `data-model.md`, con índices y restricciones únicas.
+- [X] T005 Crear las migraciones de backend en `backend/database/migrations/`: ampliación de `users`, `user_profiles`, `role_permissions`, `account_action_tokens`, `two_factor_challenges`, `account_emails` y `audit_logs` según `data-model.md`, con índices y restricciones únicas.
 - [ ] T006 Actualizar `backend/app/Models/User.php` y crear `UserProfile.php`, `RolePermission.php`, `AccountActionToken.php`, `TwoFactorChallenge.php`, `AccountEmail.php` y `AuditLog.php` con relaciones, casts (`hashed`, `encrypted`, `array`, `datetime`), scopes y factories de prueba en `backend/database/factories/`.
 - [ ] T007 Crear `backend/database/seeders/RolePermissionSeeder.php` con la matriz por defecto de `mockup/v4/src/features/settings/rolePermissions.ts` e integrarla en `backend/database/seeders/DatabaseSeeder.php` sin crear usuarios demo.
 - [ ] T008 Crear `backend/app/Services/Auth/AuditService.php` con registro de eventos sensibles en `audit_logs` sin secretos y sus pruebas unitarias en `backend/tests/Unit/Auth/AuditServiceTest.php`.

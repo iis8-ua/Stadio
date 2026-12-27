@@ -1,6 +1,6 @@
-import { Card, CardBody, CardHeader } from '../components/ui/Card'
-import { Badge } from '../components/ui/Badge'
-import { EmptyState, ErrorState, LoadingState } from '../components/ui/AsyncState'
+import { Card, CardBody, CardHeader } from '../components/Card'
+import { Badge } from '../components/Badge'
+import { EmptyState, ErrorState, LoadingState } from '../components/AsyncState'
 
 const pillars = [
   {
@@ -88,13 +88,13 @@ export function FoundationHomePage() {
           <Card>
             <CardHeader title="Vacío" subtitle="Sin contenido" />
             <CardBody>
-              <EmptyState />
+              <EmptyState message="Sin datos todavía" />
             </CardBody>
           </Card>
           <Card>
             <CardHeader title="Error" subtitle="Con reintento" />
             <CardBody>
-              <ErrorState />
+              <ErrorState message="No se pudo cargar la información" />
             </CardBody>
           </Card>
         </div>

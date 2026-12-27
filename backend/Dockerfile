@@ -10,7 +10,7 @@ COPY --from=composer:2.9.5@sha256:698d3801b2a622ace460c4743c781282fcbcb733a4cbf8
 WORKDIR /var/www/html
 
 COPY composer.json composer.lock ./
-RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-scripts
+RUN composer install --no-interaction --prefer-dist --optimize-autoloader --no-scripts
 
 COPY . .
 COPY docker/php.ini /usr/local/etc/php/conf.d/stadio.ini

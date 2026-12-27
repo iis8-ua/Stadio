@@ -7,6 +7,7 @@
 - Los secretos de correo, push y Stripe solo pueden existir en el backend (variables vacías o marcadores en el ejemplo); nunca se exponen en frontend ni móvil.
 - Los valores `VITE_*` y `EXPO_PUBLIC_*` son públicos en el cliente y no deben contener credenciales.
 - En Docker Compose, las variables del `.env` raíz se inyectan en `backend`, `worker` y `scheduler` como variables de entorno; `backend/.env.example` documenta las mismas variables para ejecución local fuera de Docker.
+- Las pruebas de backend usan siempre `DB_DATABASE=stadio_test` (base creada por `docker/mysql/init/01-create-test-database.sql` en Compose y por `MYSQL_DATABASE=stadio_test` en el servicio MySQL de CI); nunca se apuntan las pruebas a la base principal `stadio`.
 
 ## Archivos y variables
 
@@ -18,7 +19,7 @@
 | `FRONTEND_PORT` | `5173` | Puerto local del frontend web. |
 | `API_PORT` | `8000` | Puerto local de Nginx/API. |
 | `MYSQL_DATABASE` | `stadio` | Base de datos principal. |
-| `MYSQL_TEST_DATABASE` | `stadio_test` | Base de datos de pruebas. |
+| `MYSQL_TEST_DATABASE` | `stadio_test` | Base de datos de pruebas (valor fijado en esta fundación; la crea el init de Compose y CI usa el mismo nombre). |
 | `MYSQL_USER` | `stadio` | Usuario de aplicación de MySQL. |
 | `MYSQL_PASSWORD` | *(vacío; generado por `dev.sh`)* | Contraseña local del usuario de aplicación. |
 | `MYSQL_ROOT_PASSWORD` | *(vacío; generado por `dev.sh`)* | Contraseña local de root de MySQL. |
@@ -30,6 +31,7 @@
 | `VITE_API_BASE_URL` | `/api` | Base relativa de la API para la SPA. |
 | `VITE_PROXY_TARGET` | `http://nginx:80` | Destino del proxy de Vite en Compose. |
 | `EXPO_PUBLIC_API_BASE_URL` | `http://localhost:8000/api` | Base de API pública para la app móvil. |
+| `BACKEND_UPSTREAM` | `http://nginx:80` | Upstream del Nginx de producción del frontend para `/api`, `/sanctum` y `/up` (configurable en despliegue). |
 
 ### Backend `backend/.env.example`
 

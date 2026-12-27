@@ -28,7 +28,7 @@ Crear el esqueleto técnico reproducible de STADIO sin implementar módulos func
 
 **Performance Goals**: `/up` responde en menos de 2 s en condiciones normales (RNF-01); arranque en frío y pantalla inicial visibles en 10 minutos o menos (SC-001); comando local de calidad en 10 minutos o menos (SC-002); reinicio completo saludable en 2 minutos o menos (SC-006).
 
-**Constraints**: Cero módulos, rutas, tablas o pantallas de negocio; `docs/api/openapi.yaml` sin cambios; `/up` fuera de `/api` y fuera del contrato; migraciones automáticas e idempotentes al arrancar; seeder base sin usuarios ni datos de dominio; ningún secreto real en el repositorio; versiones fijadas en lockfiles e imágenes; interfaz y documentación en español de España; frontend en Docker Compose con Vite y HMR en desarrollo, más build de producción multi-etapa servido por Nginx verificado en CI.
+**Constraints**: Cero módulos, rutas, tablas o pantallas de negocio; `docs/api/openapi.yaml` sin cambios; `/up` fuera de `/api` y fuera del contrato; migraciones automáticas e idempotentes ejecutadas solo por el servicio `backend`; seeder base sin usuarios ni datos de dominio; ningún secreto real en el repositorio; versiones fijadas en lockfiles e imágenes (tag exacto y digest); interfaz y documentación en español de España; frontend en Docker Compose con Vite y HMR en desarrollo, más build de producción multi-etapa servido por Nginx con proxy hacia el backend y verificado en CI.
 
 **Scale/Scope**: 3 componentes de aplicación (`backend/`, `frontend/`, `mobile/`), 6 servicios de Compose, 0 entidades de dominio, 0 endpoints de negocio, 5 primitivas UI base más estados de carga/vacío/error y shell responsive.
 
@@ -87,14 +87,13 @@ backend/
 │   ├── migrations/               # users, personal_access_tokens, sessions, cache, jobs, failed_jobs
 │   └── seeders/DatabaseSeeder.php
 ├── docker/
-│   ├── entrypoint.sh             # migraciones automáticas idempotentes
+│   ├── entrypoint.sh             # migraciones solo si RUN_MIGRATIONS=true
 │   └── php.ini
 ├── public/
 ├── routes/                       # sin rutas de negocio; /up del framework
 ├── tests/
 │   ├── Feature/HealthTest.php
-│   ├── Feature/CsrfCookieTest.php
-│   └── Unit/ExampleTest.php
+│   └── Feature/CsrfCookieTest.php
 ├── .env.example
 ├── Dockerfile                    # PHP-FPM 8.3
 ├── composer.json / composer.lock
@@ -122,7 +121,7 @@ frontend/
 │   └── main.tsx
 ├── .env.example
 ├── Dockerfile                    # targets dev (Vite) y production (build + Nginx)
-├── nginx.conf                    # SPA fallback + cabeceras de seguridad
+├── nginx.conf                    # SPA fallback + proxy /api,/sanctum,/up + cabeceras
 ├── index.html
 ├── package.json / package-lock.json
 ├── tsconfig*.json
@@ -164,8 +163,10 @@ README.md
 
 ## Design Notes
 
-- **Arranque**: `scripts/dev.sh` es el único comando documentado de arranque. En el primer uso copia `.env.example` a `.env` si no existe, genera `APP_KEY` y contraseñas locales aleatorias no versionadas, y ejecuta `docker compose up --build -d`. El entrypoint del backend ejecuta migraciones idempotentes. En Windows se documenta su ejecución desde WSL2/Git Bash.
-- **Red y puertos**: frontend en `http://localhost:5173` (Vite dev, proxy interno hacia Nginx para `/api`, `/sanctum` y `/up`); API en `http://localhost:8000`; MySQL solo en red interna (sin publicar puerto al host). El build de producción del frontend usa un target `production` servido por Nginx con fallback SPA.
+- **Arranque**: `scripts/dev.sh` es el único comando documentado de arranque. En el primer uso copia `.env.example` a `.env` si no existe, genera `APP_KEY` y contraseñas locales aleatorias no versionadas, y ejecuta `docker compose up --build -d`. El entrypoint ejecuta migraciones idempotentes solo cuando `RUN_MIGRATIONS=true`: el servicio `backend` lo activa y `worker`/`scheduler` lo desactivan para evitar ejecuciones concurrentes. En Windows se documenta su ejecución desde WSL2/Git Bash.
+- **Red y puertos**: frontend en `http://localhost:5173` (Vite dev, proxy interno hacia Nginx para `/api`, `/sanctum` y `/up`); API en `http://localhost:8000`; MySQL solo en red interna (sin publicar puerto al host). El build de producción del frontend usa un target `production` servido por Nginx con fallback SPA y proxy de `/api`, `/sanctum` y `/up` hacia el backend configurable por entorno (`BACKEND_UPSTREAM`, por defecto `http://nginx:80`).
+- **Imágenes fijadas**: cada Dockerfile y servicio de Compose fija un tag exacto y digest de imagen base (`php:8.3.x-fpm-alpine@sha256:...`, `nginx:...`, `node:24.x-alpine@sha256:...`, `mysql:8.0.x@sha256:...`), registrado también en `contracts/runtime.md`.
+- **Base de pruebas**: `stadio_test` se crea mediante `docker/mysql/init/01-create-test-database.sql` en Compose y mediante `MYSQL_DATABASE=stadio_test` en el servicio MySQL de CI; `scripts/quality.sh` ejecuta PHPUnit con `DB_DATABASE=stadio_test` sin tocar la base principal.
 - **Contrato**: `docs/api/openapi.yaml` no se modifica. Redocly lo valida con reglas recomendadas; `openapi-typescript` genera `frontend/src/api/schema.d.ts`; `scripts/check-api-types.sh` genera en temporal y compara para detectar deriva.
 - **Cliente API**: `src/api/client.ts` usa `fetch` nativo tipado con `paths`/`components` generados, `credentials: "include"`, obtiene `/sanctum/csrf-cookie` y envía `X-XSRF-TOKEN` en métodos de escritura, reintenta una vez tras refrescar CSRF en 419, emite notificación/evento de no autenticado en 401 y normaliza errores 403/422 con la forma `Error` del contrato. Sin tokens ni datos de dominio en `localStorage`.
 - **Calidad local**: `scripts/quality.sh` ejecuta validación OpenAPI, comprobación de deriva de tipos, lint/tipos/pruebas/build de frontend, lint/tipos de móvil y lint/pruebas de backend mediante Docker Compose; falla al primer error con código distinto de cero.

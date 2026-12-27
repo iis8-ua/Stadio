@@ -20,8 +20,8 @@ La spec 000 crea el esqueleto técnico reproducible sin módulos funcionales. To
 
 ### D-03: Inicialización automática de base de datos y seeder vacío
 
-- **Decision**: El entrypoint del backend ejecuta `php artisan migrate --force` de forma idempotente antes de arrancar PHP-FPM. El `DatabaseSeeder` base no crea usuarios ni datos de dominio. Se crea una base `stadio_test` separada para pruebas.
-- **Rationale**: cumple FR-003 (arranque sin pasos manuales de BD) y FR-028 (seeder sin usuarios de acceso ni datos de negocio), evitando credenciales demo y alcance fantasma antes de la spec 001.
+- **Decision**: El entrypoint ejecuta `php artisan migrate --force` de forma idempotente solo si `RUN_MIGRATIONS=true`; el servicio `backend` lo activa y `worker`/`scheduler` lo desactivan. El `DatabaseSeeder` base no crea usuarios ni datos de dominio. Se crea una base `stadio_test` separada para pruebas (script de init en Compose y `MYSQL_DATABASE=stadio_test` en CI).
+- **Rationale**: cumple FR-003 (arranque sin pasos manuales de BD) y FR-028 (seeder sin usuarios de acceso ni datos de negocio), evitando credenciales demo, alcance fantasma y carreras de migraciones concurrentes entre contenedores.
 - **Alternatives considered**: migraciones manuales (incumple arranque único); usuario administrador demo (introduce seguridad y alcance de autenticación fuera de la spec); seeders de ejemplo de dominio (prohibido por constitución III).
 
 ### D-04: Sanctum híbrido configurado en base, sin endpoints funcionales de autenticación
@@ -44,8 +44,8 @@ La spec 000 crea el esqueleto técnico reproducible sin módulos funcionales. To
 
 ### D-07: Frontend en Docker Compose con Vite y build de producción multi-etapa
 
-- **Decision**: El servicio `frontend` de Compose usa un target `dev` de `frontend/Dockerfile` con Vite escuchando en `0.0.0.0:5173`, montando el código para HMR y con proxy `/api`, `/sanctum`, `/up` hacia Nginx. El mismo Dockerfile define un target `production` que compila con `npm run build` y sirve estáticos mediante Nginx con fallback SPA; CI construye y verifica este target.
-- **Rationale**: clarificación aprobada; mantiene arranque único con Docker, desarrollo con HMR y paridad de producción verificada sin añadir servicios duplicados.
+- **Decision**: El servicio `frontend` de Compose usa un target `dev` de `frontend/Dockerfile` con Vite escuchando en `0.0.0.0:5173`, montando el código para HMR y con proxy `/api`, `/sanctum`, `/up` hacia Nginx. El mismo Dockerfile define un target `production` que compila con `npm run build` y sirve estáticos mediante Nginx con fallback SPA, cabeceras de seguridad y proxy `/api`, `/sanctum`, `/up` hacia un backend configurable por entorno (`BACKEND_UPSTREAM`, por defecto `http://nginx:80`); CI construye y verifica este target.
+- **Rationale**: clarificación aprobada; mantiene arranque único con Docker, desarrollo con HMR y paridad de producción en el mismo origen (cookies/CSRF funcionales) sin añadir servicios duplicados.
 - **Alternatives considered**: Nginx estático también en desarrollo (pierde HMR); dos servicios frontend separados (duplica configuración y puertos); frontend fuera de Docker (contradice el arranque único y la constitución).
 
 ### D-08: Cliente API centralizado con CSRF y errores normalizados
@@ -74,8 +74,8 @@ La spec 000 crea el esqueleto técnico reproducible sin módulos funcionales. To
 
 ### D-12: Entorno, secretos y scripts de arranque
 
-- **Decision**: `.env.example` en raíz y en cada componente con valores no sensibles y secretos vacíos o marcadores. `scripts/dev.sh` copia `.env.example` a `.env` (ignorado) si no existe, genera `APP_KEY` y contraseñas locales aleatorias para MySQL/BD, y ejecuta `docker compose up --build -d`; espera a servicios saludables y muestra URLs. El entrypoint backend ejecuta migraciones idempotentes. `.gitignore` excluye `.env`, `vendor/`, `node_modules/`, `dist/`, logs y cachés. En Windows se ejecuta desde WSL2/Git Bash.
-- **Rationale**: cumple arranque único sin secretos en repo (FR-003/009/027), con valores de desarrollo generados fuera de control de versiones.
+- **Decision**: `.env.example` en raíz y en cada componente con valores no sensibles y secretos vacíos o marcadores. `scripts/dev.sh` copia `.env.example` a `.env` (ignorado) si no existe, genera `APP_KEY` y contraseñas locales aleatorias para MySQL/BD, y ejecuta `docker compose up --build -d`; espera a servicios saludables y muestra URLs. Solo `backend` ejecuta migraciones (`RUN_MIGRATIONS=true`). Todas las imágenes base se fijan con tag exacto y digest. `.gitignore` excluye `.env`, `vendor/`, `node_modules/`, `dist/`, logs y cachés. En Windows se ejecuta desde WSL2/Git Bash.
+- **Rationale**: cumple arranque único sin secretos en repo (FR-003/009/027), con valores de desarrollo generados fuera de control de versiones y builds reproducibles (FR-006).
 - **Alternatives considered**: secretos fijos en `.env.example` o compose (prohibido por constitución V); pasos manuales de copia/edición (incumple SC-001); dependencias obligatorias en host para el arranque (solo Docker lo requiere; Node se requiere para calidad/móvil).
 
 ## Riesgos y mitigaciones

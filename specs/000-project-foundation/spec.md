@@ -130,7 +130,7 @@ Estas tecnologías y convenciones están fijadas por la constitución y la docum
 - **FR-002**: Docker Compose MUST levantar de forma reproducible los servicios de backend PHP-FPM, Nginx, MySQL 8, worker de colas, scheduler y frontend web, con imágenes y versiones fijadas y volúmenes persistentes para la base de datos.
 - **FR-003**: Un único comando documentado MUST arrancar el entorno completo desde una copia limpia en cualquier sistema operativo con Docker instalado, sin pasos manuales de base de datos ni secretos externos, ejecutando automáticamente las migraciones de forma segura e idempotente.
 - **FR-004**: Los servicios de Docker Compose MUST disponer de comprobaciones de salud y dependencias de arranque adecuadas, y los contenedores MUST reiniciarse automáticamente ante fallos.
-- **FR-005**: El backend MUST incluir configuración base de Nginx con cabeceras de seguridad (CSP compatible con desarrollo y HMR, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` y HSTS en producción) y soporte de SPA.
+- **FR-005**: El backend MUST incluir configuración base de Nginx para `/api`, `/sanctum` y `/up` con cabeceras de seguridad (CSP compatible con desarrollo y HMR, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` y HSTS en producción); el build de producción del frontend MUST servirse con Nginx con soporte de SPA, proxy hacia el backend y las mismas cabeceras de seguridad.
 - **FR-006**: Las versiones de lenguaje, dependencias e imágenes Docker MUST estar fijadas en los archivos de dependencias y de configuración del repositorio.
 
 **Backend**
@@ -146,7 +146,7 @@ Estas tecnologías y convenciones están fijadas por la constitución y la docum
 
 - **FR-013**: El frontend MUST ser una SPA en React 19 con TypeScript estricto, Vite, Tailwind CSS, React Router, Recharts, Lucide Icons y tipografía Inter, con scripts de desarrollo, lint, tipos, pruebas y build.
 - **FR-014**: El frontend MUST incorporar los tokens visuales y criterios base de `mockup/v4` (paleta de marca, tipografía, modos claro y oscuro coherentes, foco visible, respeto a movimiento reducido y diseño responsive de 390 a 1440 px) y una pantalla inicial en español con la identidad de STADIO.
-- **FR-015**: El frontend MUST incluir los tokens de diseño, la pantalla inicial, un shell responsive con selector de tema y las primitivas base `Button`, `Card`, `Input`, `Badge` y estados de carga, vacío y error derivados de `mockup/v4`, con una estructura de aplicación preparada para crecer, sin implementar pantallas ni flujos de módulos funcionales.
+- **FR-015**: El frontend MUST incluir un shell responsive con selector de tema y las primitivas base `Button`, `Card`, `Input`, `Badge` y estados de carga, vacío y error derivados de `mockup/v4`, con una estructura de aplicación preparada para crecer, sin implementar pantallas ni flujos de módulos funcionales.
 - **FR-016**: El frontend MUST disponer de una capa cliente API centralizada con dirección base configurable por entorno, envío de credenciales, obtención de cookie CSRF y envío de la cabecera CSRF en escrituras, tratamiento normalizado de errores 401, 403, 419 y 422, y reintento único tras refrescar CSRF ante un 419.
 - **FR-017**: El frontend MUST consumir tipos TypeScript generados desde `docs/api/openapi.yaml` mediante un script reproducible; no se almacenarán tokens ni datos de dominio en `localStorage` (solo preferencias visuales permitidas).
 - **FR-018**: El servicio de frontend en Docker Compose MUST ejecutar Vite en modo desarrollo con recarga en caliente y estar accesible desde el puerto documentado; el mismo proyecto MUST incluir un build de producción multi-etapa servido por Nginx, verificado en la integración continua.
@@ -176,6 +176,8 @@ Esta spec no introduce entidades de dominio. El esquema inicial solo incluye las
 ## Success Criteria *(mandatory)*
 
 ### Measurable Outcomes
+
+Los criterios de infraestructura (SC-002, SC-003, SC-007, SC-008 y SC-009) se verifican mediante comandos documentados, la salida de la integración continua e inspección del repositorio conforme al principio IV de la constitución (v1.1.0).
 
 - **SC-001**: Una persona con acceso a una máquina con Docker y el README puede obtener todos los servicios en estado saludable y ver la pantalla inicial de STADIO en su navegador en 10 minutos o menos, sin editar archivos ni introducir secretos.
 - **SC-002**: El comando local de calidad termina con éxito sobre una copia limpia en 10 minutos o menos y muestra explícitamente el resultado de lint, tipos, pruebas, build y validación del contrato.

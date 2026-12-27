@@ -18,9 +18,11 @@ Solo se implementa lo que está escrito y aprobado en la documentación v4, en `
 **Rationale**: protege el alcance acordado, evita trabajo no pedido y mantiene la documentación como fuente de verdad.
 
 ### IV. Verificable por una persona no técnica
-Cada criterio de éxito MUST poder comprobarse usando la aplicación, sin leer código. Si una persona no técnica no puede verificarlo desde la interfaz web o móvil, el criterio no es válido.
+Cada criterio de éxito de una funcionalidad visible para el usuario MUST poder comprobarse usando la aplicación, sin leer código. Si una persona no técnica no puede verificarlo desde la interfaz web o móvil, el criterio no es válido.
 
-**Rationale**: si no se puede demostrar en la aplicación, no se puede afirmar que funciona.
+En las specs de fundación técnica o infraestructura sin comportamiento funcional visible para el usuario, los criterios de éxito MUST poder comprobarse mediante la aplicación en ejecución (por ejemplo, la pantalla inicial disponible), los comandos documentados y la salida de la integración continua, sin leer código. Esta excepción no se aplica a las funcionalidades de producto de las specs 001 a 020.
+
+**Rationale**: si no se puede demostrar en la aplicación, no se puede afirmar que funciona. En una base técnica sin funcionalidades de producto, los comandos reproducibles, las comprobaciones en ejecución y la CI son la forma equivalente de demostración sin leer código.
 
 ### V. Datos del usuario con respeto
 Se piden solo los datos imprescindibles para cada funcionalidad. No se recogen ni guardan datos personales innecesarios. Está prohibido introducir claves, contraseñas, tokens, secretos de Stripe, SMTP, push o cualquier credencial en el código o en el repositorio. Los datos de salud y medidas corporales requieren protección especial conforme al RGPD.
@@ -115,4 +117,4 @@ Las enmiendas se proponen mediante un cambio documentado, quedan registradas en 
 
 Versionado: MAYOR si se elimina o redefine un principio; MENOR si se añade un principio o se amplía de forma material; PARCHE para aclaraciones o correcciones de redacción.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-27
+**Version**: 1.1.0 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-27

@@ -93,7 +93,7 @@ description: "Task list for STADIO project foundation"
 - [X] T026 [US2] Implementar el hook de tema y su control en `frontend/src/hooks/useTheme.ts` y `frontend/src/components/layout/ThemeToggle.tsx`, gestionando la clase `dark`, `localStorage` solo para `stadio.theme` y el cambio visible claro/oscuro.
 - [X] T027 [US2] Crear el shell responsive en `frontend/src/components/layout/AppShell.tsx` con cabecera/identidad STADIO, navegación base no funcional, `ThemeToggle` y contenido principal adaptable de 390 a 1440 px.
 - [X] T028 [US2] Crear la pantalla inicial en `frontend/src/pages/FoundationHomePage.tsx` en español con identidad STADIO, primitivas base y estados de carga/vacío/error de muestra, sin flujos ni módulos funcionales.
-- [ ] T029 [US2] Conectar la aplicación en `frontend/src/App.tsx` y `frontend/src/main.tsx` con React Router, ruta inicial de la fundación y fallback sin enlaces a módulos no implementados.
+- [X] T029 [US2] Conectar la aplicación en `frontend/src/App.tsx` y `frontend/src/main.tsx` con React Router, ruta inicial de la fundación y fallback sin enlaces a módulos no implementados.
 - [ ] T030 [US2] Verificar y corregir la Historia 2 ejecutando `npm --prefix frontend run lint`, `npm --prefix frontend run typecheck`, `npm --prefix frontend run test` y `npm --prefix frontend run build`, y comprobando en navegador `http://localhost:5173` los criterios de `specs/000-project-foundation/quickstart.md` sección 3.
 
 **Checkpoint**: La base web y el cliente API están listos y verificados de forma independiente.

@@ -44,6 +44,11 @@ No se añaden comentarios en el código, la configuración, los scripts, las mig
 
 **Rationale**: mantiene el código limpio, evita comentarios obsoletos y obliga a que la intención se exprese con nombres y estructura claros; la documentación se mantiene en su lugar correspondiente.
 
+### IX. Paridad con mockup/v4 y frontend conectado al backend
+El frontend web final MUST reproducir fielmente `mockup/v4`: mismas rutas, layouts, componentes, estilos, textos, estados e interacciones, no solo una inspiración visual. Cada pantalla MUST alimentarse con datos y acciones reales del backend mediante el contrato OpenAPI; los datos mock de `mockup/v4/src/data`, los almacenes locales de dominio y los accesos rápidos de demostración MUST NOT utilizarse en la implementación final. El almacenamiento local del navegador queda reservado a preferencias visuales permitidas. Si una pantalla del mockup necesita un dato o endpoint que no existe, MUST actualizarse primero `docs/api/openapi.yaml` y validarse antes de implementar.
+
+**Rationale**: garantiza que el producto entregado sea exactamente la aplicación acordada en el mockup, sin rediseños ni funcionalidad simulada, manteniendo el backend como única autoridad de datos y reglas.
+
 ## Tecnología obligatoria
 
 La versión actual se construye sobre este stack, sin sustituirlo por alternativas ni añadir frameworks adicionales sin una enmienda previa:
@@ -122,4 +127,4 @@ Las enmiendas se proponen mediante un cambio documentado, quedan registradas en 
 
 Versionado: MAYOR si se elimina o redefine un principio; MENOR si se añade un principio o se amplía de forma material; PARCHE para aclaraciones o correcciones de redacción.
 
-**Version**: 1.4.0 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-27
+**Version**: 1.5.0 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-27

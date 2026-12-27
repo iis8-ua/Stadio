@@ -24,6 +24,7 @@ No implementes todavía módulos funcionales."
 - Q: ¿Dónde debe exponerse la comprobación de salud del backend y debe formar parte del contrato OpenAPI? (FR-010) → A: La salud se expone en la ruta técnica `/up` de Laravel, fuera de `/api` y fuera de OpenAPI; el contrato no se modifica.
 - Q: ¿Qué herramienta debe usarse para validar `docs/api/openapi.yaml` en local y en integración continua? (FR-021) → A: Redocly CLI con su conjunto de reglas recomendado para OpenAPI 3.1.
 - Q: ¿Qué debe hacer el arranque de Docker Compose respecto a la preparación inicial de la base de datos y los datos de prueba? (FR-003) → A: El arranque ejecuta automáticamente migraciones de forma segura e idempotente; el seeder base no crea usuarios de acceso ni datos de dominio.
+- Q: ¿Qué nivel de fidelidad debe tener el frontend final respecto a `mockup/v4`? → A: El frontend web final MUST reproducir fielmente `mockup/v4` (rutas, layouts, componentes, estilos, textos, estados e interacciones) conectado al backend real; no se usan datos mock, almacenes locales de dominio ni accesos demo del mockup en la implementación final.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -119,7 +120,7 @@ Estas tecnologías y convenciones están fijadas por la constitución y la docum
 - **Contrato**: `docs/api/openapi.yaml` como fuente de verdad, validación con Redocly CLI y generación de tipos con `openapi-typescript`.
 - **Infraestructura**: Docker + Docker Compose y GitHub Actions.
 - **Calidad**: PHPUnit/Pest en backend, Vitest en frontend y validación de contrato en CI.
-- **Diseño**: `mockup/v4` como referencia visual y funcional; español de España y euro como idioma y moneda del producto.
+- **Diseño**: `mockup/v4` como referencia visual y funcional obligatoria del frontend web; español de España y euro como idioma y moneda del producto.
 - **Alcance**: solo esqueleto técnico; no se implementan módulos funcionales de las specs 001 a 020.
 
 ### Functional Requirements
@@ -168,6 +169,7 @@ Estas tecnologías y convenciones están fijadas por la constitución y la docum
 - **FR-028**: La base de datos MUST iniciarse solo con las tablas técnicas mínimas del framework (usuarios base, sesiones, colas, caché y tokens de acceso), sin entidades de negocio, y sus migraciones y seeders base MUST poder ejecutarse de forma repetible; el seeder base MUST NOT crear usuarios de acceso ni datos de dominio.
 - **FR-029**: La interfaz visible de la fundación MUST estar en español de España y respetar los criterios base de accesibilidad (contraste, foco visible, navegación por teclado y objetivos táctiles adecuados).
 - **FR-030**: Las pruebas automatizadas y los scripts de calidad MUST cubrir la base técnica creada y servir de plantilla para las specs posteriores, sin incluir pruebas de módulos funcionales inexistentes.
+- **FR-031**: La paridad con `mockup/v4` MUST ser un requisito transversal del frontend web: las specs posteriores portarán las rutas, layouts, componentes, estilos, textos, estados e interacciones del mockup y sustituirán los datos mock y almacenes locales de dominio por la API real; los accesos demo se eliminarán manteniendo el diseño. Si el mockup necesita un dato sin endpoint, se actualizará primero `docs/api/openapi.yaml`.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -193,7 +195,7 @@ Los criterios de infraestructura (SC-002, SC-003, SC-007, SC-008 y SC-009) se ve
 
 - La fundación se limita al esqueleto técnico descrito en `docs/specs-plan.md` para la spec 000; los módulos funcionales, la autenticación completa y los flujos de negocio pertenecen a las specs 001 a 020.
 - El stack, versiones y herramientas fijados por la constitución y `docs/tecnologias.md` son obligatorios y no se sustituyen por alternativas.
-- `mockup/v4` se usa como referencia visual y funcional para extraer tokens de diseño, criterios de accesibilidad y componentes base imprescindibles; no se copia como implementación funcional ni se conecta a datos reales.
+- `mockup/v4` es la referencia visual y funcional obligatoria del frontend web: se reutilizan su estructura, rutas, layouts, componentes, estilos, textos e interacciones y se conectan al backend real. La fundación aporta únicamente la base técnica y los tokens/primitivas iniciales; las specs posteriores incorporan el resto de componentes y pantallas del mockup sustituyendo los datos mock, almacenes locales de dominio y accesos demo por la API.
 - El entorno local de desarrollo se ejecuta con Docker Compose y no requiere credenciales reales de correo, push ni Stripe; las integraciones externas se configurarán en specs posteriores.
 - La app móvil se verifica en desarrollo con Expo; la generación de builds nativos con EAS, notificaciones push y la experiencia completa por rol quedan para la spec 020.
 - La integración continua se implementa con GitHub Actions; la publicación en entornos de producción y el despliegue real quedan fuera del alcance de esta spec.

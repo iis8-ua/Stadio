@@ -82,13 +82,14 @@ async function fetchCsrfCookie(): Promise<void> {
 }
 
 async function parseErrorPayload(response: Response): Promise<Partial<ErrorPayload>> {
+  let payload: Partial<ErrorPayload> | undefined
   try {
-    const payload = (await response.json()) as Partial<ErrorPayload> | undefined
-    if (payload && typeof payload === 'object' && typeof payload.message === 'string') {
-      return payload
-    }
+    payload = (await response.json()) as Partial<ErrorPayload> | undefined
   } catch {
-    // Respuesta sin JSON válido: se usa el mensaje por defecto.
+    payload = undefined
+  }
+  if (payload && typeof payload === 'object' && typeof payload.message === 'string') {
+    return payload
   }
   return {
     message: DEFAULT_ERROR_MESSAGES[response.status],

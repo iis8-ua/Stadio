@@ -39,6 +39,11 @@ La API REST MUST definirse en `docs/api/openapi.yaml` con enfoque **spec-first**
 
 **Rationale**: garantiza un contrato único, evita lógica duplicada y permite que web y app móvil mantengan el mismo comportamiento.
 
+### VIII. Código sin comentarios
+No se añaden comentarios en el código, la configuración, los scripts, las migraciones ni los estilos. El código MUST ser legible por sí mismo mediante nombres claros y una estructura sencilla. Solo se conservan las líneas funcionales obligatorias del lenguaje o la herramienta (por ejemplo, el shebang de un script ejecutable o anotaciones del compilador), nunca comentarios explicativos. La documentación vive en `docs/`, los README y las specs.
+
+**Rationale**: mantiene el código limpio, evita comentarios obsoletos y obliga a que la intención se exprese con nombres y estructura claros; la documentación se mantiene en su lugar correspondiente.
+
 ## Tecnología obligatoria
 
 La versión actual se construye sobre este stack, sin sustituirlo por alternativas ni añadir frameworks adicionales sin una enmienda previa:
@@ -117,4 +122,4 @@ Las enmiendas se proponen mediante un cambio documentado, quedan registradas en 
 
 Versionado: MAYOR si se elimina o redefine un principio; MENOR si se añade un principio o se amplía de forma material; PARCHE para aclaraciones o correcciones de redacción.
 
-**Version**: 1.2.0 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-27
+**Version**: 1.3.0 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-27

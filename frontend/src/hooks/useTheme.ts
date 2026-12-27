@@ -25,7 +25,7 @@ export function useTheme() {
     try {
       window.localStorage.setItem(STORAGE_KEY, theme)
     } catch {
-      // El almacenamiento puede estar deshabilitado; el tema sigue funcionando en memoria.
+      return
     }
   }, [theme])
 

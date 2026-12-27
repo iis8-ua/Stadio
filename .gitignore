@@ -1,17 +1,14 @@
-# Herramientas del entorno de desarrollo
 .opencode/cache/
 .opencode/*.local.*
 .specify/**/*.tmp
 .vscode/
 .idea/
 
-# Secretos y variables de entorno
 .env
 .env.*
 !.env.example
 !**/.env.example
 
-# Dependencias y artefactos
 vendor/
 node_modules/
 dist/
@@ -22,13 +19,11 @@ web-build/
 *.tsbuildinfo
 .vite/
 
-# Cachés y logs
 *.log
 *.cache
 .phpunit.result.cache
 storage/logs/
 
-# Sistema operativo y editores
 .DS_Store
 Thumbs.db
 *.tmp

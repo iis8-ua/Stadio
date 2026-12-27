@@ -67,11 +67,16 @@ npm --prefix mobile ci
 
 Comandos principales:
 
+- `npm --prefix frontend run api:lint`: valida `docs/api/openapi.yaml` con Redocly CLI.
+- `npm --prefix frontend run api:types`: regenera `frontend/src/api/schema.d.ts`.
+- `npm --prefix frontend run api:check`: falla si los tipos versionados no coinciden con el contrato.
+- `./scripts/quality.sh`: valida contrato, backend, frontend y móvil.
+
 ```bash
-./scripts/validate-openapi.sh    # valida docs/api/openapi.yaml con Redocly CLI
-./scripts/generate-api-types.sh  # regenera frontend/src/api/schema.d.ts
-./scripts/check-api-types.sh     # falla si los tipos versionados no coinciden
-./scripts/quality.sh             # valida contrato, backend, frontend y móvil
+npm --prefix frontend run api:lint
+npm --prefix frontend run api:types
+npm --prefix frontend run api:check
+./scripts/quality.sh
 ```
 
 `./scripts/quality.sh` ejecuta, en orden:
@@ -120,7 +125,7 @@ backend/      Laravel 13 + PHP 8.3 (API REST, Sanctum base, Dockerfile)
 frontend/     React 19 + TypeScript + Vite 8 + Tailwind CSS 4
 mobile/       Expo + React Native + TypeScript
 docker/       Configuración de Nginx y MySQL
-scripts/      dev.sh, quality.sh y scripts de contrato/tipos
+scripts/      dev.sh y quality.sh
 .github/      Workflow de GitHub Actions
 docs/         Documentación funcional y contrato docs/api/openapi.yaml
 specs/        Especificaciones, plan y tareas de SpecKit
@@ -133,7 +138,7 @@ specs/        Especificaciones, plan y tareas de SpecKit
 - **Primer arranque lento**: la primera construcción descarga imágenes y dependencias; espera a que `docker compose ps` muestre los servicios como `healthy`.
 - **Ver logs**: `docker compose logs --tail=100` (o `docker compose logs -f backend`).
 - **Reiniciar sin perder datos**: `docker compose restart` conserva el volumen `mysql-data`; evita `docker compose down -v` salvo que quieras borrar la base.
-- **Error de tipos OpenAPI**: ejecuta `./scripts/generate-api-types.sh` y revisa el diff de `frontend/src/api/schema.d.ts`.
+- **Error de tipos OpenAPI**: ejecuta `npm --prefix frontend run api:types` y revisa el diff de `frontend/src/api/schema.d.ts`.
 
 ## Alcance de la fundación
 

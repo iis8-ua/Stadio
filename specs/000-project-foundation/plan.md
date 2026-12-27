@@ -124,6 +124,9 @@ frontend/
 ├── nginx.conf                    # SPA fallback + proxy /api,/sanctum,/up + cabeceras
 ├── index.html
 ├── package.json / package-lock.json
+├── scripts/
+│   ├── check-api-types.cjs       # comprueba deriva de tipos OpenAPI
+│   └── strip-js-comments.cjs     # elimina comentarios del schema generado
 ├── tsconfig*.json
 ├── vite.config.ts
 ├── vitest.config.ts
@@ -147,10 +150,7 @@ docker/
     └── init/01-create-test-database.sql
 scripts/
 ├── dev.sh                        # bootstrap .env + docker compose up --build
-├── quality.sh                    # ejecuta todas las comprobaciones locales
-├── validate-openapi.sh
-├── generate-api-types.sh
-└── check-api-types.sh
+└── quality.sh                    # ejecuta todas las comprobaciones locales
 .github/
 └── workflows/ci.yml
 docker-compose.yml
@@ -167,7 +167,7 @@ README.md
 - **Red y puertos**: frontend en `http://localhost:5173` (Vite dev, proxy interno hacia Nginx para `/api`, `/sanctum` y `/up`); API en `http://localhost:8000`; MySQL solo en red interna (sin publicar puerto al host). El build de producción del frontend usa un target `production` servido por Nginx con fallback SPA y proxy de `/api`, `/sanctum` y `/up` hacia el backend configurable por entorno (`BACKEND_UPSTREAM`, por defecto `http://nginx:80`).
 - **Imágenes fijadas**: cada Dockerfile y servicio de Compose fija un tag exacto y digest de imagen base (`php:8.3.x-fpm-alpine@sha256:...`, `nginx:...`, `node:24.x-alpine@sha256:...`, `mysql:8.0.x@sha256:...`), registrado también en `contracts/runtime.md`.
 - **Base de pruebas**: `stadio_test` se crea mediante `docker/mysql/init/01-create-test-database.sql` en Compose y mediante `MYSQL_DATABASE=stadio_test` en el servicio MySQL de CI; `scripts/quality.sh` ejecuta PHPUnit con `DB_DATABASE=stadio_test` sin tocar la base principal.
-- **Contrato**: `docs/api/openapi.yaml` no se modifica. Redocly lo valida con reglas recomendadas; `openapi-typescript` genera `frontend/src/api/schema.d.ts`; `scripts/check-api-types.sh` genera en temporal y compara para detectar deriva.
+- **Contrato**: `docs/api/openapi.yaml` no se modifica. Redocly lo valida con reglas recomendadas; `openapi-typescript` genera `frontend/src/api/schema.d.ts`; `npm --prefix frontend run api:check` genera en temporal y compara para detectar deriva.
 - **Cliente API**: `src/api/client.ts` usa `fetch` nativo tipado con `paths`/`components` generados, `credentials: "include"`, obtiene `/sanctum/csrf-cookie` y envía `X-XSRF-TOKEN` en métodos de escritura, reintenta una vez tras refrescar CSRF en 419, emite notificación/evento de no autenticado en 401 y normaliza errores 403/422 con la forma `Error` del contrato. Sin tokens ni datos de dominio en `localStorage`.
 - **Calidad local**: `scripts/quality.sh` ejecuta validación OpenAPI, comprobación de deriva de tipos, lint/tipos/pruebas/build de frontend, lint/tipos de móvil y lint/pruebas de backend mediante Docker Compose; falla al primer error con código distinto de cero.
 - **CI**: `.github/workflows/ci.yml` define jobs separados para backend (MySQL 8 como servicio), frontend, móvil, contrato OpenAPI/deriva de tipos y Docker (validación de configuración y build de imágenes, incluido target `production` del frontend). Todos los checks deben pasar en push y pull request.

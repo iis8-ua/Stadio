@@ -131,10 +131,10 @@ jobs:
         run: npm --prefix frontend ci
 
       - name: Validar OpenAPI
-        run: ./scripts/validate-openapi.sh
+        run: npm --prefix frontend run api:lint
 
       - name: Comprobar deriva de tipos
-        run: ./scripts/check-api-types.sh
+        run: npm --prefix frontend run api:check
 
   docker:
     name: Docker (Compose e imágenes)

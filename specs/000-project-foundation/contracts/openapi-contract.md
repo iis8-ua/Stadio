@@ -9,7 +9,7 @@
 ## Validación
 
 - **Herramienta**: Redocly CLI con el conjunto de reglas recomendado para OpenAPI 3.1.
-- **Script**: `scripts/validate-openapi.sh` ejecuta `npm --prefix frontend run api:lint` desde la raíz del repositorio.
+- **Script**: `npm --prefix frontend run api:lint` valida `docs/api/openapi.yaml` con Redocly CLI desde la raíz del repositorio.
 - **Comportamiento**: código de salida `0` si el contrato es válido; distinto de `0` y mensaje claro si hay errores o el archivo no existe.
 - **Integración continua**: job `contract` del workflow `.github/workflows/ci.yml`.
 
@@ -18,8 +18,8 @@
 - **Herramienta**: `openapi-typescript`.
 - **Entrada**: `docs/api/openapi.yaml`.
 - **Salida versionada**: `frontend/src/api/schema.d.ts` (tipos de `paths`, `components` y operaciones, sin edición manual).
-- **Generación**: `scripts/generate-api-types.sh` → `npm --prefix frontend run api:types`.
-- **Comprobación de deriva**: `scripts/check-api-types.sh` genera los tipos en un archivo temporal y compara con el archivo versionado; si difieren, falla con código distinto de `0` y no deja archivos parciales.
+- **Generación**: `npm --prefix frontend run api:types` regenera el archivo desde el contrato.
+- **Comprobación de deriva**: `npm --prefix frontend run api:check` genera los tipos en un archivo temporal y compara con el archivo versionado; si difieren, falla con código distinto de `0` y no deja archivos parciales.
 
 ## Rutas y respuestas base
 
@@ -47,7 +47,7 @@ Comportamiento por estado:
 
 ## Verificación de cumplimiento
 
-1. `scripts/validate-openapi.sh` termina con éxito.
-2. `scripts/check-api-types.sh` termina con éxito sobre el archivo versionado.
-3. Modificar deliberadamente una definición del contrato y ejecutar `scripts/generate-api-types.sh` actualiza `schema.d.ts` sin edición manual; revertir el cambio de prueba.
+1. `npm --prefix frontend run api:lint` termina con éxito.
+2. `npm --prefix frontend run api:check` termina con éxito sobre el archivo versionado.
+3. Modificar deliberadamente una definición del contrato y ejecutar `npm --prefix frontend run api:types` actualiza `schema.d.ts` sin edición manual; revertir el cambio de prueba.
 4. Invalidar el YAML o dejar los tipos desactualizados hace fallar la validación/deriva.

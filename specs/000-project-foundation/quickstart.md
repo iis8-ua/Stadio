@@ -13,15 +13,15 @@ Guía para validar la spec 000 de extremo a extremo sin leer código. Los detall
 ```bash
 cd frontend && npm ci
 cd ..
-./scripts/validate-openapi.sh
-./scripts/check-api-types.sh
+npm --prefix frontend run api:lint
+npm --prefix frontend run api:check
 ```
 
 **Resultado esperado**: ambos comandos terminan con código 0. La validación usa Redocly CLI con reglas recomendadas sobre `docs/api/openapi.yaml` (sin cambios) y los tipos versionados en `frontend/src/api/schema.d.ts` coinciden con la generación.
 
 **Prueba negativa**:
 1. Introduce un error de sintaxis en una copia temporal o deja los tipos desactualizados.
-2. Ejecuta `./scripts/validate-openapi.sh` o `./scripts/check-api-types.sh`.
+2. Ejecuta `npm --prefix frontend run api:lint` o `npm --prefix frontend run api:check`.
 3. Debe fallar con código distinto de 0 y un mensaje que identifique el archivo o la comprobación. Restaura el estado correcto.
 
 ## 2. Arrancar el entorno desde cero

@@ -17,10 +17,10 @@ for dir in frontend mobile; do
 done
 
 echo "==> Validación del contrato OpenAPI"
-./scripts/validate-openapi.sh
+npm --prefix frontend run api:lint
 
 echo "==> Comprobación de deriva de tipos OpenAPI"
-./scripts/check-api-types.sh
+npm --prefix frontend run api:check
 
 echo "==> Preparando MySQL y backend para pruebas"
 docker compose build backend >/dev/null

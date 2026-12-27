@@ -56,7 +56,7 @@ La spec 000 crea el esqueleto técnico reproducible sin módulos funcionales. To
 
 ### D-09: Tests base y scripts de calidad
 
-- **Decision**: Backend con PHPUnit: feature tests de `/up` y `/sanctum/csrf-cookie` y ejemplo unitario, usando base `stadio_test`. Frontend con Vitest + jsdom + Testing Library: tests del cliente API (CSRF, 419 con un reintento, 401, 403/422, credenciales) y smoke test de la pantalla inicial/tema. Móvil solo lint y typecheck (aún sin lógica ni componentes funcionales). Scripts raíz `scripts/validate-openapi.sh`, `generate-api-types.sh`, `check-api-types.sh`, `quality.sh` y `dev.sh`, todos con salida de error distinta de cero.
+- **Decision**: Backend con PHPUnit: feature tests de `/up` y `/sanctum/csrf-cookie` y ejemplo unitario, usando base `stadio_test`. Frontend con Vitest + jsdom + Testing Library: tests del cliente API (CSRF, 419 con un reintento, 401, 403/422, credenciales) y smoke test de la pantalla inicial/tema. Móvil solo lint y typecheck (aún sin lógica ni componentes funcionales). Scripts raíz `scripts/quality.sh` y `scripts/dev.sh`; scripts npm de contrato en `frontend/package.json` (`api:lint`, `api:types` y `api:check`), todos con salida de error distinta de cero.
 - **Rationale**: cumple FR-021 a FR-024 y la constitución (pruebas junto al desarrollo) sin escribir pruebas de negocio inexistentes.
 - **Alternatives considered**: Jest (stack fijado pide Vitest); solo test de ejemplo sin cubrir cliente API (FR-016 quedaría sin verificación); lint móvil con ESLint (se unifica oxlint).
 

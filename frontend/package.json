@@ -11,7 +11,8 @@
     "test": "vitest run",
     "preview": "vite preview",
     "api:lint": "redocly lint ../docs/api/openapi.yaml",
-    "api:types": "openapi-typescript ../docs/api/openapi.yaml -o src/api/schema.d.ts && node ../scripts/strip-js-comments.cjs src/api/schema.d.ts > src/api/schema.d.ts.tmp && mv src/api/schema.d.ts.tmp src/api/schema.d.ts"
+    "api:types": "openapi-typescript ../docs/api/openapi.yaml -o src/api/schema.d.ts && node scripts/strip-js-comments.cjs src/api/schema.d.ts > src/api/schema.d.ts.tmp && mv src/api/schema.d.ts.tmp src/api/schema.d.ts",
+    "api:check": "node scripts/check-api-types.cjs"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",

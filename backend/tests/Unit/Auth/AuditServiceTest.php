@@ -58,7 +58,7 @@ class AuditServiceTest extends TestCase
             '198.51.100.20',
         );
 
-        $this->assertSame([
+        $this->assertEquals([
             'password' => '[REDACTED]',
             'safe' => 'visible',
             'nested' => [

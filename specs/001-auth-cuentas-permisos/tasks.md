@@ -60,7 +60,7 @@ description: "Task list for STADIO authentication, accounts and permissions"
 
 ### Tests for User Story 1
 
-- [ ] T015 [P] [US1] Escribir `backend/tests/Feature/Auth/LoginTest.php` cubriendo login web válido (cliente, personal con perfil, recepción/mantenimiento), contraseña incorrecta y correo inexistente con respuesta genérica, cuenta pendiente/desactivada, validación 422, rate limit 429, estado de sesión y registro de auditoría del inicio de sesión.
+- [X] T015 [P] [US1] Escribir `backend/tests/Feature/Auth/LoginTest.php` cubriendo login web válido (cliente, personal con perfil, recepción/mantenimiento), contraseña incorrecta y correo inexistente con respuesta genérica, cuenta pendiente/desactivada, validación 422, rate limit 429, estado de sesión y registro de auditoría del inicio de sesión.
 - [ ] T016 [P] [US1] Escribir `frontend/src/pages/LoginPage.test.tsx` cubriendo textos/estructura exacta del mockup, envío de credenciales a API, errores de validación/servidor, redirección por rol y ausencia de atajos/usuarios demo.
 
 ### Implementation for User Story 1

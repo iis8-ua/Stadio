@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Middleware\EnforceSessionTimeout;
+use App\Http\Middleware\EnsureActiveAccount;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -18,6 +20,14 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->statefulApi();
+        $middleware->alias([
+            'active.account' => EnsureActiveAccount::class,
+            'session.timeout' => EnforceSessionTimeout::class,
+        ]);
+        $middleware->appendToGroup('api', [
+            EnsureActiveAccount::class,
+            EnforceSessionTimeout::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $wantsJson = fn (Request $request): bool => $request->is('api/*') || $request->expectsJson();

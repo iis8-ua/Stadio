@@ -82,7 +82,7 @@ description: "Task list for STADIO project foundation"
 
 ### Tests for User Story 2
 
-- [ ] T021 [P] [US2] Escribir las pruebas del cliente API en `frontend/src/api/client.test.ts` cubriendo `credentials: "include"`, cabecera `X-XSRF-TOKEN` en escrituras, reintento único tras refrescar CSRF ante 419, evento/aviso en 401 y normalización de 403/422 (deben fallar antes de implementar `client.ts`).
+- [X] T021 [P] [US2] Escribir las pruebas del cliente API en `frontend/src/api/client.test.ts` cubriendo `credentials: "include"`, cabecera `X-XSRF-TOKEN` en escrituras, reintento único tras refrescar CSRF ante 419, evento/aviso en 401 y normalización de 403/422 (deben fallar antes de implementar `client.ts`).
 - [ ] T022 [P] [US2] Escribir las pruebas de la pantalla inicial y tema en `frontend/src/pages/FoundationHomePage.test.tsx` cubriendo textos en español, alternancia claro/oscuro y persistencia exclusiva de la preferencia visual `stadio.theme` (deben fallar antes de implementar la pantalla y el hook de tema).
 
 ### Implementation for User Story 2

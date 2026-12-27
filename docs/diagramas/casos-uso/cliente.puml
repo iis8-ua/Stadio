@@ -1,0 +1,71 @@
+@startuml
+' === STADIO v4 - Casos de uso: CLIENTE ===
+left to right direction
+skinparam actorStyle awesome
+skinparam defaultFontName "Arial"
+
+actor "Cliente" as Cliente
+
+rectangle "STADIO" {
+  usecase "Iniciar sesion" as UC_Login
+  usecase "Recuperar contrasena" as UC_Pass
+  usecase "Verificar correo electronico" as UC_Verif
+  usecase "Usar app movil nativa" as UC_App
+  usecase "Ver dashboard" as UC_Dash
+  usecase "Consultar mis rutinas" as UC_Rutina
+  usecase "Crear / editar mi rutina" as UC_MiRutina
+  usecase "Realizar entrenamiento activo" as UC_Entreno
+  usecase "Consultar historial y progreso" as UC_Prog
+  usecase "Consultar analisis inteligente" as UC_IA
+  usecase "Usar chatbot" as UC_Bot
+  usecase "Reservar / cancelar clase" as UC_Reserva
+  usecase "Reservar clase o pista deportiva" as UC_Deporte
+  usecase "Reservar entrenador personal\no check-up" as UC_PT
+  usecase "Consultar bonos deportivos" as UC_Bonos
+  usecase "Pagar bonos, pistas y check-up con Stripe" as UC_Pago
+  usecase "Inscribirse en torneo" as UC_Torneo
+  usecase "Participar en comunidad" as UC_Comunidad
+  usecase "Consultar promociones" as UC_Promos
+  usecase "Consultar biblioteca de ejercicios" as UC_Biblioteca
+  usecase "Consultar nivel y perfil deportivo" as UC_Nivel
+  usecase "Consultar tipo de socio" as UC_Socio
+  usecase "Gestionar notificaciones" as UC_Notif
+  usecase "Editar perfil y preferencias" as UC_Perfil
+}
+
+Cliente --> UC_Login
+Cliente --> UC_Pass
+Cliente --> UC_Verif
+Cliente --> UC_App
+Cliente --> UC_Dash
+Cliente --> UC_Rutina
+Cliente --> UC_MiRutina
+Cliente --> UC_Entreno
+Cliente --> UC_Prog
+Cliente --> UC_IA
+Cliente --> UC_Bot
+Cliente --> UC_Reserva
+Cliente --> UC_Deporte
+Cliente --> UC_PT
+Cliente --> UC_Bonos
+Cliente --> UC_Pago
+Cliente --> UC_Torneo
+Cliente --> UC_Comunidad
+Cliente --> UC_Promos
+Cliente --> UC_Biblioteca
+Cliente --> UC_Nivel
+Cliente --> UC_Socio
+Cliente --> UC_Notif
+Cliente --> UC_Perfil
+
+UC_Dash .> UC_Login : <<include>>
+UC_Reserva .> UC_Rutina : <<extend>>
+UC_MiRutina .> UC_Biblioteca : <<include>>
+UC_Entreno .> UC_Rutina : <<include>>
+UC_App .> UC_Login : <<include>>
+UC_App .> UC_Notif : <<include>>
+UC_Deporte .> UC_Nivel : <<include>>
+UC_Torneo .> UC_Nivel : <<include>>
+UC_PT .> UC_Socio : <<include>>
+
+@enduml

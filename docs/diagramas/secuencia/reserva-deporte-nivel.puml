@@ -1,0 +1,44 @@
+@startuml
+' === STADIO v4 - Secuencia: Reserva de clase deportiva con nivel y categoria ===
+skinparam defaultFontName "Arial"
+autonumber
+
+actor "Cliente" as C
+participant "Front" as SPA
+participant "API Laravel" as API
+database "MySQL" as DB
+
+C -> SPA : consultar clases de padel/tenis
+SPA -> API : GET /sports/classes?sport=&date=&levelId=&category=
+activate API
+API -> DB : cargar clases, niveles y perfil deportivo del cliente
+DB --> API : sesiones + perfil
+API -> API : calcular compatibilidad de nivel/categoria y plazas
+API --> SPA : 200 sesiones con disponibilidad
+deactivate API
+SPA --> C : disponibles / completas / no compatibles
+
+C -> SPA : reservar clase compatible
+SPA -> API : POST /sports/reservations/class { sessionId }
+activate API
+API -> DB : cargar sesion, perfil deportivo, complemento y reservas
+activate DB
+DB --> API : datos
+deactivate DB
+
+alt Complemento de deporte no activo
+  API --> SPA : 403 Padel/Tenis requerido
+else Nivel o categoria no compatibles
+  API --> SPA : 422 Reserva no compatible
+else Sin plazas
+  API --> SPA : 409 Clase completa
+else Reserva valida
+  API -> DB : transaccion: insertar reserva + bloqueo de plaza\n(restriccion unica cliente+sesion)
+  DB --> API : reserva creada
+  API --> API : actualizar ocupacion
+  API --> SPA : 201 SportsReservation
+  SPA --> C : reserva confirmada
+end
+deactivate API
+
+@enduml

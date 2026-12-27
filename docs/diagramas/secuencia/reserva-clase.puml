@@ -1,0 +1,38 @@
+@startuml
+' === STADIO v4 - Secuencia: Reservar una clase colectiva ===
+skinparam defaultFontName "Arial"
+autonumber
+
+actor "Cliente" as C
+participant "Front" as SPA
+participant "API Laravel" as API
+database "MySQL" as DB
+
+C -> SPA : reservar clase
+SPA -> API : POST /class-bookings { classSessionId }
+activate API
+
+API -> DB : cargar sesion, plazas, tipo de socio y reserva existente
+activate DB
+DB --> API : datos
+deactivate DB
+
+alt Complemento requerido no activo (SCT para CrossFit/Hyrox)
+  API --> SPA : 403 Complemento requerido
+  SPA --> C : aviso de tipo de socio
+else Clase completa
+  API --> SPA : 409 Clase completa
+  SPA --> C : "Clase completa"
+else Reserva duplicada
+  API --> SPA : 409 Reserva duplicada
+  SPA --> C : aviso de reserva existente
+else Hay plaza disponible
+  API -> DB : transaccion: insertar reserva\n(restriccion unica cliente+sesion)
+  DB --> API : reserva creada
+  API --> API : actualizar ocupacion
+  API --> SPA : 201 reserva confirmada
+  SPA --> C : confirmacion
+end
+deactivate API
+
+@enduml

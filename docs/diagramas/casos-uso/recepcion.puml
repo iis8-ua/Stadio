@@ -1,0 +1,47 @@
+@startuml
+' === STADIO v4 - Casos de uso: RECEPCION ===
+left to right direction
+skinparam actorStyle awesome
+skinparam defaultFontName "Arial"
+
+actor "Recepcion" as Rec
+
+rectangle "STADIO" {
+  usecase "Iniciar sesion" as UC_Login
+  usecase "Ver dashboard" as UC_Dash
+  usecase "Gestionar clientes" as UC_Clientes
+  usecase "Gestionar tipos de socio y complementos" as UC_Socio
+  usecase "Gestionar empleados y vacaciones" as UC_Emp
+  usecase "Consultar cuentas y correo de acceso" as UC_Cuentas
+  usecase "Consultar reservas y ocupacion" as UC_Reservas
+  usecase "Consultar pagos y estados" as UC_Pagos
+  usecase "Consultar clases y deportes" as UC_Clases
+  usecase "Consultar comunidad" as UC_Comunidad
+  usecase "Gestionar notificaciones y comunicados" as UC_Notif
+  usecase "Editar perfil" as UC_Perfil
+}
+
+Rec --> UC_Login
+Rec --> UC_Dash
+Rec --> UC_Clientes
+Rec --> UC_Socio
+Rec --> UC_Emp
+Rec --> UC_Cuentas
+Rec --> UC_Reservas
+Rec --> UC_Pagos
+Rec --> UC_Clases
+Rec --> UC_Comunidad
+Rec --> UC_Notif
+Rec --> UC_Perfil
+
+UC_Dash .> UC_Login : <<include>>
+UC_Socio ..> UC_Clientes : <<extend>>
+UC_Cuentas ..> UC_Clientes : <<extend>>
+
+note right of Rec
+  Sin acceso a configuracion,
+  promociones ni gestion completa
+  de instalaciones.
+end note
+
+@enduml

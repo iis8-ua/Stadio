@@ -1,0 +1,41 @@
+@startuml
+' === STADIO v4 - Secuencia: Cancelar sesion deportiva y reubicar inscritos ===
+skinparam defaultFontName "Arial"
+autonumber
+
+actor "Administracion / Monitor" as A
+participant "Front" as UI
+participant "API Laravel" as API
+database "MySQL" as DB
+participant "Cola de trabajos" as Queue
+participant "Notificaciones" as Notif
+
+A -> UI : cancelar sesion y reubicar inscritos
+UI -> API : POST /sports/classes/{id}/cancel\n{ relocations[], reason }
+activate API
+
+API -> DB : cargar sesion y reservas activas
+activate DB
+DB --> API : reservas y alternativas
+deactivate DB
+
+alt Hay inscritos y faltan reubicaciones o no son compatibles
+  API --> UI : 422/409 Reubicacion incompleta o incompatible
+  UI --> A : muestra alternativas y errores
+else Reubicaciones validas o sin inscritos
+  API -> DB : transaccion:\ncrear reservas nuevas\nmarcar antiguas reubicadas\ncancelar sesion\nliberar bloqueo de pista
+  DB --> API : OK
+  API -> Queue : encolar notificaciones de reubicacion
+  API -> API : registrar auditoria
+  API --> UI : 200 { cancelledSessionId, relocatedReservations }
+  UI --> A : sesion cancelada y pista liberada
+end
+deactivate API
+
+Queue -> Notif : procesar evento ReubicacionCreada
+activate Notif
+Notif -> DB : crear notificacion in-app del cliente
+Notif -> Notif : enviar correo/push segun reglas
+deactivate Notif
+
+@enduml

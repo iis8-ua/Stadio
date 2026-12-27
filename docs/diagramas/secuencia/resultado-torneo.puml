@@ -1,0 +1,35 @@
+@startuml
+' === STADIO v4 - Secuencia: Registrar resultado y avanzar bracket ===
+skinparam defaultFontName "Arial"
+autonumber
+
+actor "Administracion / Monitor" as A
+participant "Front" as UI
+participant "API Laravel" as API
+database "MySQL" as DB
+
+A -> UI : introducir resultado de un partido
+UI -> API : PATCH /tournaments/{id}/matches/{matchId}\n{ sets: [{home, away}] }
+activate API
+API -> DB : cargar torneo, partido y rondas posteriores
+activate DB
+DB --> API : datos
+deactivate DB
+
+API -> API : validar 1-3 sets, juegos 0-7,\nsin sets empatados y ganador
+alt Resultado invalido
+  API --> UI : 422 resultado no valido
+  UI --> A : muestra errores
+else Resultado valido
+  API -> DB : transaccion: guardar sets y ganador\npropagar ganador a la ronda siguiente\nlimpiar rondas posteriores si cambio el ganador
+  alt Partido era la final
+    API -> DB : marcar torneo como finalizado y campeon
+  end
+  API -> API : registrar auditoria
+  DB --> API : OK
+  API --> UI : 200 TournamentMatch actualizado
+  UI --> A : bracket actualizado
+end
+deactivate API
+
+@enduml

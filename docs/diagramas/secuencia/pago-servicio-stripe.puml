@@ -1,0 +1,68 @@
+@startuml
+' === STADIO v4 - Secuencia: Pago de servicio con Stripe (modo pruebas) ===
+skinparam defaultFontName "Arial"
+autonumber
+
+actor "Cliente" as C
+participant "Front" as UI
+participant "API Laravel" as API
+database "MySQL" as DB
+participant "Stripe Test Mode" as Stripe
+participant "Cola / Webhook" as Queue
+actor "Administracion / Recepcion" as A
+
+C -> UI : elige bono, pista o check-up con precio
+UI -> API : crea reserva / bono / check-up pendiente
+activate API
+API -> DB : transaccion: guardar servicio pendiente + payment pending\n(bloqueo de plaza 15 min)
+DB --> API : payment_id + servicio
+API --> UI : 201 servicio con paymentStatus=pending
+deactivate API
+UI --> C : muestra importe y boton PAGAR
+
+C -> UI : pagar con tarjeta de prueba
+UI -> API : POST /payments/{paymentId}/checkout-session
+activate API
+API -> Stripe : crear Checkout Session / PaymentIntent\n(modo test, idempotency key)
+Stripe --> API : checkoutSessionId + checkoutUrl
+API -> DB : guardar referencia Stripe
+API --> UI : 201 CheckoutSession
+deactivate API
+UI --> C : redirige a Stripe Checkout
+
+C -> Stripe : completa pago con tarjeta de prueba
+Stripe -> API : POST /webhooks/stripe (evento + firma)
+activate API
+API -> API : verificar firma Stripe-Signature
+API -> DB : buscar payment por referencia; comprobar stripe_event_id unico
+alt Evento ya procesado
+  API --> Stripe : 200 recibido (idempotente)
+else Evento nuevo: pago completado
+  API -> DB : transaccion: payment=paid\nactivar bono/check-up o confirmar reserva\n+ guardar payment_event
+  DB --> API : OK
+  API -> Queue : encolar notificacion de pago confirmado
+  API --> Stripe : 200 recibido
+else Pago fallido o sesion caducada
+  API -> DB : payment=failed/expired + liberar plaza\n+ guardar payment_event
+  API --> Stripe : 200 recibido
+end
+deactivate API
+
+opt Cancelacion antes del inicio
+  C -> UI : cancelar servicio pagado
+  UI -> API : POST /payments/{id}/refund
+  activate API
+  API -> Stripe : crear reembolso simulado (test mode)
+  Stripe --> API : refund confirmado
+  API -> DB : payment=refunded + actualizar servicio + auditoria
+  API --> UI : 200 Payment
+  deactivate API
+end
+
+A -> UI : consultar pagos y estados
+UI -> API : GET /payments
+API -> DB : listar pagos con reserva/bono/check-up
+DB --> API : pagos
+API --> UI : 200 PaymentListResponse
+
+@enduml

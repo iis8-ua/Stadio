@@ -1,0 +1,102 @@
+@startuml
+' === STADIO v4 - Casos de uso: PERSONAL (cuatro perfiles) ===
+left to right direction
+skinparam actorStyle awesome
+skinparam defaultFontName "Arial"
+
+actor "Entrenador personal" as PT
+actor "Instructor de clases" as CI
+actor "Instructor de fitness" as FI
+actor "Monitor deportivo" as SM
+
+rectangle "STADIO" {
+  usecase "Iniciar sesion" as UC_Login
+  usecase "Ver dashboard segun perfil" as UC_Dash
+  usecase "Cambiar perfil activo" as UC_PerfilAct
+  usecase "Consultar agenda semanal" as UC_Agenda
+  usecase "Recibir notificaciones" as UC_Notif
+  usecase "Editar perfil" as UC_Perfil
+
+  usecase "Consultar clientes PT asignados" as UC_Clientes
+  usecase "Registrar entrenamiento de hoy" as UC_Registro
+  usecase "Gestionar rutinas" as UC_Rutinas
+  usecase "Planificar rutinas por dias" as UC_Calendario
+  usecase "Consultar biblioteca de ejercicios" as UC_Biblioteca
+  usecase "Responder sesiones PT y check-up" as UC_Sesiones
+  usecase "Ajustar nivel y comportamiento" as UC_Ajustes
+  usecase "Consultar IA de coaching" as UC_IAPT
+
+  usecase "Consultar mis clases y asistentes" as UC_Clases
+  usecase "Editar materiales de clase" as UC_Materiales
+  usecase "Analizar asistencia y ocupacion" as UC_Graficas
+
+  usecase "Gestionar sala y equipamiento" as UC_Sala
+  usecase "Registrar ocupacion" as UC_Ocupacion
+  usecase "Crear incidencias" as UC_Incidencias
+  usecase "Consultar IA de sala" as UC_IAFI
+
+  usecase "Gestionar clases y reservas deportivas" as UC_Deportes
+  usecase "Cancelar y reubicar sesiones" as UC_Reubicar
+  usecase "Gestionar resultados de torneos" as UC_Torneos
+  usecase "Consultar IA deportiva" as UC_IASM
+}
+
+' Comunes
+PT --> UC_Login
+PT --> UC_Dash
+PT --> UC_PerfilAct
+PT --> UC_Agenda
+PT --> UC_Notif
+PT --> UC_Perfil
+CI --> UC_Login
+CI --> UC_Dash
+CI --> UC_Agenda
+CI --> UC_Notif
+CI --> UC_Perfil
+FI --> UC_Login
+FI --> UC_Dash
+FI --> UC_Agenda
+FI --> UC_Notif
+FI --> UC_Perfil
+SM --> UC_Login
+SM --> UC_Dash
+SM --> UC_Agenda
+SM --> UC_Notif
+SM --> UC_Perfil
+
+' Entrenador personal
+PT --> UC_Clientes
+PT --> UC_Registro
+PT --> UC_Rutinas
+PT --> UC_Calendario
+PT --> UC_Biblioteca
+PT --> UC_Sesiones
+PT --> UC_Ajustes
+PT --> UC_IAPT
+UC_Registro .> UC_Clientes : <<include>>
+UC_Calendario .> UC_Rutinas : <<include>>
+UC_Rutinas .> UC_Biblioteca : <<include>>
+
+' Instructor de clases
+CI --> UC_Clases
+CI --> UC_Materiales
+CI --> UC_Graficas
+UC_Materiales .> UC_Clases : <<include>>
+UC_Graficas .> UC_Clases : <<include>>
+
+' Instructor de fitness
+FI --> UC_Sala
+FI --> UC_Ocupacion
+FI --> UC_Incidencias
+FI --> UC_IAFI
+
+' Monitor deportivo
+SM --> UC_Deportes
+SM --> UC_Reubicar
+SM --> UC_Torneos
+SM --> UC_IASM
+UC_Reubicar .> UC_Deportes : <<extend>>
+
+UC_Dash .> UC_Login : <<include>>
+
+@enduml

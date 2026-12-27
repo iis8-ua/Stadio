@@ -1,0 +1,49 @@
+@startuml
+' === STADIO v4 - Secuencia: Inscripcion en torneo ===
+skinparam defaultFontName "Arial"
+autonumber
+
+actor "Cliente" as C
+participant "Front" as UI
+participant "API Laravel" as API
+database "MySQL" as DB
+
+C -> UI : abrir torneo de padel/tenis
+UI -> API : GET /tournaments/{id}
+activate API
+API -> DB : cargar torneo, plazas, inscripciones y bracket
+DB --> API : datos
+API --> UI : 200 Tournament
+deactivate API
+UI --> C : muestra formato, nivel, plazo y plazas
+
+opt Torneo por parejas
+  C -> UI : buscar pareja
+  UI -> API : GET /tournaments/{id}/available-partners?search=
+  activate API
+  API -> DB : buscar clientes con complemento, nivel y categoria compatibles
+  DB --> API : candidatos
+  API --> UI : 200 TournamentPartner[]
+  deactivate API
+  C -> UI : seleccionar pareja
+end
+
+C -> UI : inscribirse
+UI -> API : POST /tournaments/{id}/registrations { partnerId? }
+activate API
+API -> DB : cargar torneo, perfil del cliente y posible pareja
+DB --> API : datos
+API -> API : validar plazo, plazas, nivel, categoria y complemento
+alt No cumple requisitos
+  API --> UI : 403/409/422 error
+  UI --> C : motivo del rechazo
+else Cumple requisitos
+  API -> DB : transaccion: insertar inscripcion\n(restriccion unica jugador+torneo)
+  DB --> API : inscripcion
+  API -> API : registrar auditoria
+  API --> UI : 201 TournamentRegistration
+  UI --> C : inscripcion confirmada
+end
+deactivate API
+
+@enduml

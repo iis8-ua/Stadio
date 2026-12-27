@@ -1,0 +1,41 @@
+@startuml
+' === STADIO v4 - Secuencia: Comunicado y notificaciones multicanal ===
+skinparam defaultFontName "Arial"
+autonumber
+
+actor "Administracion / Recepcion" as A
+participant "Front" as UI
+participant "API Laravel" as API
+database "MySQL" as DB
+participant "Cola de trabajos" as Queue
+participant "Correo / Push" as Providers
+actor "Usuario destinatario" as U
+
+A -> UI : redactar comunicado y elegir roles
+UI -> API : POST /notification-broadcasts\n{ title, message, type, targetRoles, targetProfile? }
+activate API
+API -> DB : validar roles, tipo y destinatarios
+DB --> API : destinatarios
+API -> DB : transaccion: guardar broadcast y notificaciones in-app
+DB --> API : OK
+API -> Queue : encolar envio de correo y push
+API -> API : registrar auditoria
+API --> UI : 201 Broadcast
+deactivate API
+UI --> A : comunicado enviado
+
+Queue -> Providers : enviar correo/push a destinatarios configurados
+activate Providers
+Providers --> Queue : resultado / reintento
+deactivate Providers
+
+U -> UI : abrir bandeja
+UI -> API : GET /notifications?status=unread
+activate API
+API -> DB : consultar notificaciones del usuario/rol
+DB --> API : notificaciones
+API --> UI : 200 NotificationListResponse
+deactivate API
+UI --> U : muestra avisos y permite leer/archivar/eliminar
+
+@enduml

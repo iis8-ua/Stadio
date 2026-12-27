@@ -1,0 +1,62 @@
+@startuml
+' === STADIO v4 - Casos de uso: ADMINISTRACION ===
+left to right direction
+skinparam actorStyle awesome
+skinparam defaultFontName "Arial"
+
+actor "Administracion" as Admin
+
+rectangle "STADIO" {
+  usecase "Iniciar sesion (2FA)" as UC_Login
+  usecase "Ver dashboard" as UC_Dash
+  usecase "Gestionar clientes" as UC_Clientes
+  usecase "Gestionar tipos de socio\ny complementos" as UC_Socio
+  usecase "Asignar entrenador personal" as UC_PT
+  usecase "Gestionar empleados,\nhorarios y vacaciones" as UC_Emp
+  usecase "Gestionar cuentas y\ncorreo de acceso" as UC_Cuentas
+  usecase "Gestionar clases,\ntipos y materiales" as UC_Clases
+  usecase "Gestionar reservas y\nocupacion de clases" as UC_Reservas
+  usecase "Gestionar deportes,\nniveles y sesiones" as UC_Deportes
+  usecase "Cancelar y reubicar\nsesiones deportivas" as UC_Cancelar
+  usecase "Gestionar torneos y resultados" as UC_Torneos
+  usecase "Gestionar comunidad\ny promociones" as UC_Comunidad
+  usecase "Gestionar instalaciones,\nequipamiento e incidencias" as UC_Instal
+  usecase "Analizar ocupacion mensual" as UC_Ocupacion
+  usecase "Gestionar pagos y estados" as UC_Pagos
+  usecase "Gestionar notificaciones\ny comunicados" as UC_Notif
+  usecase "Configurar gimnasio,\nroles y permisos" as UC_Conf
+  usecase "Gestionar integraciones,\nseguridad y auditoria" as UC_Seguridad
+  usecase "Editar perfil" as UC_Perfil
+}
+
+Admin --> UC_Login
+Admin --> UC_Dash
+Admin --> UC_Clientes
+Admin --> UC_Socio
+Admin --> UC_PT
+Admin --> UC_Emp
+Admin --> UC_Cuentas
+Admin --> UC_Clases
+Admin --> UC_Reservas
+Admin --> UC_Deportes
+Admin --> UC_Cancelar
+Admin --> UC_Torneos
+Admin --> UC_Comunidad
+Admin --> UC_Instal
+Admin --> UC_Ocupacion
+Admin --> UC_Pagos
+Admin --> UC_Notif
+Admin --> UC_Conf
+Admin --> UC_Seguridad
+Admin --> UC_Perfil
+
+UC_Dash .> UC_Login : <<include>>
+UC_Clientes .> UC_Cuentas : <<include>>
+UC_Emp .> UC_Cuentas : <<include>>
+UC_Socio ..> UC_Clientes : <<extend>>
+UC_PT ..> UC_Clientes : <<extend>>
+UC_Cancelar ..> UC_Deportes : <<extend>>
+UC_Ocupacion .> UC_Instal : <<include>>
+UC_Conf .> UC_Login : <<include>>
+
+@enduml

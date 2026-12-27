@@ -1,0 +1,45 @@
+@startuml
+' === STADIO v4 - Secuencia: Registrar entrenamiento por entrenador personal ===
+skinparam defaultFontName "Arial"
+autonumber
+
+actor "Entrenador personal" as E
+participant "Front" as UI
+participant "API Laravel" as API
+database "MySQL" as DB
+
+E -> UI : abrir ficha de cliente PT y pulsar INICIAR ENTRENAMIENTO
+UI -> API : GET /clients/{clientId}/routine-assignments?from=today&to=today
+activate API
+API -> DB : comprobar cliente, complemento PT, asignacion y rutina de hoy
+DB --> API : datos
+alt Sin rutina asignada para hoy
+  API --> UI : 200 sin asignacion / 409 aviso
+  UI --> E : asigna una rutina en el calendario de hoy
+else Rutina de hoy disponible
+  API --> UI : 200 RoutineAssignment
+  UI --> E : abre runner con la rutina de hoy
+  loop Edicion de series y notas
+    E -> UI : peso, repeticiones, notas, series
+  end
+  E -> UI : FINALIZAR Y GUARDAR
+  UI -> API : POST /clients/{clientId}/training-logs\n{ routineId, exercises[] }
+  activate API
+  API -> DB : verificar entrenador asignado, PT y rutina de hoy
+  DB --> API : datos
+  API -> API : validar ejercicios, series, repeticiones y calcular volumen
+  alt Datos invalidos o no autorizado
+    API --> UI : 403/422 error
+    UI --> E : mensaje y no guarda
+  else Valido
+    API -> DB : transaccion: guardar training_log, ejercicios y series\ncon trainer_id
+    DB --> API : training_log
+    API -> API : actualizar progreso/auditoria
+    API --> UI : 201 TrainingLog
+    UI --> E : Entrenamiento registrado
+  end
+  deactivate API
+end
+deactivate API
+
+@enduml

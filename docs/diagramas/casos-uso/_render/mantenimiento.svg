@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="601px" preserveAspectRatio="none" style="width:481px;height:601px;" version="1.1" viewBox="0 0 481 601" width="481px" zoomAndPan="magnify"><defs><filter height="300%" id="f13b51ezl3fdik" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><!--MD5=[24738cae98720852e2a44e1283d12c6a]
+cluster STADIO--><rect fill="#FFFFFF" filter="url(#f13b51ezl3fdik)" height="566" style="stroke: #000000; stroke-width: 1.5;" width="269" x="201" y="24"/><text fill="#000000" font-family="Arial" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="51" x="310" y="39.1318">STADIO</text><ellipse cx="335.4525" cy="422.9905" fill="#FEFECE" filter="url(#f13b51ezl3fdik)" rx="60.4525" ry="14.4905" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="82" x="294.4525" y="427.5398">Iniciar sesion</text><ellipse cx="335.5878" cy="176.2176" fill="#FEFECE" filter="url(#f13b51ezl3fdik)" rx="81.5878" ry="18.7176" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="135" x="268.0878" y="180.7669">Consultar incidencias</text><ellipse cx="335.48" cy="83.096" fill="#FEFECE" filter="url(#f13b51ezl3fdik)" rx="108.48" ry="24.096" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="195" x="237.98" y="87.6453">Actualizar estado de incidencia</text><ellipse cx="335.6163" cy="353.0233" fill="#FEFECE" filter="url(#f13b51ezl3fdik)" rx="88.1163" ry="20.0233" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="150" x="260.6163" y="357.5726">Consultar equipamiento</text><ellipse cx="335.724" cy="256.1448" fill="#FEFECE" filter="url(#f13b51ezl3fdik)" rx="118.724" ry="26.1448" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="217" x="227.224" y="260.6941">Actualizar estado de equipamiento</text><ellipse cx="335.6587" cy="491.1317" fill="#FEFECE" filter="url(#f13b51ezl3fdik)" rx="81.1587" ry="18.6317" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="134" x="268.6587" y="495.6811">Recibir notificaciones</text><ellipse cx="335.4117" cy="558.8835" fill="#FEFECE" filter="url(#f13b51ezl3fdik)" rx="53.9117" ry="14.3835" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="72" x="299.4117" y="563.4328">Editar perfil</text><!--MD5=[2e4eab00735d44a6c9ba7b9c5652cf53]
+entity Mant--><ellipse cx="52" cy="331" fill="#FEFECE" filter="url(#f13b51ezl3fdik)" rx="16" ry="16" style="stroke: #A80036; stroke-width: 1.5;"/><path d="M52,351 C56,351 59,351 63,347 C71,347 79,355 79,363 L79,367 C79,371 75,375 71,375 L33,375 C29,375 25,371 25,367 L25,363 C25,355 33,347 41,347 C45,351 48,351 52,351 " fill="#FEFECE" filter="url(#f13b51ezl3fdik)" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="92" x="6" y="389.6318">Mantenimiento</text><!--MD5=[64733a3c93681f2003316c810993feb9]
+link Mant to UC_Login--><path d="M98.31,365.33 C125.68,372.69 161.28,382.11 193,390 C223.77,397.65 258.43,405.74 285.74,412 " fill="none" id="Mant-&gt;UC_Login" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="290.76,413.15,282.8785,407.2439,285.8859,412.0351,281.0947,415.0425,290.76,413.15" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[55e4e764d03b35a2e944f4113cfae808]
+link Mant to UC_Inc--><path d="M80.19,313.44 C105.33,280.33 145.84,234.92 193,212 C215.14,201.24 240.84,193.46 264.21,187.96 " fill="none" id="Mant-&gt;UC_Inc" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="269.16,186.82,259.4947,184.9275,264.2859,187.9349,261.2785,192.7261,269.16,186.82" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[7775e74fb563df14fc24b8a2485d402f]
+link Mant to UC_Cerrar--><path d="M68.12,313.26 C88.75,264.61 130.45,183.37 193,140 C214.73,124.93 241.03,112.95 265.04,103.93 " fill="none" id="Mant-&gt;UC_Cerrar" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="269.81,102.17,259.9825,101.5224,265.1173,103.8959,262.7439,109.0307,269.81,102.17" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[48568ec0cc0837274a073bf27f0a9e67]
+link Mant to UC_Equipo--><path d="M98.23,353 C136.92,353 193.83,353 242.11,353 " fill="none" id="Mant-&gt;UC_Equipo" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="247.35,353,238.35,349,242.35,353,238.35,357,247.35,353" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[73bb62afa44aa669d7b4b2ca09fc3df6]
+link Mant to UC_Estado--><path d="M98.19,314.31 C107.59,307.73 117.76,301.56 128,297 C157.95,283.67 192.27,274.65 224.21,268.55 " fill="none" id="Mant-&gt;UC_Estado" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="229.32,267.6,219.7338,265.3406,224.4069,268.5283,221.2192,273.2015,229.32,267.6" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[629b884a17038acdb6f7d02908d9c2bc]
+link Mant to UC_Notif--><path d="M98.11,392.73 C124.26,413.92 158.71,438.88 193,455 C215.49,465.57 241.5,473.32 265.04,478.87 " fill="none" id="Mant-&gt;UC_Notif" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="270.03,480.02,262.165,474.092,265.159,478.8915,260.3594,481.8855,270.03,480.02" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[493113eebae7c6e8890e37eccdcfc68d]
+link Mant to UC_Perfil--><path d="M73.02,392.5 C96.03,433.45 137.84,495.77 193,527 C219.1,541.78 251.54,549.73 278.77,554.01 " fill="none" id="Mant-&gt;UC_Perfil" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="283.79,554.77,275.4844,549.4768,278.8455,554.0269,274.2955,557.388,283.79,554.77" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[40728325e95e6a7eb5384c3eead7dd0f]
+link UC_Cerrar to UC_Inc--><path d="M335.5,107.1 C335.5,120.88 335.5,138.11 335.5,151.89 " fill="none" id="UC_Cerrar-&gt;UC_Inc" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="335.5,157.18,339.5,148.18,335.5,152.18,331.5,148.18,335.5,157.18" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Arial" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="55" x="297" y="137.4438">«include»</text><!--MD5=[342ee531371fc5692491afbb8dafcf59]
+link UC_Estado to UC_Equipo--><path d="M335.5,282.34 C335.5,296.4 335.5,313.62 335.5,327.55 " fill="none" id="UC_Estado-&gt;UC_Equipo" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="335.5,332.9,339.5,323.9,335.5,327.9,331.5,323.9,335.5,332.9" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Arial" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="55" x="297" y="312.6938">«include»</text><!--MD5=[747a1893c35a5e6bdfd8e79b7cfdb482]
+link UC_Inc to UC_Login--><path d="M258.11,181.91 C234.95,187.03 210.96,196.1 193,212 C178.42,224.9 146.55,278.37 157,321 C165.24,354.59 165.65,368.83 193,390 C215.03,407.05 244.34,415.55 270.65,419.69 " fill="none" id="UC_Inc-&gt;UC_Login" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="275.87,420.46,267.5495,415.1903,270.9234,419.7309,266.3829,423.1048,275.87,420.46" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Arial" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="55" x="129" y="318.1938">«include»</text><!--MD5=[107b013ad0f25f144f1909423170e1c1]
+@startuml
+left to right direction
+skinparam actorStyle awesome
+skinparam defaultFontName "Arial"
+
+actor "Mantenimiento" as Mant
+
+rectangle "STADIO" {
+  usecase "Iniciar sesion" as UC_Login
+  usecase "Consultar incidencias" as UC_Inc
+  usecase "Actualizar estado de incidencia" as UC_Cerrar
+  usecase "Consultar equipamiento" as UC_Equipo
+  usecase "Actualizar estado de equipamiento" as UC_Estado
+  usecase "Recibir notificaciones" as UC_Notif
+  usecase "Editar perfil" as UC_Perfil
+}
+
+Mant - -> UC_Login
+Mant - -> UC_Inc
+Mant - -> UC_Cerrar
+Mant - -> UC_Equipo
+Mant - -> UC_Estado
+Mant - -> UC_Notif
+Mant - -> UC_Perfil
+
+UC_Cerrar .> UC_Inc : <<include>>
+UC_Estado .> UC_Equipo : <<include>>
+UC_Inc .> UC_Login : <<include>>
+
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 11:22:07 CET 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: es
+Country: ES
+--></g></svg>

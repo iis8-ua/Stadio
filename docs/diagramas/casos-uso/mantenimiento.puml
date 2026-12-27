@@ -1,0 +1,31 @@
+@startuml
+' === STADIO v4 - Casos de uso: MANTENIMIENTO ===
+left to right direction
+skinparam actorStyle awesome
+skinparam defaultFontName "Arial"
+
+actor "Mantenimiento" as Mant
+
+rectangle "STADIO" {
+  usecase "Iniciar sesion" as UC_Login
+  usecase "Consultar incidencias" as UC_Inc
+  usecase "Actualizar estado de incidencia" as UC_Cerrar
+  usecase "Consultar equipamiento" as UC_Equipo
+  usecase "Actualizar estado de equipamiento" as UC_Estado
+  usecase "Recibir notificaciones" as UC_Notif
+  usecase "Editar perfil" as UC_Perfil
+}
+
+Mant --> UC_Login
+Mant --> UC_Inc
+Mant --> UC_Cerrar
+Mant --> UC_Equipo
+Mant --> UC_Estado
+Mant --> UC_Notif
+Mant --> UC_Perfil
+
+UC_Cerrar .> UC_Inc : <<include>>
+UC_Estado .> UC_Equipo : <<include>>
+UC_Inc .> UC_Login : <<include>>
+
+@enduml

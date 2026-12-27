@@ -1,0 +1,752 @@
+@startuml
+' === STADIO v4 - Diagrama entidad-relacion ===
+left to right direction
+skinparam defaultFontName "Arial"
+skinparam linetype ortho
+
+' ---------- Personas y acceso ----------
+entity "users" as users {
+  * id : uuid PK
+  ---
+  name : varchar
+  email : varchar UNIQUE
+  password_hash : varchar
+  email_verified_at : datetime
+  two_factor_secret : text
+  two_factor_recovery_codes : text
+  two_factor_confirmed_at : datetime
+  phone : varchar
+  avatar_url : varchar
+  sex : enum
+  birth_date : date
+  goal : varchar
+  weight : decimal
+  target_weight : decimal
+  frequency : varchar
+  role : enum <Rol>
+  status : enum <EstadoCliente>
+  created_at : datetime
+}
+
+entity "clients" as clients {
+  * id : uuid PK
+  ---
+  user_id : uuid FK
+  progress : int
+  joined_at : date
+}
+
+entity "employees" as employees {
+  * id : uuid PK
+  ---
+  user_id : uuid FK
+  schedule : varchar
+  availability : varchar
+  status : enum <EstadoCliente>
+}
+
+entity "employee_profiles" as employee_profiles {
+  * id : uuid PK
+  ---
+  employee_id : uuid FK
+  profile : enum <PerfilPersonal>
+}
+
+entity "client_memberships" as memberships {
+  * id : uuid PK
+  ---
+  client_id : uuid FK UNIQUE
+  updated_at : datetime
+}
+
+entity "membership_addons" as membership_addons {
+  * id : uuid PK
+  ---
+  client_membership_id : uuid FK
+  addon : enum <ComplementoSocio>
+}
+
+entity "vacation_periods" as vacations {
+  * id : uuid PK
+  ---
+  employee_id : uuid FK
+  start_date : date
+  end_date : date
+}
+
+entity "push_tokens" as push_tokens {
+  * id : uuid PK
+  ---
+  user_id : uuid FK
+  token : varchar UNIQUE
+  platform : varchar
+  last_seen_at : datetime
+}
+
+entity "personal_access_tokens" as pat {
+  * id : bigint PK
+  ---
+  tokenable_type : varchar
+  tokenable_id : uuid
+  name : varchar
+  abilities : json
+  expires_at : datetime
+}
+
+entity "audit_logs" as audit_logs {
+  * id : uuid PK
+  ---
+  user_id : uuid FK NULL
+  user_name : varchar
+  action : varchar
+  entity : varchar
+  detail : text
+  created_at : datetime
+}
+
+' ---------- Clases y reservas ----------
+entity "class_types" as class_types {
+  * id : uuid PK
+  ---
+  name : varchar
+  description : text
+  category : varchar
+  default_duration : varchar
+  default_capacity : int
+  active : boolean
+}
+
+entity "class_sessions" as class_sessions {
+  * id : uuid PK
+  ---
+  class_type_id : uuid FK
+  date : date
+  start_time : varchar
+  duration : varchar
+  room : varchar
+  trainer_id : uuid FK NULL
+  capacity : int
+  materials : json
+  cancelled : boolean
+}
+
+entity "class_bookings" as class_bookings {
+  * id : uuid PK
+  ---
+  class_session_id : uuid FK
+  client_id : uuid FK
+  status : enum <EstadoReserva>
+  created_at : datetime
+}
+
+' ---------- Entrenamiento y rutinas ----------
+entity "exercises" as exercises {
+  * id : varchar PK
+  ---
+  name : varchar
+  body_part : varchar
+  muscle_group : varchar
+  difficulty : varchar
+  equipment : varchar
+  short_description : text
+  instructions : text
+  gif_url : varchar
+}
+
+entity "routines" as routines {
+  * id : uuid PK
+  ---
+  name : varchar
+  goal : varchar
+  frequency : varchar
+  owner_type : enum
+  owner_id : uuid
+}
+
+entity "routine_exercises" as routine_exercises {
+  * id : uuid PK
+  ---
+  routine_id : uuid FK
+  exercise_id : varchar FK
+  order_index : int
+  notes : text
+}
+
+entity "routine_sets" as routine_sets {
+  * id : uuid PK
+  ---
+  routine_exercise_id : uuid FK
+  weight : varchar
+  reps : varchar
+  rest : varchar
+  rir : varchar
+  rpe : varchar
+}
+
+entity "routine_assignments" as routine_assignments {
+  * id : uuid PK
+  ---
+  client_id : uuid FK
+  routine_id : uuid FK
+  assigned_date : date
+}
+
+entity "training_logs" as training_logs {
+  * id : uuid PK
+  ---
+  client_id : uuid FK
+  trainer_id : uuid FK NULL
+  routine_id : uuid FK NULL
+  routine_name : varchar
+  goal : varchar
+  date : date
+  time : varchar
+  duration_minutes : int
+  volume : decimal
+  calories : int
+  recorded_at : datetime
+}
+
+entity "training_log_exercises" as training_log_exercises {
+  * id : uuid PK
+  ---
+  training_log_id : uuid FK
+  exercise_id : varchar FK NULL
+  name : varchar
+  body_part : varchar
+  notes : text
+}
+
+entity "training_log_sets" as training_log_sets {
+  * id : uuid PK
+  ---
+  training_log_exercise_id : uuid FK
+  weight : decimal
+  reps : int
+  set_index : int
+}
+
+entity "goals" as goals {
+  * id : uuid PK
+  ---
+  client_id : uuid FK
+  type : varchar
+  name : varchar
+  start_date : date
+  deadline : date
+  config : json
+}
+
+entity "measurements" as measurements {
+  * id : uuid PK
+  ---
+  client_id : uuid FK
+  date : date
+  weight : decimal
+  body_fat : decimal
+  muscle_mass : decimal
+  waist : decimal
+  hip : decimal
+  chest : decimal
+  arm : decimal
+  thigh : decimal
+}
+
+entity "personal_training_sessions" as pt_sessions {
+  * id : uuid PK
+  ---
+  client_id : uuid FK
+  trainer_id : uuid FK
+  service_type : enum
+  date : date
+  start_time : varchar
+  end_time : varchar
+  duration_minutes : int
+  status : enum
+  rejection_reason : varchar NULL
+  price : decimal NULL
+  created_at : datetime
+}
+
+' ---------- Deportes ----------
+entity "sport_levels" as sport_levels {
+  * id : uuid PK
+  ---
+  sport : enum <Deporte>
+  name : varchar
+  order_index : int
+  active : boolean
+}
+
+entity "sport_profiles" as sport_profiles {
+  * id : uuid PK
+  ---
+  client_id : uuid FK
+  sport : enum <Deporte>
+  level_id : uuid FK
+  rating : decimal
+  questionnaire : json
+  updated_at : datetime
+}
+
+entity "sports_class_sessions" as sports_sessions {
+  * id : uuid PK
+  ---
+  sport : enum <Deporte>
+  category : enum <CategoriaGenero>
+  level_id : uuid FK
+  date : date
+  start_time : varchar
+  end_time : varchar
+  court : varchar
+  monitor_id : uuid FK
+  capacity : int NULL
+  price : decimal NULL
+  status : varchar
+}
+
+entity "sports_reservations" as sports_reservations {
+  * id : uuid PK
+  ---
+  owner_id : uuid FK
+  service_type : enum
+  sport : enum <Deporte>
+  title : varchar
+  date : date
+  start_time : varchar
+  end_time : varchar
+  duration_minutes : int
+  session_id : uuid FK NULL
+  court : varchar NULL
+  trainer_id : uuid FK NULL
+  participants : int NULL
+  modality : varchar NULL
+  status : enum <EstadoReserva>
+  relocated_from_reservation_id : uuid FK NULL
+  created_at : datetime
+}
+
+entity "sports_bonuses" as sports_bonuses {
+  * id : uuid PK
+  ---
+  owner_id : uuid FK
+  sport : enum <Deporte>
+  total_sessions : int
+  remaining_sessions : int
+  modality : varchar
+  created_at : datetime
+}
+
+entity "sports_attendance" as sports_attendance {
+  * id : uuid PK
+  ---
+  reservation_id : uuid FK
+  client_id : uuid FK
+  session_id : uuid FK
+  status : enum
+  recorded_at : datetime
+}
+
+entity "client_behavior" as client_behavior {
+  * client_id : uuid PK FK
+  ---
+  score : decimal
+  updated_at : datetime
+}
+
+entity "behavior_history" as behavior_history {
+  * id : uuid PK
+  ---
+  client_id : uuid FK
+  kind : enum
+  delta : decimal
+  resulting_score : decimal
+  attendance : varchar NULL
+  session_id : uuid FK NULL
+  reason : varchar NULL
+  created_by : uuid FK NULL
+  created_at : datetime
+}
+
+entity "tournaments" as tournaments {
+  * id : uuid PK
+  ---
+  name : varchar
+  description : text
+  sport : enum <Deporte>
+  format : enum
+  category : enum <CategoriaGenero>
+  min_level_id : uuid FK
+  date : date
+  start_time : varchar
+  registration_deadline : date
+  max_participants : int
+  court : varchar
+  status : enum <EstadoTorneo>
+  created_by : uuid FK
+  created_at : datetime
+  updated_at : datetime
+}
+
+entity "tournament_registrations" as tournament_registrations {
+  * id : uuid PK
+  ---
+  tournament_id : uuid FK
+  player_id : uuid FK
+  partner_id : uuid FK NULL
+  status : varchar
+  created_at : datetime
+}
+
+entity "tournament_matches" as tournament_matches {
+  * id : uuid PK
+  ---
+  tournament_id : uuid FK
+  round : int
+  position : int
+  home_registration_id : uuid FK NULL
+  away_registration_id : uuid FK NULL
+  winner_registration_id : uuid FK NULL
+  status : varchar
+  sets : json
+}
+
+entity "service_prices" as service_prices {
+  * id : uuid PK
+  ---
+  key : varchar UNIQUE
+  label : varchar
+  amount : decimal
+  currency : varchar
+  active : boolean
+  updated_by : uuid FK NULL
+  updated_at : datetime
+}
+
+entity "payments" as payments {
+  * id : uuid PK
+  ---
+  user_id : uuid FK
+  service_type : enum
+  concept : varchar
+  amount : decimal
+  currency : varchar
+  status : enum
+  provider : varchar
+  provider_reference : varchar NULL
+  checkout_session_id : varchar NULL
+  related_type : varchar NULL
+  related_id : uuid NULL
+  expires_at : datetime NULL
+  paid_at : datetime NULL
+  refunded_at : datetime NULL
+  created_at : datetime
+  updated_at : datetime
+}
+
+entity "payment_events" as payment_events {
+  * id : uuid PK
+  ---
+  payment_id : uuid FK NULL
+  stripe_event_id : varchar UNIQUE
+  type : varchar
+  payload : json
+  processed_at : datetime
+}
+
+' ---------- Instalaciones y ocupacion ----------
+entity "facility_categories" as facility_categories {
+  * id : uuid PK
+  ---
+  name : varchar
+  description : text
+  active : boolean
+}
+
+entity "facility_spaces" as facility_spaces {
+  * id : uuid PK
+  ---
+  category_id : uuid FK NULL
+  name : varchar
+  type : varchar
+  capacity : int
+  status : varchar
+  plan_x : decimal NULL
+  plan_y : decimal NULL
+  plan_width : decimal NULL
+  plan_height : decimal NULL
+}
+
+entity "equipment" as equipment {
+  * id : uuid PK
+  ---
+  space_id : uuid FK NULL
+  name : varchar
+  type : varchar
+  location : varchar
+  status : enum <EstadoEquipo>
+  last_maintenance : date NULL
+  next_maintenance : date NULL
+}
+
+entity "facility_reservations" as facility_reservations {
+  * id : uuid PK
+  ---
+  owner_id : uuid FK
+  space_id : uuid FK
+  title : varchar
+  date : date
+  start_time : varchar
+  end_time : varchar
+  duration_minutes : int
+  price : decimal NULL
+  status : enum <EstadoReserva>
+  created_at : datetime
+}
+
+entity "occupancy_records" as occupancy_records {
+  * id : uuid PK
+  ---
+  date : date
+  time : varchar
+  zones : json
+  total : int
+  created_by : uuid FK
+  created_at : datetime
+}
+
+entity "incidents" as incidents {
+  * id : uuid PK
+  ---
+  space_id : uuid FK NULL
+  equipment_id : uuid FK NULL
+  title : varchar
+  description : text
+  location : varchar
+  area : varchar
+  severity : enum <SeveridadIncidencia>
+  status : enum <EstadoIncidencia>
+  responsible : varchar NULL
+  service_impact : boolean
+  notify_clients : boolean
+  safety_risk : boolean
+  created_by : uuid FK
+  resolved_at : datetime NULL
+}
+
+entity "maintenance_records" as maintenance_records {
+  * id : uuid PK
+  ---
+  equipment_id : uuid FK
+  kind : enum
+  status : enum
+  date : date
+  notes : text
+  responsible : varchar NULL
+}
+
+' ---------- Comunicacion, comunidad y ajustes ----------
+entity "notification_types" as notification_types {
+  * id : uuid PK
+  ---
+  name : varchar
+  description : varchar
+  category : varchar
+  color : varchar
+  style : varchar
+  active : boolean
+}
+
+entity "notifications" as notifications {
+  * id : uuid PK
+  ---
+  user_id : uuid FK NULL
+  role : varchar NULL
+  type : enum <TipoNotificacion>
+  notification_type_id : uuid FK NULL
+  title : varchar
+  message : text
+  read_at : datetime NULL
+  archived_at : datetime NULL
+  created_at : datetime
+}
+
+entity "broadcasts" as broadcasts {
+  * id : uuid PK
+  ---
+  title : varchar
+  message : text
+  type : enum <TipoNotificacion>
+  target_roles : json
+  target_profile : varchar NULL
+  created_by : uuid FK
+  created_at : datetime
+}
+
+entity "notification_rules" as notification_rules {
+  * id : uuid PK
+  ---
+  label : varchar
+  enabled : boolean
+  lead_minutes : int NULL
+  channels : json
+}
+
+entity "integrations" as integrations {
+  * id : uuid PK
+  ---
+  name : enum
+  status : varchar
+  config : json
+  last_sync : datetime NULL
+  updated_at : datetime
+}
+
+entity "promotion_categories" as promotion_categories {
+  * id : uuid PK
+  ---
+  name : varchar
+  active : boolean
+}
+
+entity "promotions" as promotions {
+  * id : uuid PK
+  ---
+  category_id : uuid FK
+  title : varchar
+  description : text
+  status : varchar
+  start_date : date NULL
+  end_date : date NULL
+  price_label : varchar NULL
+  conditions : json
+  actions : json
+  image_url : varchar NULL
+}
+
+entity "community_challenges" as challenges {
+  * id : uuid PK
+  ---
+  title : varchar
+  description : text
+  status : varchar
+  start_date : date
+  end_date : date
+  points : int
+}
+
+entity "challenge_participants" as challenge_participants {
+  * id : uuid PK
+  ---
+  challenge_id : uuid FK
+  client_id : uuid FK
+  joined_at : datetime
+}
+
+entity "community_achievements" as achievements {
+  * id : uuid PK
+  ---
+  name : varchar
+  description : text
+  icon : varchar
+  points : int
+  active : boolean
+}
+
+entity "community_levels" as community_levels {
+  * id : uuid PK
+  ---
+  name : varchar
+  min_points : int
+  color : varchar
+}
+
+entity "gym_settings" as gym_settings {
+  * id : uuid PK
+  ---
+  name : varchar
+  tax_id : varchar
+  capacity : int
+  email : varchar
+  phone : varchar
+  address : varchar
+  updated_by : uuid FK
+  updated_at : datetime
+}
+
+entity "role_permissions" as role_permissions {
+  * id : uuid PK
+  ---
+  role : varchar
+  permissions : json
+}
+
+' ---------- Relaciones ----------
+users ||--o| clients
+users ||--o| employees
+clients ||--|| memberships
+memberships ||--o{ membership_addons
+employees ||--o{ employee_profiles
+employees ||--o{ vacations
+users ||--o{ push_tokens
+users ||--o{ audit_logs
+users ||--o{ payments
+users ||--o{ personal_access_tokens
+users ||--o{ notifications
+
+class_types ||--o{ class_sessions
+class_sessions ||--o{ class_bookings
+clients ||--o{ class_bookings
+employees ||--o{ class_sessions
+routines ||--o{ routine_exercises
+exercises ||--o{ routine_exercises
+routine_exercises ||--o{ routine_sets
+clients ||--o{ routine_assignments
+routines ||--o{ routine_assignments
+clients ||--o{ training_logs
+employees ||--o{ training_logs
+training_logs ||--o{ training_log_exercises
+training_log_exercises ||--o{ training_log_sets
+clients ||--o{ goals
+clients ||--o{ measurements
+clients ||--o{ pt_sessions
+employees ||--o{ pt_sessions
+payments ||--o| pt_sessions
+
+sport_levels ||--o{ sport_profiles
+clients ||--o{ sport_profiles
+sport_levels ||--o{ sports_class_sessions
+employees ||--o{ sports_class_sessions
+sports_class_sessions ||--o{ sports_reservations
+clients ||--o{ sports_reservations
+clients ||--o{ sports_bonuses
+sports_reservations ||--o| sports_attendance
+payments ||--o| sports_reservations
+payments ||--o| sports_bonuses
+clients ||--o{ sports_attendance
+clients ||--|| client_behavior
+client_behavior ||--o{ behavior_history
+tournaments ||--o{ tournament_registrations
+clients ||--o{ tournament_registrations
+tournaments ||--o{ tournament_matches
+tournament_registrations ||--o{ tournament_matches
+
+facility_categories ||--o{ facility_spaces
+facility_spaces ||--o{ equipment
+clients ||--o{ facility_reservations
+facility_spaces ||--o{ facility_reservations
+payments ||--o| facility_reservations
+equipment ||--o{ maintenance_records
+facility_spaces ||--o{ incidents
+equipment ||--o{ incidents
+users ||--o{ occupancy_records
+
+notification_types ||--o{ notifications
+users ||--o{ notifications
+broadcasts ||--o{ notifications
+payments ||--o{ payment_events
+promotion_categories ||--o{ promotions
+community_challenges ||--o{ challenge_participants
+clients ||--o{ challenge_participants
+
+@enduml

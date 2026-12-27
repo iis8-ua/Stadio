@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="1089px" preserveAspectRatio="none" style="width:701px;height:1089px;" version="1.1" viewBox="0 0 701 1089" width="701px" zoomAndPan="magnify"><defs><filter height="300%" id="fzjplsaxl8jcn" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><!--MD5=[24738cae98720852e2a44e1283d12c6a]
+cluster STADIO--><rect fill="#FFFFFF" filter="url(#fzjplsaxl8jcn)" height="911" style="stroke: #000000; stroke-width: 1.5;" width="570" x="120" y="79.44"/><text fill="#000000" font-family="Arial" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="51" x="379.5" y="94.5718">STADIO</text><ellipse cx="274.4525" cy="211.4305" fill="#FEFECE" filter="url(#fzjplsaxl8jcn)" rx="60.4525" ry="14.4905" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="82" x="233.4525" y="215.9798">Iniciar sesion</text><ellipse cx="274.3772" cy="130.3154" fill="#FEFECE" filter="url(#fzjplsaxl8jcn)" rx="64.8772" ry="15.3754" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="94" x="227.3772" y="134.8648">Ver dashboard</text><ellipse cx="600.7767" cy="473.3953" fill="#FEFECE" filter="url(#fzjplsaxl8jcn)" rx="72.7767" ry="16.9553" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="114" x="543.7767" y="477.9447">Gestionar clientes</text><ellipse cx="274.6099" cy="291.562" fill="#FEFECE" filter="url(#fzjplsaxl8jcn)" rx="138.6099" ry="30.122" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="259" x="145.1099" y="296.1113">Gestionar tipos de socio y complementos</text><ellipse cx="274.6012" cy="383.4602" fill="#FEFECE" filter="url(#fzjplsaxl8jcn)" rx="120.6012" ry="26.5202" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="221" x="164.1012" y="388.0096">Gestionar empleados y vacaciones</text><ellipse cx="274.5693" cy="473.2539" fill="#FEFECE" filter="url(#fzjplsaxl8jcn)" rx="129.5693" ry="28.3139" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="240" x="154.5693" y="477.8032">Consultar cuentas y correo de acceso</text><ellipse cx="274.2951" cy="561.499" fill="#FEFECE" filter="url(#fzjplsaxl8jcn)" rx="110.7951" ry="24.559" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="200" x="174.2951" y="566.0483">Consultar reservas y ocupacion</text><ellipse cx="274.5951" cy="642.659" fill="#FEFECE" filter="url(#fzjplsaxl8jcn)" rx="96.5951" ry="21.719" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="169" x="190.0951" y="647.2083">Consultar pagos y estados</text><ellipse cx="274.2667" cy="721.2933" fill="#FEFECE" filter="url(#fzjplsaxl8jcn)" rx="99.7667" ry="22.3533" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="176" x="186.2667" y="725.8426">Consultar clases y deportes</text><ellipse cx="274.6587" cy="797.5717" fill="#FEFECE" filter="url(#fzjplsaxl8jcn)" rx="81.1587" ry="18.6317" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="134" x="207.6587" y="802.1211">Consultar comunidad</text><ellipse cx="274.3194" cy="880.2039" fill="#FEFECE" filter="url(#fzjplsaxl8jcn)" rx="134.3194" ry="29.2639" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="250" x="149.3194" y="884.7532">Gestionar notificaciones y comunicados</text><ellipse cx="274.4117" cy="959.3235" fill="#FEFECE" filter="url(#fzjplsaxl8jcn)" rx="53.9117" ry="14.3835" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="72" x="238.4117" y="963.8728">Editar perfil</text><!--MD5=[f9c6637e070ab792605377bad397509c]
+entity Rec--><ellipse cx="39.5" cy="539.44" fill="#FEFECE" filter="url(#fzjplsaxl8jcn)" rx="16" ry="16" style="stroke: #A80036; stroke-width: 1.5;"/><path d="M39.5,559.44 C43.5,559.44 46.5,559.44 50.5,555.44 C58.5,555.44 66.5,563.44 66.5,571.44 L66.5,575.44 C66.5,579.44 62.5,583.44 58.5,583.44 L20.5,583.44 C16.5,583.44 12.5,579.44 12.5,575.44 L12.5,571.44 C12.5,563.44 20.5,555.44 28.5,555.44 C32.5,559.44 35.5,559.44 39.5,559.44 " fill="#FEFECE" filter="url(#fzjplsaxl8jcn)" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="Arial" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="67" x="6" y="598.0718">Recepcion</text><path d="M168.5,7.94 L168.5,62.7862 L380.5,62.7862 L380.5,17.94 L370.5,7.94 L168.5,7.94 " fill="#FBFB77" filter="url(#fzjplsaxl8jcn)" style="stroke: #A80036; stroke-width: 1.0;"/><path d="M370.5,7.94 L370.5,17.94 L380.5,17.94 L370.5,7.94 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Arial" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="160" x="174.5" y="25.1338">Sin acceso a configuracion,</text><text fill="#000000" font-family="Arial" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="191" x="174.5" y="40.0826">promociones ni gestion completa</text><text fill="#000000" font-family="Arial" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="98" x="174.5" y="55.0313">de instalaciones.</text><!--MD5=[8e739483797876b39b77ce8ca917e9b5]
+link Rec to UC_Login--><path d="M44.07,521.85 C51.79,445.46 72.59,281.85 112,243.44 C137.65,218.44 176.88,210.25 210.25,208.4 " fill="none" id="Rec-&gt;UC_Login" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="215.55,208.15,206.3767,204.5652,210.5552,208.3783,206.7421,212.5568,215.55,208.15" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[162db16983981f6fa4ddc725205a6658]
+link Rec to UC_Dash--><path d="M42.8,521.81 C48.66,434.58 66.97,229.69 112,179.44 C135.66,153.03 173.05,140.64 205.89,134.91 " fill="none" id="Rec-&gt;UC_Dash" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="211.12,134.05,201.5883,131.5706,206.1869,134.865,202.8924,139.4636,211.12,134.05" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[5a8f8589fabd4907e7da6e7c129e0a04]
+link Rec to UC_Clientes--><path d="M40.86,601.28 C42.67,698.11 53.11,941.53 112,991.44 C214.06,1077.93 303.52,1068.31 413,991.44 C583.94,871.41 599.31,579.03 600.14,495.85 " fill="none" id="Rec-&gt;UC_Clientes" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="600.18,490.68,596.1286,499.657,600.1514,495.6799,604.1285,499.7027,600.18,490.68" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[d1fd48581f9e6e9b5556a58d70405044]
+link Rec to UC_Socio--><path d="M42.42,521.57 C46.95,472.09 62.05,388.26 112,339.44 C124.71,327.01 140.5,317.78 157.17,310.92 " fill="none" id="Rec-&gt;UC_Socio" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="161.9,309.05,152.0596,308.6421,157.2508,310.8897,155.0032,316.0809,161.9,309.05" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[1b983c2973835437245212382b817438]
+link Rec to UC_Emp--><path d="M52.09,521.77 C62.88,491.65 81.9,451.44 112,427.44 C128.09,414.6 147.64,405.5 167.5,399.05 " fill="none" id="Rec-&gt;UC_Emp" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="172.28,397.55,162.4947,396.4332,167.5101,399.0495,164.8939,404.065,172.28,397.55" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[a1f59da1c5e19390af0affb8a95c7188]
+link Rec to UC_Cuentas--><path d="M73.05,539.97 C84.96,532.75 98.76,525.1 112,519.44 C133.64,510.18 157.7,502.18 180.5,495.57 " fill="none" id="Rec-&gt;UC_Cuentas" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="185.35,494.18,175.5985,492.7987,180.5413,495.5498,177.7902,500.4927,185.35,494.18" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[4eed04ed50b0ca50157307d8b45a0260]
+link Rec to UC_Reservas--><path d="M73.39,561.44 C95.89,561.44 127.2,561.44 158.37,561.44 " fill="none" id="Rec-&gt;UC_Reservas" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="163.37,561.44,154.37,557.44,158.37,561.44,154.37,565.44,163.37,561.44" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[59f00d485b097fb14977e3398e248dda]
+link Rec to UC_Pagos--><path d="M73.28,583.43 C85.1,590.61 98.79,598.1 112,603.44 C137.81,613.87 167.1,621.97 193.59,628.03 " fill="none" id="Rec-&gt;UC_Pagos" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="198.51,629.14,190.6121,623.2559,193.6328,628.0387,188.85,631.0594,198.51,629.14" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[07db435257b931be1987e99005bee618]
+link Rec to UC_Clases--><path d="M54.69,601.14 C66.17,627.71 84.92,661.36 112,681.44 C131.28,695.73 155.06,704.96 178.38,710.91 " fill="none" id="Rec-&gt;UC_Clases" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="183.35,712.13,175.5554,706.1097,178.4926,710.9442,173.6581,713.8815,183.35,712.13" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[fbf9fec5cd379a9143341b9195893dbb]
+link Rec to UC_Comunidad--><path d="M43.53,601.15 C49.19,646.68 65.43,720.31 112,761.44 C133.08,780.05 161.66,789.7 188.92,794.51 " fill="none" id="Rec-&gt;UC_Comunidad" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="193.99,795.35,185.7599,789.9403,189.0565,794.5373,184.4595,797.8339,193.99,795.35" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[a7c8c6b1986a740f3a8689492271a229]
+link Rec to UC_Notif--><path d="M46.05,601.05 C56.24,668.23 79.85,800.43 112,833.44 C124.48,846.25 140.23,855.62 156.97,862.46 " fill="none" id="Rec-&gt;UC_Notif" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="161.72,864.33,154.8045,857.3174,157.0659,862.5026,151.8807,864.764,161.72,864.33" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[48871413307d8a13eea88548aaa9a029]
+link Rec to UC_Perfil--><path d="M42.79,601.01 C48.54,685.97 66.51,881.83 112,927.44 C139.13,954.64 182.28,962.1 217.16,963.05 " fill="none" id="Rec-&gt;UC_Perfil" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="222.24,963.14,213.3099,958.9863,217.2407,963.0543,213.1728,966.9851,222.24,963.14" style="stroke: #A80036; stroke-width: 1.0;"/><!--MD5=[03c2c73114a97f65f2324c6d2460b63e]
+link UC_Dash to UC_Login--><path d="M274.5,146.03 C274.5,158.9 274.5,177.27 274.5,191.26 " fill="none" id="UC_Dash-&gt;UC_Login" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="274.5,196.58,278.5,187.58,274.5,191.58,270.5,187.58,274.5,196.58" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Arial" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="55" x="236" y="176.6338">«include»</text><!--MD5=[66fbea37e14fe348fdc35b8d3bc618b2]
+link UC_Socio to UC_Clientes--><path d="M357.1,315.61 C375.89,322.35 395.5,330.35 413,339.44 C476.7,372.5 543.11,425.17 577.04,453.63 " fill="none" id="UC_Socio-&gt;UC_Clientes" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="581.02,456.98,576.7184,448.1202,577.1977,453.7567,571.5611,454.2359,581.02,456.98" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Arial" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="53" x="444" y="355.6338">«extend»</text><!--MD5=[eec8a7e76b46298a85869614d581a922]
+link UC_Cuentas to UC_Clientes--><path d="M404.22,473.44 C444.36,473.44 487.36,473.44 522.81,473.44 " fill="none" id="UC_Cuentas-&gt;UC_Clientes" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="527.98,473.44,518.98,469.44,522.98,473.44,518.98,477.44,527.98,473.44" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="Arial" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="53" x="444" y="470.6338">«extend»</text><!--MD5=[2a59a8ee7f988f7921a88fb082c4ae49]
+link Rec to GMN236--><path d="M41.66,521.74 C45.33,421.88 59.77,163.55 112,98.44 C126.5,80.36 146.89,67.46 168.31,58.25 " fill="none" id="Rec-GMN236" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><!--MD5=[8e9161ae6ec47b92e916e6713b09e068]
+@startuml
+left to right direction
+skinparam actorStyle awesome
+skinparam defaultFontName "Arial"
+
+actor "Recepcion" as Rec
+
+rectangle "STADIO" {
+  usecase "Iniciar sesion" as UC_Login
+  usecase "Ver dashboard" as UC_Dash
+  usecase "Gestionar clientes" as UC_Clientes
+  usecase "Gestionar tipos de socio y complementos" as UC_Socio
+  usecase "Gestionar empleados y vacaciones" as UC_Emp
+  usecase "Consultar cuentas y correo de acceso" as UC_Cuentas
+  usecase "Consultar reservas y ocupacion" as UC_Reservas
+  usecase "Consultar pagos y estados" as UC_Pagos
+  usecase "Consultar clases y deportes" as UC_Clases
+  usecase "Consultar comunidad" as UC_Comunidad
+  usecase "Gestionar notificaciones y comunicados" as UC_Notif
+  usecase "Editar perfil" as UC_Perfil
+}
+
+Rec - -> UC_Login
+Rec - -> UC_Dash
+Rec - -> UC_Clientes
+Rec - -> UC_Socio
+Rec - -> UC_Emp
+Rec - -> UC_Cuentas
+Rec - -> UC_Reservas
+Rec - -> UC_Pagos
+Rec - -> UC_Clases
+Rec - -> UC_Comunidad
+Rec - -> UC_Notif
+Rec - -> UC_Perfil
+
+UC_Dash .> UC_Login : <<include>>
+UC_Socio ..> UC_Clientes : <<extend>>
+UC_Cuentas ..> UC_Clientes : <<extend>>
+
+note right of Rec
+  Sin acceso a configuracion,
+  promociones ni gestion completa
+  de instalaciones.
+end note
+
+@enduml
+
+PlantUML version 1.2020.02(Sun Mar 01 11:22:07 CET 2020)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-24.04.1-Ubuntu
+Operating System: Linux
+Default Encoding: UTF-8
+Language: es
+Country: ES
+--></g></svg>

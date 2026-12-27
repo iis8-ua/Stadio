@@ -1,0 +1,625 @@
+@startuml
+' === STADIO v4 - Diagrama de clases (dominio) ===
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam defaultFontName "Arial"
+skinparam classFontSize 12
+
+' ======================= ENUMERADOS =======================
+enum Rol {
+  CLIENTE
+  PERSONAL
+  ADMINISTRACION
+  RECEPCION
+  MANTENIMIENTO
+}
+
+enum PerfilPersonal {
+  ENTRENADOR_PERSONAL
+  INSTRUCTOR_CLASES
+  INSTRUCTOR_FITNESS
+  MONITOR_DEPORTIVO
+}
+
+enum EstadoCliente {
+  ACTIVO
+  INACTIVO
+}
+
+enum ComplementoSocio {
+  SCT
+  PADEL
+  TENIS
+  PT
+}
+
+enum EstadoReserva {
+  CONFIRMADA
+  CANCELADA
+  FINALIZADA
+  REUBICADA
+}
+
+enum Deporte {
+  PADEL
+  TENIS
+}
+
+enum CategoriaGenero {
+  FEMENINO
+  MASCULINO
+  ADULTOS
+  MIXTO
+}
+
+enum EstadoIncidencia {
+  ABIERTA
+  EN_PROCESO
+  RESUELTA
+}
+
+enum SeveridadIncidencia {
+  BAJA
+  MEDIA
+  ALTA
+  CRITICA
+}
+
+enum EstadoEquipo {
+  DISPONIBLE
+  MANTENIMIENTO
+  FUERA_DE_SERVICIO
+  NO_DISPONIBLE
+}
+
+enum EstadoTorneo {
+  BORRADOR
+  PUBLICADO
+  CERRADO
+  FINALIZADO
+}
+
+enum EstadoPago {
+  PENDIENTE
+  PAGADO
+  FALLIDO
+  CANCELADO
+  CADUCADO
+  REEMBOLSADO
+}
+
+enum TipoNotificacion {
+  INFO
+  AVISO
+  EXITO
+  ERROR
+}
+
+enum EstadoSesionPT {
+  PENDIENTE
+  CONFIRMADA
+  RECHAZADA
+}
+
+' ======================= PERSONAS Y ACCESO =======================
+package "Personas y acceso" {
+  class Usuario {
+    - id : UUID
+    - nombre : String
+    - email : String
+    - hashContrasena : String
+    - emailVerificado : boolean
+    - dosFactores : boolean
+    - telefono : String
+    - avatarUrl : String
+    - rol : Rol
+    - estado : EstadoCliente
+    - fechaAlta : Date
+  }
+
+  class Cliente {
+    - id : UUID
+    - objetivo : String
+    - peso : Double
+    - pesoObjetivo : Double
+    - frecuencia : String
+    - progreso : int
+  }
+
+  class MembresiaCliente {
+    - base : String
+    - complementos : Set<ComplementoSocio>
+    - actualizadaEn : DateTime
+  }
+
+  class Empleado {
+    - id : UUID
+    - horario : String
+    - disponibilidad : String
+    - estado : EstadoCliente
+  }
+
+  class PerfilAsignado {
+    - perfil : PerfilPersonal
+  }
+
+  class PeriodoVacaciones {
+    - id : UUID
+    - inicio : Date
+    - fin : Date
+  }
+
+  class TokenPush {
+    - id : UUID
+    - token : String
+    - plataforma : String
+    - ultimaConexion : DateTime
+  }
+
+  class Auditoria {
+    - id : UUID
+    - usuario : String
+    - accion : String
+    - entidad : String
+    - detalle : String
+    - fecha : DateTime
+  }
+}
+
+Usuario "1" -- "0..1" Cliente
+Usuario "1" -- "0..1" Empleado
+Cliente "1" *-- "1" MembresiaCliente
+Empleado "1" *-- "1..*" PerfilAsignado
+Empleado "1" -- "*" PeriodoVacaciones
+Usuario "1" -- "*" TokenPush
+Usuario "1" -- "*" Auditoria
+
+' ======================= CLASES Y ENTRENAMIENTO =======================
+package "Clases y entrenamiento" {
+  class Clase {
+    - id : UUID
+    - nombre : String
+    - descripcion : String
+    - categoria : String
+    - duracion : int
+    - capacidad : int
+    - activa : boolean
+  }
+
+  class TipoClase {
+    - id : UUID
+    - nombre : String
+    - activo : boolean
+  }
+
+  class SesionClase {
+    - id : UUID
+    - fecha : Date
+    - hora : String
+    - duracion : int
+    - sala : String
+    - aforo : int
+    - plazasOcupadas : int
+    - materiales : List<String>
+    - cancelada : boolean
+  }
+
+  class ReservaClase {
+    - id : UUID
+    - estado : EstadoReserva
+    - fechaReserva : DateTime
+  }
+
+  class Ejercicio {
+    - id : String
+    - nombre : String
+    - grupoMuscular : String
+    - equipo : String
+    - descripcion : String
+    - imagenUrl : String
+  }
+
+  class Rutina {
+    - id : UUID
+    - nombre : String
+    - objetivo : String
+    - frecuencia : String
+    - propietarioTipo : String
+  }
+
+  class RutinaEjercicio {
+    - orden : int
+    - series : List<SeriePlan>
+  }
+
+  class SeriePlan {
+    - peso : Double
+    - repeticiones : String
+    - descanso : int
+    - rir : Double
+    - rpe : Double
+  }
+
+  class AsignacionRutina {
+    - fecha : Date
+  }
+
+  class Entrenamiento {
+    - id : UUID
+    - fecha : Date
+    - hora : String
+    - duracion : int
+    - volumen : Double
+    - calorias : int
+    - notas : String
+  }
+
+  class SerieEntrenamiento {
+    - peso : Double
+    - repeticiones : int
+    - notas : String
+  }
+
+  class Objetivo {
+    - id : UUID
+    - tipo : String
+    - nombre : String
+    - fechaInicio : Date
+    - fechaLimite : Date
+  }
+
+  class MedidaCorporal {
+    - id : UUID
+    - fecha : Date
+    - peso : Double
+    - grasaCorporal : Double
+    - masaMagra : Double
+    - cintura : Double
+  }
+
+  class SesionPersonal {
+    - id : UUID
+    - servicio : String
+    - fecha : Date
+    - horaInicio : String
+    - duracionMin : int
+    - estado : EstadoSesionPT
+    - motivoRechazo : String
+    - precio : Double
+  }
+}
+
+Clase "1" -- "*" TipoClase
+Clase "1" -- "*" SesionClase
+SesionClase "1" -- "*" ReservaClase
+Cliente "1" -- "*" ReservaClase
+Empleado "1" -- "*" SesionClase : imparte
+
+Rutina "1" *-- "*" RutinaEjercicio
+RutinaEjercicio "*" -- "1" Ejercicio
+RutinaEjercicio "1" *-- "*" SeriePlan
+Rutina "1" -- "*" AsignacionRutina
+Cliente "1" -- "*" AsignacionRutina
+Cliente "1" -- "*" Entrenamiento
+Entrenamiento "1" *-- "*" SerieEntrenamiento
+Entrenamiento "*" -- "0..1" Empleado : registra
+Cliente "1" -- "*" Objetivo
+Cliente "1" -- "*" MedidaCorporal
+Cliente "1" -- "*" SesionPersonal
+Empleado "1" -- "*" SesionPersonal : atiende
+
+' ======================= DEPORTES =======================
+package "Deportes" {
+  class NivelDeporte {
+    - id : UUID
+    - deporte : Deporte
+    - nombre : String
+    - orden : int
+    - activo : boolean
+  }
+
+  class PerfilDeportivo {
+    - id : UUID
+    - deporte : Deporte
+    - nivel : NivelDeporte
+    - rating : Double
+    - cuestionario : JSON
+    - actualizadoEn : DateTime
+  }
+
+  class SesionDeportiva {
+    - id : UUID
+    - deporte : Deporte
+    - categoria : CategoriaGenero
+    - fecha : Date
+    - horaInicio : String
+    - horaFin : String
+    - pista : String
+    - aforo : int
+    - plazasOcupadas : int
+    - precio : Double
+    - cancelada : boolean
+  }
+
+  class ReservaDeportiva {
+    - id : UUID
+    - tipo : String
+    - fecha : Date
+    - horaInicio : String
+    - horaFin : String
+    - pista : String
+    - modalidad : String
+    - participantes : int
+    - estado : EstadoReserva
+  }
+
+  class BonoDeportivo {
+    - id : UUID
+    - deporte : Deporte
+    - totalSesiones : int
+    - sesionesRestantes : int
+    - creadoEn : DateTime
+  }
+
+  class AsistenciaDeportiva {
+    - estado : String
+    - fechaRegistro : DateTime
+  }
+
+  class ComportamientoCliente {
+    - clientId : UUID
+    - puntuacion : Double
+    - actualizadoEn : DateTime
+  }
+
+  class CambioComportamiento {
+    - id : UUID
+    - tipo : String
+    - delta : Double
+    - asistencia : String
+    - motivo : String
+    - autor : String
+    - fecha : DateTime
+  }
+
+  class Torneo {
+    - id : UUID
+    - nombre : String
+    - deporte : Deporte
+    - formato : String
+    - categoria : CategoriaGenero
+    - nivelMinimo : NivelDeporte
+    - fecha : Date
+    - horaInicio : String
+    - limiteInscripcion : Date
+    - maxParticipantes : int
+    - estado : EstadoTorneo
+  }
+
+  class InscripcionTorneo {
+    - id : UUID
+    - estado : String
+    - fechaInscripcion : DateTime
+  }
+
+  class PartidoTorneo {
+    - id : UUID
+    - ronda : int
+    - posicion : int
+    - estado : String
+    - sets : List<String>
+    - ganador : InscripcionTorneo
+  }
+}
+
+PerfilDeportivo "*" -- "1" Cliente
+PerfilDeportivo "*" -- "1" NivelDeporte
+NivelDeporte "*" -- "1" Deporte
+SesionDeportiva "*" -- "1" NivelDeporte
+SesionDeportiva "*" -- "1" CategoriaGenero
+SesionDeportiva "1" -- "*" ReservaDeportiva
+Cliente "1" -- "*" ReservaDeportiva
+Cliente "1" -- "*" Pago
+Pago "*" -- "0..1" ReservaDeportiva
+Pago "*" -- "0..1" BonoDeportivo
+Pago "*" -- "0..1" ReservaInstalacion
+Pago "*" -- "0..1" SesionPersonal
+Pago "1" *-- "*" EventoPago
+Pago "*" -- "0..1" PrecioServicio
+Empleado "1" -- "*" SesionDeportiva : imparte
+Cliente "1" -- "*" BonoDeportivo
+ReservaDeportiva "1" -- "0..1" AsistenciaDeportiva
+AsistenciaDeportiva "*" -- "1" Cliente
+Cliente "1" -- "1" ComportamientoCliente
+ComportamientoCliente "1" *-- "*" CambioComportamiento
+Torneo "1" -- "*" InscripcionTorneo
+Cliente "1" -- "*" InscripcionTorneo
+Torneo "1" *-- "*" PartidoTorneo
+PartidoTorneo "*" -- "0..1" InscripcionTorneo
+
+' ======================= INSTALACIONES =======================
+package "Instalaciones" {
+  class Espacio {
+    - id : UUID
+    - nombre : String
+    - tipo : String
+    - capacidad : int
+    - estado : String
+    - categoria : String
+  }
+
+  class Equipo {
+    - id : UUID
+    - nombre : String
+    - tipo : String
+    - ubicacion : String
+    - estado : EstadoEquipo
+    - proximoMantenimiento : Date
+  }
+
+  class ReservaInstalacion {
+    - id : UUID
+    - fecha : Date
+    - horaInicio : String
+    - horaFin : String
+    - precio : Double
+    - estado : EstadoReserva
+  }
+
+  class RegistroOcupacion {
+    - id : UUID
+    - fecha : Date
+    - hora : String
+    - zonas : Map<String,int>
+    - total : int
+  }
+
+  class Incidencia {
+    - id : UUID
+    - titulo : String
+    - descripcion : String
+    - ubicacion : String
+    - severidad : SeveridadIncidencia
+    - estado : EstadoIncidencia
+    - fecha : String
+    - responsable : String
+    - resueltaEn : String
+  }
+
+  class Mantenimiento {
+    - id : UUID
+    - tipo : String
+    - estado : String
+    - fecha : Date
+    - notas : String
+  }
+}
+
+Espacio "1" -- "*" Equipo
+Cliente "1" -- "*" ReservaInstalacion
+Espacio "1" -- "*" ReservaInstalacion
+Equipo "1" -- "*" Mantenimiento
+Incidencia "*" -- "0..1" Espacio
+Incidencia "*" -- "0..1" Equipo
+
+' ======================= COMUNICACION Y COMUNIDAD =======================
+package "Pagos" {
+  class Pago {
+    - id : UUID
+    - concepto : String
+    - tipoServicio : String
+    - importe : Double
+    - moneda : String
+    - estado : EstadoPago
+    - proveedor : String
+    - referenciaStripe : String
+    - expiraEn : DateTime
+    - pagadoEn : DateTime
+    - reembolsadoEn : DateTime
+  }
+
+  class EventoPago {
+    - id : UUID
+    - stripeEventId : String
+    - tipo : String
+    - procesadoEn : DateTime
+    - payload : JSON
+  }
+
+  class PrecioServicio {
+    - id : UUID
+    - clave : String
+    - etiqueta : String
+    - importe : Double
+    - moneda : String
+    - activo : boolean
+  }
+}
+
+package "Comunicacion y comunidad" {
+  class Notificacion {
+    - id : UUID
+    - titulo : String
+    - mensaje : String
+    - tipo : TipoNotificacion
+    - leida : boolean
+    - archivada : boolean
+    - creadaEn : DateTime
+  }
+
+  class TipoNotificacionDef {
+    - id : UUID
+    - nombre : String
+    - categoria : String
+    - estilo : String
+    - activo : boolean
+  }
+
+  class Comunicado {
+    - id : UUID
+    - titulo : String
+    - mensaje : String
+    - rolesDestino : List<Rol>
+    - perfilDestino : PerfilPersonal
+    - creadoPor : String
+    - creadoEn : DateTime
+  }
+
+  class ReglaNotificacion {
+    - id : UUID
+    - nombre : String
+    - activa : boolean
+    - antelacionMin : int
+    - canales : Map<String,boolean>
+  }
+
+  class Promocion {
+    - id : UUID
+    - titulo : String
+    - descripcion : String
+    - estado : String
+    - vigenciaInicio : Date
+    - vigenciaFin : Date
+    - enlace : String
+  }
+
+  class CategoriaPromocion {
+    - id : UUID
+    - nombre : String
+    - activa : boolean
+  }
+
+  class Reto {
+    - id : UUID
+    - titulo : String
+    - estado : String
+    - inicio : Date
+    - fin : Date
+    - puntos : int
+  }
+
+  class Logro {
+    - id : UUID
+    - nombre : String
+    - descripcion : String
+    - puntos : int
+    - activo : boolean
+  }
+
+  class NivelComunidad {
+    - id : UUID
+    - nombre : String
+    - puntosMinimos : int
+  }
+}
+
+Usuario "1" -- "*" Notificacion : recibe
+Notificacion "*" -- "0..1" TipoNotificacionDef
+Comunicado "1" -- "*" Notificacion : genera
+ReglaNotificacion "1" -- "*" TipoNotificacionDef
+Promocion "*" -- "1" CategoriaPromocion
+Cliente "1" -- "*" Reto : participa
+Cliente "1" -- "*" Logro : obtiene
+Usuario "1" -- "0..1" NivelComunidad
+
+@enduml

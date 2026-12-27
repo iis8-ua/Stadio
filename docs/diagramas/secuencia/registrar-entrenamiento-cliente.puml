@@ -1,0 +1,29 @@
+@startuml
+' === STADIO v4 - Secuencia: Guardar entrenamiento propio (cliente no PT) ===
+skinparam defaultFontName "Arial"
+autonumber
+
+actor "Cliente no PT" as C
+participant "Front" as UI
+participant "API Laravel" as API
+database "MySQL" as DB
+
+C -> UI : finalizar entrenamiento activo
+UI -> API : POST /me/training-logs\n{ routineName, goal, durationMinutes, exercises[] }
+activate API
+API -> DB : comprobar que el cliente NO tiene complemento PT
+DB --> API : perfil + complementos
+alt Cliente con PT
+  API --> UI : 403 El entrenador personal registra tus entrenamientos
+  UI --> C : aviso de que el entrenador guardara la sesion
+else Cliente sin PT
+  API -> API : validar ejercicios, series y repeticiones; calcular volumen
+  API -> DB : transaccion: guardar training_log y series del cliente
+  DB --> API : registro
+  API -> API : actualizar progreso/estadisticas
+  API --> UI : 201 TrainingLog
+  UI --> C : entrenamiento guardado en el historial
+end
+deactivate API
+
+@enduml

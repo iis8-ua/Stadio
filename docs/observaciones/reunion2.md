@@ -1,0 +1,14 @@
+- Añadir en el cliente la parte de hacer una reserva a un entrenador personal eligiendo el dia y la hora, esto entra en la cuota y no requiere de ningun pago aparte. Los entrenamientos son de 60 min y se puede elegir a cada uno de los que tienen roles de entrenador personal para efectuarlo. Al igual que el cliente puede solicitar el servicio aparte del check-up (mirar app technogym)
+
+- En la parte de registar ocupación de sala, que genere una grafica para el administrador por cada mes para poder comparar la ocupacion por meses y asi poder utilizar para tema gestión interna
+
+- Para los monitores de padel, añadir la opción de reubicar a la gente de clases ya que puede que una clase no se haga al no haber suficiente gente, es decir, si hay una clase que solo hay una persona y en la de la hora siguiente hay 2 poder mover al cliente a esa clase, se tiene que enviar notificacion a ese cliente la reasignación
+
+- En las incidencias, las notificaciones hacia los clientes tienen que ser aquellas que tienen un nivel grave, como puede ser una rotura o un cierre de una parte, las de mas bajo nivel son dependiendo de cada incidencia al tipo de empleado correspondiente (al admin van todas).
+
+- Añadir dos roles nuevos, uno de mantenimiento que le puedan llegar las notificaciones de las incidencias que ocurren y asi poder repararla cuanto antes, asi cuando este solucionado poder marcarla como reparada, esto ahora lo hace el de sala que puede gestionar todos los estados de la incidencia, es por ello que ahora el de sala solo va a poder crear incidencias (y borrarlas) pero el que las va a cerrar va a ser este nuevo perfil de mantenimiento.
+El otro nuevo rol va a ser el de recepción que va a ser igual que el administrador, pero sin la parte de promociones, configuración e instalaciones que eso solo va a poder ser por parte del administrador. 
+
+- Para el tema de los registros, le parece bien que cuando se de de alta un nuevo usuario en el gym , mandarle un correo con la cuenta a usar en esta aplicación. 
+
+- Hay que añadir el tipo de socio para el cliente, ya que no puede visualizar todo distintos clientes con diferente niveles de cuota. Este tipo de socio lo va a poder modificar tanto el administrador como el de recepción. Hay los siguientes tipos: Stadio(es el básico, que incluye la parte de sala, actividades dirigidas y la piscina), el SCT(que es el basico y se le añade a la parte de las reservas de clases el Hyrox y el crossfit), Padel(base + la parte de padel), Tenis(base + la parte de tenis), etc. Actualmente, lo que se hace es tener el rol basico de stadio y se le añade con un + al string lo que tiene, por ejemplo si contrata el padel es el rol Stadio+Padel. Eso actualmente no le gusta mucho, asi que he pensado en poner como botones que se activan o desactivan en la ficha del cliente para los diferentes roles y asi cuando lo paga se le activa ese botón y tiene acceso a esa parte.

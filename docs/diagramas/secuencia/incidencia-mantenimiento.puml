@@ -1,0 +1,42 @@
+@startuml
+' === STADIO v4 - Secuencia: Incidencia y cierre por mantenimiento ===
+skinparam defaultFontName "Arial"
+autonumber
+
+actor "Instructor de fitness" as FI
+participant "Front" as UI
+participant "API Laravel" as API
+database "MySQL" as DB
+participant "Cola de trabajos" as Queue
+participant "Notificaciones" as Notif
+actor "Mantenimiento" as M
+
+FI -> UI : registrar incidencia (ubicacion, severidad)
+UI -> API : POST /facilities/incidents
+activate API
+API -> API : validar datos y severidad
+API -> DB : guardar incidencia + auditoria
+DB --> API : incidencia
+API -> API : determinar destinatarios:\nclientes solo si es grave\npersonal del area + administracion\nmantenimiento siempre
+API -> Queue : encolar notificaciones
+API --> UI : 201 Incident
+deactivate API
+UI --> FI : incidencia registrada
+
+Queue -> Notif : procesar IncidenciaCreada
+activate Notif
+Notif -> DB : crear notificaciones por rol
+Notif -> Notif : enviar correo/push segun reglas
+deactivate Notif
+
+M -> UI : marcar incidencia como resuelta
+UI -> API : PATCH /facilities/incidents/{id}\n{ status: "Resuelta" }
+activate API
+API -> DB : actualizar estado y resolved_at
+DB --> API : OK
+API -> API : registrar auditoria
+API --> UI : 200 Incident
+deactivate API
+UI --> M : incidencia cerrada
+
+@enduml

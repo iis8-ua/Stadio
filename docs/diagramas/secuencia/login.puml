@@ -1,0 +1,49 @@
+@startuml
+' === STADIO v4 - Secuencia: Login web (cookie) y app movil (Bearer) ===
+skinparam defaultFontName "Arial"
+autonumber
+
+actor "Usuario" as User
+participant "SPA web / App movil" as Client
+participant "API Laravel" as API
+database "MySQL" as DB
+
+alt Cliente web SPA
+  Client -> API : GET /sanctum/csrf-cookie
+  API --> Client : 204 + cookie XSRF-TOKEN
+  Client -> API : POST /auth/login\n{ email, password } + X-XSRF-TOKEN
+else App movil nativa
+  Client -> API : POST /auth/token\n{ email, password, deviceName }
+end
+
+activate API
+API -> DB : verificar credenciales
+activate DB
+DB --> API : usuario, rol, perfiles y estado
+deactivate DB
+
+alt Credenciales invalidas
+  API --> Client : 401 No autenticado
+  Client --> User : mensaje de error
+else Credenciales validas y administracion con 2FA
+  API --> Client : 202 requiere segundo factor
+  Client --> User : solicitar codigo 2FA
+  User -> Client : codigo TOTP
+  Client -> API : verificar codigo
+  API -> API : validar TOTP
+  API --> Client : 200 AuthSession
+else Credenciales validas
+  alt SPA web
+    API -> API : abrir sesion Sanctum
+    API --> Client : 200 AuthSession + cookie de sesion HttpOnly
+  else App movil nativa
+    API -> DB : crear Personal Access Token (abilities minimas)
+    DB --> API : token
+    API --> Client : 201 AuthSession + Bearer token
+  end
+  Client -> Client : redirigir segun rol y perfil activo
+  Client --> User : acceso al espacio correspondiente
+end
+deactivate API
+
+@enduml

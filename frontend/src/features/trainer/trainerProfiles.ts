@@ -14,6 +14,13 @@ export const TRAINER_PROFILE_SHORT_LABELS: Record<TrainerProfile, string> = {
   sports_monitor: 'Deportes',
 }
 
+export const TRAINER_PROFILE_DESCRIPTIONS: Record<TrainerProfile, string> = {
+  personal: 'Clientes, rutinas y seguimiento personalizado.',
+  class_instructor: 'Clases colectivas, materiales y ocupación.',
+  fitness_instructor: 'Sala, equipamiento e incidencias.',
+  sports_monitor: 'Reservas de pádel y tenis.',
+}
+
 export const TRAINER_PROFILE_ORDER: TrainerProfile[] = [
   'personal',
   'class_instructor',

@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage;
+
+class UserResource extends JsonResource
+{
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => (string) $this->id,
+            'email' => $this->email,
+            'name' => $this->name,
+            'role' => $this->role,
+            'clientId' => $this->client_id !== null ? (string) $this->client_id : null,
+            'employeeId' => $this->employee_id !== null ? (string) $this->employee_id : null,
+            'trainerProfiles' => $this->profiles->pluck('profile')->values()->all(),
+            'activeProfile' => $this->active_profile,
+            'emailVerified' => $this->email_verified_at !== null,
+            'twoFactorEnabled' => $this->two_factor_confirmed_at !== null,
+            'avatarUrl' => $this->avatar_path !== null
+                ? Storage::disk('public')->url($this->avatar_path)
+                : null,
+            'joinedAt' => $this->created_at?->toIso8601String(),
+        ];
+    }
+}

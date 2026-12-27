@@ -1,4 +1,5 @@
 import { createContext, useContext } from 'react'
+import type { AuthSession } from '../../api/auth'
 import type { Role, TrainerProfile } from '../../types'
 
 export interface AuthUserSummary {
@@ -19,7 +20,9 @@ export interface AuthContextValue {
   trainerProfile: TrainerProfile | null
   trainerProfiles: TrainerProfile[]
   permissions: string[]
-  logout: () => void
+  isLoading?: boolean
+  login: (email: string, password: string) => Promise<AuthSession>
+  logout: () => void | Promise<void>
   setTrainerProfile: (profile: TrainerProfile) => void | Promise<void>
 }
 
@@ -29,6 +32,10 @@ export const AuthContext = createContext<AuthContextValue>({
   trainerProfile: null,
   trainerProfiles: [],
   permissions: [],
+  isLoading: false,
+  login: async () => {
+    throw new Error('El proveedor de autenticación no está disponible.')
+  },
   logout: () => {},
   setTrainerProfile: () => {},
 })

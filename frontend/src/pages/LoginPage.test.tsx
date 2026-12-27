@@ -87,7 +87,7 @@ describe('LoginPage', () => {
     await waitFor(() => {
       expect(loginMock).toHaveBeenCalledWith('usuario@stadio.test', 'password')
     })
-    expect(screen.getByText(expectedText)).toBeInTheDocument()
+    expect(await screen.findByText(expectedText)).toBeInTheDocument()
   })
 
   it('valida campos vacíos antes de llamar a la API', async () => {

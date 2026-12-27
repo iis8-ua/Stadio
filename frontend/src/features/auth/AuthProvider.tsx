@@ -1,0 +1,92 @@
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import type { ReactNode } from 'react'
+import {
+  getMe,
+  login as loginRequest,
+  logout as logoutRequest,
+  type AuthSession,
+  type UserSummary,
+} from '../../api/auth'
+import type { Role, TrainerProfile } from '../../types'
+import { AuthContext, type AuthContextValue, type AuthUserSummary } from './authContext'
+
+function mapUser(summary: UserSummary, sessionActiveProfile?: TrainerProfile | null): AuthUserSummary {
+  const trainerProfiles = (summary.trainerProfiles ?? []) as TrainerProfile[]
+  const activeProfile =
+    (summary.activeProfile as TrainerProfile | undefined) ??
+    sessionActiveProfile ??
+    (summary.role === 'trainer' ? (trainerProfiles[0] ?? null) : null)
+
+  return {
+    id: summary.id,
+    name: summary.name,
+    email: summary.email,
+    role: summary.role as Role,
+    trainerProfiles,
+    activeProfile,
+    avatarUrl: summary.avatarUrl ?? null,
+    clientId: summary.clientId ?? null,
+    employeeId: summary.employeeId ?? null,
+  }
+}
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<AuthUserSummary | null>(null)
+  const [isLoading, setIsLoading] = useState(true)
+
+  useEffect(() => {
+    let active = true
+
+    getMe()
+      .then((summary) => {
+        if (active) setUser(mapUser(summary))
+      })
+      .catch(() => {
+        if (active) setUser(null)
+      })
+      .finally(() => {
+        if (active) setIsLoading(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const login = useCallback(async (email: string, password: string): Promise<AuthSession> => {
+    const session = await loginRequest(email, password)
+    setUser(mapUser(session.user, (session.activeProfile as TrainerProfile | null) ?? null))
+    return session
+  }, [])
+
+  const logout = useCallback(async () => {
+    await logoutRequest().catch(() => undefined)
+    setUser(null)
+  }, [])
+
+  const setTrainerProfile = useCallback(async (profile: TrainerProfile) => {
+    setUser((current) => {
+      if (!current || current.role !== 'trainer' || !current.trainerProfiles.includes(profile)) {
+        return current
+      }
+      return { ...current, activeProfile: profile }
+    })
+  }, [])
+
+  const value = useMemo<AuthContextValue>(
+    () => ({
+      user,
+      role: user?.role ?? null,
+      trainerProfile: user?.activeProfile ?? null,
+      trainerProfiles: user?.trainerProfiles ?? [],
+      permissions: [],
+      isLoading,
+      login,
+      logout,
+      setTrainerProfile,
+    }),
+    [user, isLoading, login, logout, setTrainerProfile],
+  )
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
+}

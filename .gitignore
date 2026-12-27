@@ -1,4 +1,35 @@
+# Herramientas del entorno de desarrollo
 .opencode/cache/
 .opencode/*.local.*
 .specify/**/*.tmp
-.vscode
+.vscode/
+.idea/
+
+# Secretos y variables de entorno
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Dependencias y artefactos
+vendor/
+node_modules/
+dist/
+build/
+coverage/
+web-build/
+.expo/
+*.tsbuildinfo
+.vite/
+
+# Cachés y logs
+*.log
+*.cache
+.phpunit.result.cache
+storage/logs/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp

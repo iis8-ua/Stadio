@@ -125,7 +125,7 @@ description: "Task list for STADIO project foundation"
 ### Implementation for User Story 4
 
 - [X] T034 [P] [US4] Crear `scripts/validate-openapi.sh` ejecutable que valide `docs/api/openapi.yaml` con Redocly CLI y reglas recomendadas, y devuelva código distinto de cero con mensaje claro si falla.
-- [ ] T035 [P] [US4] Crear `scripts/generate-api-types.sh` ejecutable que regenere `frontend/src/api/schema.d.ts` desde `docs/api/openapi.yaml` mediante `openapi-typescript`.
+- [X] T035 [P] [US4] Crear `scripts/generate-api-types.sh` ejecutable que regenere `frontend/src/api/schema.d.ts` desde `docs/api/openapi.yaml` mediante `openapi-typescript`.
 - [ ] T036 [P] [US4] Crear `scripts/check-api-types.sh` ejecutable que genere los tipos en un archivo temporal, los compare con `frontend/src/api/schema.d.ts`, limpie el temporal y falle con código distinto de cero si hay deriva.
 - [ ] T037 [US4] Crear `scripts/quality.sh` ejecutable que ejecute validación OpenAPI, comprobación de deriva de tipos, Pint y PHPUnit de backend contra `stadio_test` con `DB_CONNECTION=mysql` y `DB_DATABASE=stadio_test` usando Docker Compose (arrancando y esperando el servicio `mysql` saludable), lint/tipos/pruebas/build de frontend y lint/tipos de móvil, con error distinto de cero ante cualquier fallo.
 - [ ] T038 [US4] Crear `.github/workflows/ci.yml` con disparadores `push` y `pull_request` y jobs separados de backend (PHP 8.3 + servicio MySQL 8 con `MYSQL_DATABASE=stadio_test` y variables `DB_*` apuntando a `stadio_test`), frontend (Node 24), móvil (Node 24), contrato OpenAPI/deriva de tipos y Docker (`docker compose config` y build de `backend/Dockerfile`, `docker/nginx/Dockerfile` y target `production` de `frontend/Dockerfile`).

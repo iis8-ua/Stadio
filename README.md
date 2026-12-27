@@ -148,4 +148,4 @@ Esta fase **no implementa módulos funcionales**: no hay endpoints de negocio, a
 
 - El proyecto es de desarrollo individual y sigue un Git Flow simplificado (`main`, `develop`, `feature/*`, `release/*`, `hotfix/*`).
 - Los commits siguen Conventional Commits sin alcance entre paréntesis: `tipo: descripción` (por ejemplo `chore: crear estructura del monorepo`), con descripción en español de España, imperativo y minúscula.
-- Al implementar una spec, se completa una tarea, se resume lo hecho y se espera a que el usuario la revise y cree el commit antes de continuar con la siguiente.
+- Al implementar una spec, se completa una historia de usuario —o un checkpoint de base/cierre—, se ejecutan sus pruebas, se resume lo hecho y se espera a que el usuario lo revise y cree el commit antes de continuar con la siguiente historia o checkpoint.

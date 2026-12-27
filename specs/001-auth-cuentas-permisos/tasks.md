@@ -10,7 +10,9 @@ description: "Task list for STADIO authentication, accounts and permissions"
 
 **Tests**: Incluidas por exigencia de la constitución (pruebas junto al desarrollo) y de la spec 001 (FR-014, SC-014 y escenarios de aceptación). Escribir las pruebas antes de la implementación correspondiente cuando aplique.
 
-**Organization**: Tareas agrupadas por historia de usuario para que cada una sea implementable y verificable de forma independiente, respetando el orden de fases del plan. El proyecto es individual: cada tarea se completa, se resume y se espera a que el usuario la revise y cree el commit antes de continuar (constitución v1.5.0).
+**Organization**: Tareas agrupadas por historia de usuario para que cada una sea implementable y verificable de forma independiente, respetando el orden de fases del plan. El proyecto es individual: cada historia de usuario —o checkpoint de base/cierre— se completa, se valida, se resume y se espera a que el usuario la revise y cree el commit antes de continuar (constitución v1.6.0).
+
+**Checkpoints de revisión y commit**: Setup + Foundational (T001–T014), cada historia de usuario US1–US9 y Polish (T066–T068).
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -331,7 +333,7 @@ Task: "Escribir frontend/src/pages/EmailVerificationPage.test.tsx"
 2. Completar Phase 2 Foundational (incluye el portado base de `mockup/v4`).
 3. Completar Phase 3: US1.
 4. **STOP y VALIDAR** con el Independent Test de US1 (`quickstart.md` login y rutas protegidas).
-5. Revisar y crear el commit de cada tarea con el usuario antes de avanzar (constitución v1.5.0).
+5. Al terminar Setup + Foundational, cada historia y Polish, revisar y crear el commit del bloque con el usuario antes de avanzar (constitución v1.6.0).
 
 ### Incremental Delivery
 
@@ -350,7 +352,7 @@ Task: "Escribir frontend/src/pages/EmailVerificationPage.test.tsx"
 ### Notas
 
 - `[P]` implica archivos distintos y sin dependencia de tareas incompletas.
-- Cada tarea se detiene para que el usuario la revise y cree el commit con Conventional Commits sin alcance (`tipo: descripción`); el agente no crea commits.
+- Cada historia de usuario y cada checkpoint de base/cierre se detiene para que el usuario lo revise y cree el commit con Conventional Commits sin alcance (`tipo: descripción`); el agente no crea commits.
 - No se implementan endpoints/pantallas de `/clients` o `/employees` (specs 003/004), ni `/settings/security` o `/security/sessions*` (spec 018), ni UI móvil completa (spec 020).
 - No se añaden comentarios en el código y no se usan datos mock, accesos demo ni almacenes locales de dominio en el frontend.
 - Si una prueba o validación del mockup revela un dato/endpoint inexistente, se actualiza primero `docs/api/openapi.yaml` y se regeneran tipos antes de continuar.

@@ -26,7 +26,7 @@ description: "Task list for STADIO project foundation"
 
 - [X] T001 Crear la estructura raíz del monorepo (`backend/`, `frontend/`, `mobile/`, `docker/nginx/`, `docker/mysql/init/`, `scripts/`, `.github/workflows/`) y el `.gitignore` raíz que excluya `.env`, `vendor/`, `node_modules/`, `dist/`, logs, cachés y artefactos de build.
 - [X] T002 [P] Inicializar el proyecto Laravel 13 / PHP 8.3 en `backend/` con versiones fijadas en `backend/composer.json` y `backend/composer.lock`, sin módulos de negocio.
-- [ ] T003 [P] Inicializar el proyecto React 19 + TypeScript + Vite 8 en `frontend/` con Tailwind CSS 4, React Router 7, Recharts, Lucide Icons, oxlint, Vitest 5, Testing Library, `openapi-typescript` y `@redocly/cli` fijados en `frontend/package.json` y `frontend/package-lock.json`.
+- [X] T003 [P] Inicializar el proyecto React 19 + TypeScript + Vite 8 en `frontend/` con Tailwind CSS 4, React Router 7, Recharts, Lucide Icons, oxlint, Vitest 5, Testing Library, `openapi-typescript` y `@redocly/cli` fijados en `frontend/package.json` y `frontend/package-lock.json`.
 - [ ] T004 [P] Inicializar el proyecto Expo + TypeScript en `mobile/` con versiones fijadas en `mobile/package.json` y `mobile/package-lock.json`, usando npm y TypeScript estricto.
 - [ ] T005 [P] Crear los archivos de ejemplo de entorno `/.env.example`, `backend/.env.example`, `frontend/.env.example` y `mobile/.env.example` según `contracts/environment.md`, con secretos vacíos o marcadores no sensibles.
 

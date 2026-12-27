@@ -10,7 +10,7 @@ Crear el esqueleto técnico reproducible de STADIO sin implementar módulos func
 
 ## Technical Context
 
-**Language/Version**: PHP 8.3 + Laravel 13 (backend); TypeScript ~6.0.2 estricto + React 19 + Vite 8 + Tailwind CSS 4 (web); TypeScript estricto + React Native + Expo SDK estable fijado en lockfile (móvil); Node.js 24 LTS para tooling web/móvil; MySQL 8.0; Docker Compose.
+**Language/Version**: PHP 8.3 + Laravel 13 (backend); TypeScript ~5.9.3 estricto + React 19 + Vite 8 + Tailwind CSS 4 (web); TypeScript estricto + React Native + Expo SDK estable fijado en lockfile (móvil); Node.js 24 LTS para tooling web/móvil; MySQL 8.0; Docker Compose.
 
 **Primary Dependencies**:
 - Backend: `laravel/framework` 13.x, `laravel/sanctum` (versión compatible con Laravel 13 fijada en `composer.lock`), `laravel/pint` (lint), PHPUnit 12 (pruebas base). Drivers `database` para cola, sesión y caché (sin Redis).

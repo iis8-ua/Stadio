@@ -108,7 +108,7 @@ description: "Task list for STADIO project foundation"
 
 ### Implementation for User Story 3
 
-- [ ] T031 [US3] Crear la pantalla inicial móvil en `mobile/src/screen.tsx` con identidad visual STADIO y textos en español, la configuración de entorno en `mobile/src/config.ts` y los recursos de marca en `mobile/assets/` tomados de `mockup/v4/public/logo.png`.
+- [X] T031 [US3] Crear la pantalla inicial móvil en `mobile/src/screen.tsx` con identidad visual STADIO y textos en español, la configuración de entorno en `mobile/src/config.ts` y los recursos de marca en `mobile/assets/` tomados de `mockup/v4/public/logo.png`.
 - [ ] T032 [US3] Conectar la entrada de la app en `mobile/App.tsx` y completar `mobile/app.json` con nombre STADIO, slug `stadio`, esquema y metadatos en español, sin navegación ni lógica de negocio.
 - [ ] T033 [US3] Verificar la Historia 3 ejecutando `npm --prefix mobile run lint`, `npm --prefix mobile run typecheck` y `npm --prefix mobile start`, y comprobando los criterios de `specs/000-project-foundation/quickstart.md` sección 5.
 

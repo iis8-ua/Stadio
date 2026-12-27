@@ -18,9 +18,11 @@ Solo se implementa lo que está escrito y aprobado en la documentación v4, en `
 **Rationale**: protege el alcance acordado, evita trabajo no pedido y mantiene la documentación como fuente de verdad.
 
 ### IV. Verificable por una persona no técnica
-Cada criterio de éxito MUST poder comprobarse usando la aplicación, sin leer código. Si una persona no técnica no puede verificarlo desde la interfaz web o móvil, el criterio no es válido.
+Cada criterio de éxito de una funcionalidad visible para el usuario MUST poder comprobarse usando la aplicación, sin leer código. Si una persona no técnica no puede verificarlo desde la interfaz web o móvil, el criterio no es válido.
 
-**Rationale**: si no se puede demostrar en la aplicación, no se puede afirmar que funciona.
+En las specs de fundación técnica o infraestructura sin comportamiento funcional visible para el usuario, los criterios de éxito MUST poder comprobarse mediante la aplicación en ejecución (por ejemplo, la pantalla inicial disponible), los comandos documentados y la salida de la integración continua, sin leer código. Esta excepción no se aplica a las funcionalidades de producto de las specs 001 a 020.
+
+**Rationale**: si no se puede demostrar en la aplicación, no se puede afirmar que funciona. En una base técnica sin funcionalidades de producto, los comandos reproducibles, las comprobaciones en ejecución y la CI son la forma equivalente de demostración sin leer código.
 
 ### V. Datos del usuario con respeto
 Se piden solo los datos imprescindibles para cada funcionalidad. No se recogen ni guardan datos personales innecesarios. Está prohibido introducir claves, contraseñas, tokens, secretos de Stripe, SMTP, push o cualquier credencial en el código o en el repositorio. Los datos de salud y medidas corporales requieren protección especial conforme al RGPD.
@@ -28,7 +30,7 @@ Se piden solo los datos imprescindibles para cada funcionalidad. No se recogen n
 **Rationale**: respeta a las personas usuarias, reduce riesgos de seguridad y cumple las obligaciones legales del proyecto.
 
 ### VI. Conventional Commits obligatorios
-Todo commit MUST seguir la especificación Conventional Commits (`tipo(alcance): descripción`), con tipos como `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `style` o `perf`. La descripción se escribe en español de España, en imperativo y en minúscula. Los cambios incompatibles MUST marcarse con `!` o con el pie `BREAKING CHANGE:`. Los commits que no cumplan este formato MUST corregirse antes de fusionar.
+Todo commit MUST seguir la especificación Conventional Commits sin alcance entre paréntesis (`tipo: descripción`), con tipos como `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `style` o `perf`. La descripción se escribe en español de España, en imperativo y en minúscula. Los cambios incompatibles MUST marcarse con `!` o con el pie `BREAKING CHANGE:`. Los commits que no cumplan este formato MUST corregirse antes de fusionar.
 
 **Rationale**: un historial uniforme y legible facilita la revisión, el seguimiento de cambios y la generación automática de versiones.
 
@@ -36,6 +38,11 @@ Todo commit MUST seguir la especificación Conventional Commits (`tipo(alcance):
 La API REST MUST definirse en `docs/api/openapi.yaml` con enfoque **spec-first**. Las aplicaciones web y móvil consumen el mismo contrato. Las reglas de negocio, permisos, validaciones y cálculos críticos se ejecutan en Laravel; el frontend no es la autoridad. Los datos de dominio no se almacenan en `localStorage`.
 
 **Rationale**: garantiza un contrato único, evita lógica duplicada y permite que web y app móvil mantengan el mismo comportamiento.
+
+### VIII. Código sin comentarios
+No se añaden comentarios en el código, la configuración, los scripts, las migraciones ni los estilos. El código MUST ser legible por sí mismo mediante nombres claros y una estructura sencilla. Solo se conservan las líneas funcionales obligatorias del lenguaje o la herramienta (por ejemplo, el shebang de un script ejecutable o anotaciones del compilador), nunca comentarios explicativos. La documentación vive en `docs/`, los README y las specs.
+
+**Rationale**: mantiene el código limpio, evita comentarios obsoletos y obliga a que la intención se exprese con nombres y estructura claros; la documentación se mantiene en su lugar correspondiente.
 
 ## Tecnología obligatoria
 
@@ -103,7 +110,7 @@ El proyecto es de desarrollo individual. Se mantiene un Git Flow simplificado:
 
 ### Implementación de specs: parada por tarea
 
-Al implementar una spec con `/speckit.implement`, el agente MUST detenerse al completar **cada** tarea del listado de tareas: no encadena tareas sin intervención. Tras terminar una tarea, MUST resumir lo hecho y esperar a que el usuario la revise y realice el commit correspondiente antes de continuar con la siguiente. Ninguna tarea se da por completada hasta que el usuario la ha revisado.
+Al implementar una spec con `/speckit.implement`, el agente MUST detenerse al completar **cada** tarea del listado de tareas: no encadena tareas sin intervención ni crea commits por su cuenta. Tras terminar una tarea, MUST resumir lo hecho y esperar a que el usuario la revise y realice el commit correspondiente antes de continuar con la siguiente. Ninguna tarea se da por completada hasta que el usuario la ha revisado y commiteado.
 
 **Rationale**: permite revisar y commitear cada incremento por separado, mantiene commits atómicos y trazables y da control real sobre el avance.
 
@@ -115,4 +122,4 @@ Las enmiendas se proponen mediante un cambio documentado, quedan registradas en 
 
 Versionado: MAYOR si se elimina o redefine un principio; MENOR si se añade un principio o se amplía de forma material; PARCHE para aclaraciones o correcciones de redacción.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-27
+**Version**: 1.4.0 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-27

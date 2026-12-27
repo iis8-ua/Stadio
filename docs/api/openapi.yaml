@@ -122,8 +122,16 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/AuthSession'
+        '202':
+          description: Se requiere segundo factor para completar el acceso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TwoFactorChallenge'
         '422':
           $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
   /auth/token:
     post:
       tags:
@@ -145,8 +153,43 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/AuthSession'
+        '202':
+          description: Se requiere segundo factor para completar el acceso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TwoFactorChallenge'
         '422':
           $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /auth/2fa/verify:
+    post:
+      tags:
+      - Auth
+      summary: Verificar código 2FA
+      operationId: verifyTwoFactor
+      description: Verifica el código temporal o de recuperación de un desafío 2FA y completa la sesión web o el token Bearer.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TwoFactorVerifyRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthSession'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
   /auth/logout:
     post:
       tags:
@@ -188,6 +231,8 @@ paths:
           description: Operación correcta sin contenido
         '422':
           $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
   /auth/reset-password:
     post:
       tags:
@@ -223,6 +268,8 @@ paths:
           description: Operación correcta sin contenido
         '422':
           $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
   /auth/verify-email:
     post:
       tags:
@@ -246,6 +293,8 @@ paths:
           description: Operación correcta sin contenido
         '422':
           $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
   /auth/resend-verification:
     post:
       tags:
@@ -259,6 +308,8 @@ paths:
           description: Operación correcta sin contenido
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
   /me:
     get:
       tags:
@@ -486,6 +537,8 @@ paths:
                 $ref: '#/components/schemas/TwoFactorSetup'
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
   /me/2fa/confirm:
     post:
       tags:
@@ -512,6 +565,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '422':
           $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
   /me/2fa:
     delete:
       tags:
@@ -6200,6 +6255,8 @@ paths:
           description: Operación correcta sin contenido
         '422':
           $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
   /payments:
     get:
       tags:
@@ -6582,6 +6639,34 @@ components:
       - email
       - password
       - deviceName
+    TwoFactorChallenge:
+      type: object
+      properties:
+        challengeToken:
+          type: string
+        expiresAt:
+          type: string
+          format: date-time
+        methods:
+          type: array
+          items:
+            type: string
+            enum:
+            - totp
+            - recovery_code
+      required:
+      - challengeToken
+      - expiresAt
+    TwoFactorVerifyRequest:
+      type: object
+      properties:
+        challengeToken:
+          type: string
+        code:
+          type: string
+      required:
+      - challengeToken
+      - code
     ChangePasswordRequest:
       type: object
       properties:
@@ -10132,6 +10217,12 @@ components:
             $ref: '#/components/schemas/Error'
     Conflict:
       description: Conflicto de estado
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    TooManyRequests:
+      description: Demasiados intentos
       content:
         application/json:
           schema:

@@ -10,7 +10,7 @@ description: "Task list for STADIO authentication, accounts and permissions"
 
 **Tests**: Incluidas por exigencia de la constitución (pruebas junto al desarrollo) y de la spec 001 (FR-014, SC-014 y escenarios de aceptación). Escribir las pruebas antes de la implementación correspondiente cuando aplique.
 
-**Organization**: Tareas agrupadas por historia de usuario para que cada una sea implementable y verificable de forma independiente, respetando el orden de fases del plan. El proyecto es individual: cada tarea se completa, se resume y se espera a que el usuario la revise y cree el commit antes de continuar (constitución v1.4.0).
+**Organization**: Tareas agrupadas por historia de usuario para que cada una sea implementable y verificable de forma independiente, respetando el orden de fases del plan. El proyecto es individual: cada tarea se completa, se resume y se espera a que el usuario la revise y cree el commit antes de continuar (constitución v1.5.0).
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -331,7 +331,7 @@ Task: "Escribir frontend/src/pages/EmailVerificationPage.test.tsx"
 2. Completar Phase 2 Foundational (incluye el portado base de `mockup/v4`).
 3. Completar Phase 3: US1.
 4. **STOP y VALIDAR** con el Independent Test de US1 (`quickstart.md` login y rutas protegidas).
-5. Revisar y crear el commit de cada tarea con el usuario antes de avanzar (constitución v1.4.0).
+5. Revisar y crear el commit de cada tarea con el usuario antes de avanzar (constitución v1.5.0).
 
 ### Incremental Delivery
 

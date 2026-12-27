@@ -6558,6 +6558,17 @@ components:
           type: boolean
         twoFactorEnabled:
           type: boolean
+        avatarUrl:
+          type:
+          - string
+          - 'null'
+          description: URL del avatar; solo lectura
+        joinedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Fecha de incorporación; solo lectura
       required:
       - id
       - email
@@ -6688,6 +6699,8 @@ components:
       properties:
         name:
           type: string
+        lastName:
+          type: string
         email:
           type: string
           format: email
@@ -6700,6 +6713,12 @@ components:
           - Mujer
         birthDate:
           type: string
+        address:
+          type: string
+        city:
+          type: string
+        postalCode:
+          type: string
         goal:
           type: string
         weight:
@@ -6707,6 +6726,18 @@ components:
         targetWeight:
           type: number
         frequency:
+          type: string
+        skills:
+          type: array
+          items:
+            type: string
+        certifications:
+          type: array
+          items:
+            type: string
+        languages:
+          type: string
+        bio:
           type: string
     Preferences:
       type: object

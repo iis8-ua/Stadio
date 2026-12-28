@@ -5,6 +5,7 @@ namespace Tests\Feature\Auth;
 use App\Models\AccountActionToken;
 use App\Models\User;
 use App\Notifications\ResetPasswordNotification;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
@@ -18,6 +19,7 @@ class PasswordResetTest extends TestCase
     {
         parent::setUp();
 
+        $this->withoutMiddleware(ValidateCsrfToken::class);
         Notification::fake();
         config(['security.rate_limits.password_reset_per_minute' => 5]);
     }

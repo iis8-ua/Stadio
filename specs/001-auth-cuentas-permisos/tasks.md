@@ -253,9 +253,9 @@ description: "Task list for STADIO authentication, accounts and permissions"
 
 **Purpose**: Documentación, auditoría de paridad/seguridad/alcance y validación final.
 
-- [ ] T066 [P] Actualizar `README.md` en español con los flujos de autenticación, 2FA, cuentas/activación, perfil, roles/permisos, flujo Bearer para móvil, comandos de validación y notas de paridad con `mockup/v4`.
-- [ ] T067 [P] Auditar el repositorio: sin comentarios en archivos nuevos/modificados, sin imports de `mockup/v4/src/data/*`, sin stores locales de dominio/usuarios demo, sin endpoints fuera de alcance (`/clients`, `/employees`, `/settings/security`, `/security/sessions*`), contrato OpenAPI válido, tipos sincronizados, sin secretos/contraseñas/tokens en claro en código, BD de prueba, logs o respuestas.
-- [ ] T068 Ejecutar la validación completa de `specs/001-auth-cuentas-permisos/quickstart.md` (secciones 1 a 6), incluido `./scripts/quality.sh`, `npm --prefix frontend run api:lint`, `api:check`, pruebas backend/frontend, flujos web manuales, verificación de tokens Bearer y comparación visual/funcional con `mockup/v4` en claro/oscuro y 390–1440 px; corregir defectos encontrados en los archivos afectados.
+- [X] T066 [P] Actualizar `README.md` en español con los flujos de autenticación, 2FA, cuentas/activación, perfil, roles/permisos, flujo Bearer para móvil, comandos de validación y notas de paridad con `mockup/v4`.
+- [X] T067 [P] Auditar el repositorio: sin comentarios en archivos nuevos/modificados, sin imports de `mockup/v4/src/data/*`, sin stores locales de dominio/usuarios demo, sin endpoints fuera de alcance (`/clients`, `/employees`, `/settings/security`, `/security/sessions*`), contrato OpenAPI válido, tipos sincronizados, sin secretos/contraseñas/tokens en claro en código, BD de prueba, logs o respuestas.
+- [X] T068 Ejecutar la validación completa de `specs/001-auth-cuentas-permisos/quickstart.md` (secciones 1 a 6), incluido `./scripts/quality.sh`, `npm --prefix frontend run api:lint`, `api:check`, pruebas backend/frontend, flujos web manuales, verificación de tokens Bearer y comparación visual/funcional con `mockup/v4` en claro/oscuro y 390–1440 px; corregir defectos encontrados en los archivos afectados.
 
 ---
 

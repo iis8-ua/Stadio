@@ -1,6 +1,6 @@
 # STADIO
 
-Aplicación web y móvil de gestión integral de un gimnasio (TFG). Esta primera fase crea la **fundación técnica** del proyecto: backend Laravel, frontend React, esqueleto móvil Expo, infraestructura Docker reproducible, validación del contrato OpenAPI e integración continua. **No incluye módulos funcionales**.
+Aplicación web y móvil de gestión integral de un gimnasio (TFG). Incluye la **fundación técnica** del proyecto (spec 000) —backend Laravel, frontend React, esqueleto móvil Expo, Docker Compose, contrato OpenAPI e integración continua— y el módulo de **autenticación, cuentas, perfiles, 2FA y permisos** (spec 001). Los módulos de negocio restantes pertenecen a las specs 002–020.
 
 ## Requisitos previos
 
@@ -38,6 +38,58 @@ En Windows, ejecuta el script desde WSL2 o Git Bash.
 
 Si el puerto 8000 o 5173 está ocupado en tu máquina, cambia `API_PORT` o `FRONTEND_PORT` en `.env` y ejecuta `docker compose up -d`. MySQL no se publica en el host; solo es accesible desde la red de Docker Compose.
 
+## Autenticación, cuentas y permisos (spec 001)
+
+### Sesión web, logout e inactividad
+
+- Login web en `POST /api/auth/login` con cookie de sesión Sanctum (`HttpOnly`, `SameSite=Lax` y `Secure` en producción), regeneración de sesión, protección CSRF y respuesta genérica ante credenciales incorrectas o cuentas inexistentes/pendientes/desactivadas.
+- Tras iniciar sesión, cada rol se dirige a su espacio (`/client`, `/trainer`, `/admin`, `/maintenance`); las rutas y menús se filtran por rol, perfil activo y permisos efectivos.
+- Logout en `POST /api/auth/logout` que invalida la sesión web o revoca el token Bearer actual, con registro en auditoría.
+- La sesión web expira tras 30 minutos de inactividad por defecto (`SESSION_IDLE_TIMEOUT_MINUTES`); el frontend redirige a `/login` con aviso ante `401` y conserva los datos ya guardados.
+- La web nunca guarda tokens Bearer ni datos de dominio en `localStorage`; solo puede persistirse la preferencia visual `stadio.theme`.
+
+### Cuentas, activación y correos
+
+- No existe autorregistro público. `AccountService` crea cuentas `pending_activation`, asigna rol/perfiles docentes, genera tokens de activación hasheados con caducidad y consumo único, registra el correo de acceso en `account_emails` y encola `AccountAccessNotification` con enlace a `/activate-account?token=...`.
+- El reenvío invalida el token anterior y genera uno nuevo. Los endpoints `/clients` y `/employees` quedan para las specs 003/004, que consumirán este servicio.
+- Recuperación y restablecimiento de contraseña: `POST /api/auth/forgot-password` (respuesta genérica `204`) y `POST /api/auth/reset-password` con token temporal en `/reset-password?token=...&email=...`; el correo nunca contiene contraseñas en claro.
+- Verificación de correo: `POST /api/auth/verify-email` y `POST /api/auth/resend-verification` (cliente), con página `/verify-email`, aviso de correo pendiente en el perfil y re-verificación al cambiar de correo.
+- Política de contraseñas configurable en `backend/config/security.php` (mínimo 8 caracteres, mayúsculas y minúsculas y número por defecto).
+
+### Perfil, avatar y preferencias
+
+- `GET/PATCH /api/me` devuelve y actualiza los datos personales ampliados del contrato; `PUT /api/me/password` cambia la contraseña actual con política y confirmación.
+- `GET/PATCH /api/me/preferences` persiste tema, idioma, unidad de peso y notificaciones.
+- `POST/DELETE /api/me/avatar` gestiona avatares JPG/PNG/WebP de hasta 2 MB en almacenamiento Laravel; si no hay avatar se muestran iniciales.
+- Páginas web de perfil por rol en `/client/profile`, `/trainer/profile`, `/admin/profile` (incluye recepción) y `/maintenance/profile`, con edición, avatar, preferencias, verificación pendiente y cambio de contraseña.
+- `PATCH /api/me/active-profile` permite al personal docente cambiar a un perfil asignado; el menú, las rutas y los permisos efectivos se actualizan.
+
+### Verificación en dos pasos (administración)
+
+- 2FA TOTP con `pragmarx/google2fa` obligatoria para administración cuando está configurada la política (`TWO_FACTOR_REQUIRED_FOR_ADMIN=true`).
+- `POST /api/auth/login` y `POST /api/auth/token` devuelven `202` con `TwoFactorChallenge` cuando la cuenta requiere segundo factor; `POST /api/auth/2fa/verify` valida TOTP o código de recuperación de un solo uso y crea la sesión web o el token Bearer.
+- Desafíos con caducidad, consumo único y límite de intentos; secretos cifrados y códigos de recuperación hasheados/cifrados.
+- `POST /api/me/2fa/setup`, `POST /api/me/2fa/confirm` y `DELETE /api/me/2fa` gestionan la configuración desde la pestaña Seguridad de `/admin/settings`; la desactivación se bloquea si la política la exige para administración.
+
+### Roles, permisos y auditoría
+
+- Matriz editable en `GET/PUT /api/settings/roles` solo para administración, protegida por el permiso `roles.gestionar` y con bloqueo de retirada de permisos críticos de administración.
+- La UI `/admin/settings#roles` muestra la matriz del mockup, permite editar permisos, restaurar valores por defecto y refleja errores de API.
+- Cambios sensibles —altas, correos, login/logout, contraseñas, perfil, correo, avatar, preferencias, perfil activo, 2FA y matriz de permisos— se registran en `audit_logs` sin secretos.
+- Rate limiting en login, recuperación, restablecimiento, activación, verificación, 2FA y emisión de tokens.
+
+### Tokens Bearer para móvil/API
+
+- `POST /api/auth/token` con `email`, `password` y `deviceName` emite un token Sanctum de ability mínima `api:access` y caducidad de 30 días por defecto (`SANCTUM_EXPIRATION_MINUTES`), o un desafío `202` si la cuenta requiere 2FA.
+- `Authorization: Bearer <token>` funciona sobre la API protegida; `POST /api/auth/logout` revoca el token actual y los tokens revocados, caducados o manipulados se rechazan con `401`.
+- La app móvil solo usa este flujo; sus pantallas completas pertenecen a la spec 020.
+
+### Paridad con `mockup/v4`
+
+- El frontend web porta la línea visual, estructura, textos, modales y estilos de `mockup/v4` para login, recuperación, activación, verificación, perfil, 2FA, seguridad y roles/permisos, sin usuarios demo, atajos de acceso ni datos mock.
+- Rutas públicas: `/login`, `/activate-account`, `/reset-password`, `/verify-email`. Rutas protegidas por rol y perfil bajo `/client`, `/trainer`, `/admin` y `/maintenance`; configuración administrativa en `/admin/settings`.
+- Los datos se obtienen siempre de la API real; los stores locales de dominio de `mockup/v4/src/data/*` no se importan ni se replican.
+
 ## Servicios de Docker Compose
 
 - `mysql`: MySQL 8.0 con volumen persistente `mysql-data`, base principal `stadio` y base de pruebas `stadio_test`.
@@ -71,12 +123,21 @@ Comandos principales:
 - `npm --prefix frontend run api:types`: regenera `frontend/src/api/schema.d.ts`.
 - `npm --prefix frontend run api:check`: falla si los tipos versionados no coinciden con el contrato.
 - `./scripts/quality.sh`: valida contrato, backend, frontend y móvil.
+- `docker compose exec -T backend php artisan test`: ejecuta la suite backend contra el entorno Docker.
+- Guía completa de validación de la spec 001: [`specs/001-auth-cuentas-permisos/quickstart.md`](specs/001-auth-cuentas-permisos/quickstart.md).
 
 ```bash
 npm --prefix frontend run api:lint
 npm --prefix frontend run api:types
 npm --prefix frontend run api:check
 ./scripts/quality.sh
+docker compose exec -T backend php artisan test
+```
+
+Para inicializar la matriz de roles/permisos en el entorno de desarrollo (sin crear usuarios demo):
+
+```bash
+docker compose exec -T backend php artisan db:seed --force
 ```
 
 `./scripts/quality.sh` ejecuta, en orden:
@@ -104,7 +165,7 @@ npm --prefix mobile ci
 npm --prefix mobile start
 ```
 
-Expo arranca la pantalla inicial de STADIO en español. La URL base de la API se configura con `EXPO_PUBLIC_API_BASE_URL` en `mobile/.env` o en el entorno. No hay autenticación, tokens, push, pagos ni módulos funcionales en esta fase; se completarán en la spec 020.
+Expo arranca la pantalla inicial de STADIO en español. La URL base de la API se configura con `EXPO_PUBLIC_API_BASE_URL` en `mobile/.env` o en el entorno. El backend ya expone `/api/auth/token`, `/api/auth/2fa/verify` y `/api/auth/logout` para el futuro flujo móvil; las pantallas, push, pagos y módulos funcionales de la app pertenecen a la spec 020.
 
 ## Integración continua
 
@@ -140,9 +201,12 @@ specs/        Especificaciones, plan y tareas de SpecKit
 - **Reiniciar sin perder datos**: `docker compose restart` conserva el volumen `mysql-data`; evita `docker compose down -v` salvo que quieras borrar la base.
 - **Error de tipos OpenAPI**: ejecuta `npm --prefix frontend run api:types` y revisa el diff de `frontend/src/api/schema.d.ts`.
 
-## Alcance de la fundación
+## Alcance actual
 
-Esta fase **no implementa módulos funcionales**: no hay endpoints de negocio, autenticación funcional, tablas de dominio ni pantallas de producto. `docs/api/openapi.yaml` no se modifica en esta spec. La salud operativa vive en `/up`, fuera de `/api` y fuera de OpenAPI. Los módulos funcionales pertenecen a las specs 001 a 020.
+- Implementado: fundación técnica (spec 000) y autenticación, cuentas/activación, recuperación de contraseña, perfil/avatar/preferencias, verificación de correo, 2FA, roles/permisos y backend Bearer (spec 001).
+- `docs/api/openapi.yaml` es la fuente de verdad y se ha ampliado para 2FA, permisos efectivos y campos de perfil; `frontend/src/api/schema.d.ts` debe permanecer sincronizado.
+- Salud operativa en `/up`, fuera de OpenAPI.
+- Pendiente para specs posteriores: CRUD y pantallas de `/clients` y `/employees` (003/004), módulos de negocio (clases, reservas, etc.), configuración avanzada de seguridad/auditoría (018) y pantallas completas de la app móvil (020). No existen endpoints de `/clients`, `/employees`, `/settings/security` ni `/security/sessions*` en esta spec.
 
 ## Convenciones de trabajo
 

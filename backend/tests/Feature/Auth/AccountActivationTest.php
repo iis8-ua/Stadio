@@ -4,6 +4,7 @@ namespace Tests\Feature\Auth;
 
 use App\Models\AccountActionToken;
 use App\Models\User;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
@@ -16,6 +17,7 @@ class AccountActivationTest extends TestCase
     {
         parent::setUp();
 
+        $this->withoutMiddleware(ValidateCsrfToken::class);
         config(['security.rate_limits.activation_per_minute' => 5]);
     }
 

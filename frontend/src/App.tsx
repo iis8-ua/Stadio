@@ -3,9 +3,14 @@ import { AuthProvider } from './features/auth/AuthProvider'
 import { RequireProfile } from './features/auth/RequireProfile'
 import { RequireRole } from './features/auth/RequireRole'
 import { AccountActivationPage } from './pages/AccountActivationPage'
+import { AdminProfile } from './pages/AdminProfile'
+import { ClientProfile } from './pages/ClientProfile'
+import { EmailVerificationPage } from './pages/EmailVerificationPage'
 import { LoginPage } from './pages/LoginPage'
+import { MaintenanceProfile } from './pages/MaintenanceProfile'
 import { PasswordRecoveryPage } from './pages/PasswordRecoveryPage'
 import { RoleLandingPage } from './pages/RoleLandingPage'
+import { TrainerProfile } from './pages/TrainerProfile'
 import { ClientLayout } from './layouts/ClientLayout'
 import { TrainerLayout } from './layouts/TrainerLayout'
 import { AdminLayout } from './layouts/AdminLayout'
@@ -20,6 +25,7 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/activate-account" element={<AccountActivationPage />} />
           <Route path="/reset-password" element={<PasswordRecoveryPage />} />
+          <Route path="/verify-email" element={<EmailVerificationPage />} />
 
           <Route
             path="/client"
@@ -31,6 +37,7 @@ export default function App() {
           >
             <Route index element={<Navigate to="dashboard" replace />} />
             <Route path="dashboard" element={<RoleLandingPage role="client" />} />
+            <Route path="profile" element={<ClientProfile />} />
           </Route>
 
           <Route
@@ -43,6 +50,7 @@ export default function App() {
           >
             <Route index element={<Navigate to="dashboard" replace />} />
             <Route path="dashboard" element={<RoleLandingPage role="trainer" />} />
+            <Route path="profile" element={<TrainerProfile />} />
             <Route
               path="clients"
               element={
@@ -95,6 +103,7 @@ export default function App() {
           >
             <Route index element={<Navigate to="dashboard" replace />} />
             <Route path="dashboard" element={<RoleLandingPage role="admin" />} />
+            <Route path="profile" element={<AdminProfile />} />
           </Route>
 
           <Route
@@ -107,6 +116,7 @@ export default function App() {
           >
             <Route index element={<Navigate to="incidents" replace />} />
             <Route path="incidents" element={<RoleLandingPage role="maintenance" />} />
+            <Route path="profile" element={<MaintenanceProfile />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/login" replace />} />

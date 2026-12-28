@@ -86,6 +86,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return session
   }, [])
 
+  const refresh = useCallback(async () => {
+    const summary = await getMe()
+    setUser(mapUser(summary))
+  }, [])
+
   const logout = useCallback(async () => {
     await logoutRequest().catch(() => undefined)
     setUser(null)
@@ -107,11 +112,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       trainerProfiles: user?.trainerProfiles ?? [],
       permissions: user?.permissions ?? [],
       isLoading,
+      refresh,
       login,
       logout,
       setTrainerProfile,
     }),
-    [user, isLoading, login, logout, setTrainerProfile],
+    [user, isLoading, refresh, login, logout, setTrainerProfile],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

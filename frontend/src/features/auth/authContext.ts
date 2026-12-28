@@ -22,6 +22,7 @@ export interface AuthContextValue {
   trainerProfiles: TrainerProfile[]
   permissions: string[]
   isLoading?: boolean
+  refresh?: () => Promise<void>
   login: (email: string, password: string) => Promise<AuthSession>
   logout: () => void | Promise<void>
   setTrainerProfile: (profile: TrainerProfile) => void | Promise<void>

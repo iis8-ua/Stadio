@@ -3,7 +3,10 @@
 use App\Http\Controllers\Api\Auth\AccountActivationController;
 use App\Http\Controllers\Api\Auth\ActiveProfileController;
 use App\Http\Controllers\Api\Auth\AuthController;
+use App\Http\Controllers\Api\Auth\AvatarController;
+use App\Http\Controllers\Api\Auth\EmailVerificationController;
 use App\Http\Controllers\Api\Auth\PasswordResetController;
+use App\Http\Controllers\Api\Auth\PreferencesController;
 use App\Http\Controllers\Api\Auth\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -11,10 +14,17 @@ Route::post('/auth/login', [AuthController::class, 'login']);
 Route::post('/auth/activate-account', [AccountActivationController::class, 'activate']);
 Route::post('/auth/forgot-password', [PasswordResetController::class, 'forgotPassword']);
 Route::post('/auth/reset-password', [PasswordResetController::class, 'resetPassword']);
+Route::post('/auth/verify-email', [EmailVerificationController::class, 'verify']);
 
 Route::middleware('auth:sanctum')->group(function (): void {
-    Route::get('/me', [AuthController::class, 'me']);
+    Route::get('/me', [ProfileController::class, 'show']);
+    Route::patch('/me', [ProfileController::class, 'update']);
     Route::post('/auth/logout', [AuthController::class, 'logout']);
+    Route::post('/auth/resend-verification', [EmailVerificationController::class, 'resend']);
     Route::patch('/me/active-profile', [ActiveProfileController::class, 'update']);
     Route::put('/me/password', [ProfileController::class, 'updatePassword']);
+    Route::get('/me/preferences', [PreferencesController::class, 'show']);
+    Route::patch('/me/preferences', [PreferencesController::class, 'update']);
+    Route::post('/me/avatar', [AvatarController::class, 'upload']);
+    Route::delete('/me/avatar', [AvatarController::class, 'destroy']);
 });

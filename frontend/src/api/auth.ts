@@ -67,3 +67,16 @@ export function changePassword(payload: ChangePasswordRequest): Promise<void> {
     body: payload,
   })
 }
+
+export function verifyEmail(token: string): Promise<void> {
+  return apiRequest<void>('/auth/verify-email', {
+    method: 'POST',
+    body: { token },
+  })
+}
+
+export function resendVerification(): Promise<void> {
+  return apiRequest<void>('/auth/resend-verification', {
+    method: 'POST',
+  })
+}

@@ -2659,6 +2659,7 @@ export interface components {
 
             email: string;
             name: string;
+            lastName?: string | null;
 
             role: "client" | "trainer" | "admin" | "reception" | "maintenance";
             clientId?: string | null;
@@ -2667,6 +2668,21 @@ export interface components {
             activeProfile?: components["schemas"]["TrainerProfile"];
 
             permissions?: string[];
+            phone?: string | null;
+            sex?: string | null;
+
+            birthDate?: string | null;
+            address?: string | null;
+            city?: string | null;
+            postalCode?: string | null;
+            goal?: string | null;
+            weight?: number | null;
+            targetWeight?: number | null;
+            frequency?: string | null;
+            skills?: string[] | null;
+            certifications?: string[] | null;
+            languages?: string | null;
+            bio?: string | null;
             emailVerified?: boolean;
             twoFactorEnabled?: boolean;
 

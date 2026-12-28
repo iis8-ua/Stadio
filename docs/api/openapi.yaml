@@ -6532,6 +6532,10 @@ components:
           format: email
         name:
           type: string
+        lastName:
+          type:
+          - string
+          - 'null'
         role:
           type: string
           enum:
@@ -6559,6 +6563,67 @@ components:
           items:
             type: string
           description: Permisos efectivos del rol y perfil activo; solo lectura
+        phone:
+          type:
+          - string
+          - 'null'
+        sex:
+          type:
+          - string
+          - 'null'
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+        address:
+          type:
+          - string
+          - 'null'
+        city:
+          type:
+          - string
+          - 'null'
+        postalCode:
+          type:
+          - string
+          - 'null'
+        goal:
+          type:
+          - string
+          - 'null'
+        weight:
+          type:
+          - number
+          - 'null'
+        targetWeight:
+          type:
+          - number
+          - 'null'
+        frequency:
+          type:
+          - string
+          - 'null'
+        skills:
+          type:
+          - array
+          - 'null'
+          items:
+            type: string
+        certifications:
+          type:
+          - array
+          - 'null'
+          items:
+            type: string
+        languages:
+          type:
+          - string
+          - 'null'
+        bio:
+          type:
+          - string
+          - 'null'
         emailVerified:
           type: boolean
         twoFactorEnabled:

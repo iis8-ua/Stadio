@@ -13,8 +13,8 @@ interface ProfileViewProps {
   initials: string
   color?: string
   avatar?: string
-  onAvatarSelect?: (dataUrl: string) => void
-  onAvatarRemove?: () => void
+  onAvatarSelect?: (file: File) => void | Promise<void>
+  onAvatarRemove?: () => void | Promise<void>
   onAvatarError?: (message: string) => void
   name: string
   email?: string

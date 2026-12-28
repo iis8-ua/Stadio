@@ -3,9 +3,12 @@ import type { ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   getMe,
+  isTwoFactorChallenge,
   login as loginRequest,
   logout as logoutRequest,
   switchActiveProfile as switchActiveProfileRequest,
+  verifyTwoFactor as verifyTwoFactorRequest,
+  type AuthLoginResponse,
   type AuthSession,
   type UserSummary,
 } from '../../api/auth'
@@ -29,6 +32,7 @@ function mapUser(summary: UserSummary, sessionActiveProfile?: TrainerProfile | n
     trainerProfiles,
     activeProfile,
     permissions: summary.permissions ?? [],
+    twoFactorEnabled: summary.twoFactorEnabled ?? false,
     avatarUrl: summary.avatarUrl ?? null,
     clientId: summary.clientId ?? null,
     employeeId: summary.employeeId ?? null,
@@ -80,11 +84,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [user, notify, navigate])
 
-  const login = useCallback(async (email: string, password: string): Promise<AuthSession> => {
-    const session = await loginRequest(email, password)
-    setUser(mapUser(session.user, (session.activeProfile as TrainerProfile | null) ?? null))
-    return session
-  }, [])
+  const login = useCallback(
+    async (email: string, password: string): Promise<AuthLoginResponse> => {
+      const result = await loginRequest(email, password)
+
+      if (!isTwoFactorChallenge(result)) {
+        setUser(mapUser(result.user, (result.activeProfile as TrainerProfile | null) ?? null))
+      }
+
+      return result
+    },
+    [],
+  )
+
+  const verifyTwoFactor = useCallback(
+    async (challengeToken: string, code: string): Promise<AuthSession> => {
+      const session = await verifyTwoFactorRequest(challengeToken, code)
+      setUser(mapUser(session.user, (session.activeProfile as TrainerProfile | null) ?? null))
+      return session
+    },
+    [],
+  )
 
   const refresh = useCallback(async () => {
     const summary = await getMe()
@@ -114,10 +134,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isLoading,
       refresh,
       login,
+      verifyTwoFactor,
       logout,
       setTrainerProfile,
     }),
-    [user, isLoading, refresh, login, logout, setTrainerProfile],
+    [user, isLoading, refresh, login, verifyTwoFactor, logout, setTrainerProfile],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

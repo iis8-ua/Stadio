@@ -1,5 +1,14 @@
 import { useState } from 'react'
 import { Copy, Fingerprint, Save, ShieldCheck } from 'lucide-react'
+import {
+  confirmTwoFactor,
+  disableTwoFactor,
+  setupTwoFactor,
+  type TwoFactorSetup,
+} from '../api/auth'
+import { ApiError } from '../api/client'
+import { useAuth } from '../features/auth/authContext'
+import { useToast } from '../hooks/useToast'
 import { Badge } from './Badge'
 import { Button } from './Button'
 import { Card, CardBody, CardHeader } from './Card'
@@ -7,7 +16,6 @@ import { Confirmation } from './Confirmation'
 import { Field, Input, Select } from './Input'
 import { Modal } from './Modal'
 import { ToggleSwitch } from './ToggleSwitch'
-import { useToast } from '../hooks/useToast'
 
 export interface PasswordPolicy {
   minLength: number
@@ -17,16 +25,11 @@ export interface PasswordPolicy {
 }
 
 interface SecuritySettingsProps {
-  twoFactorEnabled: boolean
-  onTwoFactorChange?: (enabled: boolean) => void | Promise<void>
+  twoFactorEnabled?: boolean
   passwordPolicy?: PasswordPolicy
   autoLogoutMinutes?: number
   onSavePolicy?: (policy: PasswordPolicy, autoLogoutMinutes: number) => void | Promise<void>
-  recoveryCodes?: string[]
-  onGenerateRecoveryCodes?: () => void | Promise<string[] | void>
 }
-
-type PendingAction = { kind: 'toggleTwoFactor'; value: boolean } | null
 
 const DEFAULT_POLICY: PasswordPolicy = {
   minLength: 8,
@@ -37,19 +40,25 @@ const DEFAULT_POLICY: PasswordPolicy = {
 
 export function SecuritySettings({
   twoFactorEnabled,
-  onTwoFactorChange,
   passwordPolicy = DEFAULT_POLICY,
   autoLogoutMinutes = 30,
   onSavePolicy,
-  recoveryCodes = [],
-  onGenerateRecoveryCodes,
 }: SecuritySettingsProps) {
   const { notify } = useToast()
+  const { user, refresh } = useAuth()
+  const [enabled, setEnabled] = useState(
+    twoFactorEnabled ?? user?.twoFactorEnabled ?? false,
+  )
   const [policy, setPolicy] = useState<PasswordPolicy>({ ...passwordPolicy })
   const [autoLogout, setAutoLogout] = useState(String(autoLogoutMinutes))
-  const [pending, setPending] = useState<PendingAction>(null)
-  const [codes, setCodes] = useState<string[]>(recoveryCodes)
+  const [pendingDisable, setPendingDisable] = useState(false)
+  const [setupOpen, setSetupOpen] = useState(false)
+  const [setupData, setSetupData] = useState<TwoFactorSetup | null>(null)
+  const [setupCode, setSetupCode] = useState('')
+  const [setupError, setSetupError] = useState<string | null>(null)
   const [recoveryOpen, setRecoveryOpen] = useState(false)
+  const [codes, setCodes] = useState<string[]>([])
+  const [isWorking, setIsWorking] = useState(false)
 
   const dirty =
     JSON.stringify(policy) !== JSON.stringify(passwordPolicy) ||
@@ -64,52 +73,92 @@ export function SecuritySettings({
       notify('La longitud mínima debe estar entre 8 y 64 caracteres.', 'error')
       return
     }
-    void onSavePolicy?.(policy, Number(autoLogout))
+    void Promise.resolve(onSavePolicy?.(policy, Number(autoLogout))).catch(() => {
+      notify('No se ha podido guardar la política de seguridad', 'error')
+    })
     notify('Política de seguridad guardada', 'success')
   }
 
-  const confirmPending = () => {
-    if (!pending) return
-    if (pending.kind === 'toggleTwoFactor') {
-      void onTwoFactorChange?.(pending.value)
+  const startSetup = async () => {
+    setIsWorking(true)
+
+    try {
+      const setup = await setupTwoFactor()
+      setSetupData(setup)
+      setSetupCode('')
+      setSetupError(null)
+      setSetupOpen(true)
+    } catch (error) {
       notify(
-        pending.value
-          ? 'Verificación en dos pasos activada'
-          : 'Verificación en dos pasos desactivada',
-        pending.value ? 'success' : 'info',
+        error instanceof ApiError ? error.message : 'No se ha podido iniciar la configuración de 2FA.',
+        'error',
       )
+    } finally {
+      setIsWorking(false)
     }
-    setPending(null)
   }
 
-  const openRecovery = () => {
-    const result = onGenerateRecoveryCodes?.()
-    if (result instanceof Promise) {
-      void result.then((generated) => {
-        if (Array.isArray(generated)) setCodes(generated)
-        setRecoveryOpen(true)
-      })
-    } else {
-      if (Array.isArray(result)) setCodes(result)
+  const confirmSetup = async () => {
+    const code = setupCode.trim()
+
+    if (!code) {
+      setSetupError('Introduce el código de verificación')
+      return
+    }
+
+    setIsWorking(true)
+    setSetupError(null)
+
+    try {
+      await confirmTwoFactor(code)
+      setEnabled(true)
+      setSetupOpen(false)
+      setCodes(setupData?.recoveryCodes ?? [])
       setRecoveryOpen(true)
+      await refresh?.()
+      notify('Verificación en dos pasos activada', 'success')
+    } catch (error) {
+      const message =
+        error instanceof ApiError
+          ? (error.errors?.code?.[0] ?? error.message)
+          : 'No se ha podido confirmar la verificación en dos pasos.'
+      setSetupError(message)
+      notify(message, 'error')
+    } finally {
+      setIsWorking(false)
     }
   }
 
-  const closeRecovery = () => {
-    setRecoveryOpen(false)
+  const confirmDisable = async () => {
+    setIsWorking(true)
+
+    try {
+      await disableTwoFactor()
+      setEnabled(false)
+      setPendingDisable(false)
+      setCodes([])
+      await refresh?.()
+      notify('Verificación en dos pasos desactivada', 'info')
+    } catch (error) {
+      setPendingDisable(false)
+      notify(
+        error instanceof ApiError ? error.message : 'No se ha podido desactivar la verificación en dos pasos.',
+        'error',
+      )
+    } finally {
+      setIsWorking(false)
+    }
   }
 
-  const regenerateRecovery = () => {
-    const result = onGenerateRecoveryCodes?.()
-    if (result instanceof Promise) {
-      void result.then((generated) => {
-        if (Array.isArray(generated)) setCodes(generated)
-        notify('Nuevos códigos generados; los anteriores quedan invalidados.', 'success')
-      })
-    } else {
-      if (Array.isArray(result)) setCodes(result)
-      notify('Nuevos códigos generados; los anteriores quedan invalidados.', 'success')
+  const openCodes = () => {
+    if (codes.length === 0) {
+      notify(
+        'Los códigos de recuperación solo se muestran al configurar la verificación en dos pasos.',
+        'info',
+      )
+      return
     }
+    setRecoveryOpen(true)
   }
 
   const copyCodes = async () => {
@@ -134,24 +183,25 @@ export function SecuritySettings({
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-100 p-3 dark:border-white/10">
               <div>
                 <p className="text-sm font-bold text-stadio-black dark:text-white">
-                  {twoFactorEnabled ? 'Verificación activa' : 'Verificación desactivada'}
+                  {enabled ? 'Verificación activa' : 'Verificación desactivada'}
                 </p>
                 <p className="mt-0.5 text-xs text-stadio-gray dark:text-white/50">
-                  {twoFactorEnabled
+                  {enabled
                     ? 'Se solicita un código adicional al iniciar sesión.'
                     : 'La cuenta está protegida únicamente por contraseña.'}
                 </p>
               </div>
               <ToggleSwitch
-                checked={twoFactorEnabled}
-                onChange={() =>
-                  setPending({ kind: 'toggleTwoFactor', value: !twoFactorEnabled })
-                }
+                checked={enabled}
+                onChange={() => {
+                  if (enabled) setPendingDisable(true)
+                  else void startSetup()
+                }}
                 label="Verificación en dos pasos"
               />
             </div>
 
-            {twoFactorEnabled && (
+            {enabled && (
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-100 p-3 dark:border-white/10">
                 <div>
                   <p className="text-sm font-bold text-stadio-black dark:text-white">
@@ -161,7 +211,7 @@ export function SecuritySettings({
                     Se muestran una única vez. Al regenerarlos, los anteriores dejan de ser válidos.
                   </p>
                 </div>
-                <Button variant="secondary" size="sm" onClick={openRecovery}>
+                <Button variant="secondary" size="sm" onClick={openCodes}>
                   Generar nuevos
                 </Button>
               </div>
@@ -223,7 +273,7 @@ export function SecuritySettings({
               ) : (
                 <span className="text-xs text-stadio-gray">Sin cambios</span>
               )}
-              <Button onClick={savePolicy}>
+              <Button type="button" onClick={savePolicy}>
                 <Save size={15} /> GUARDAR POLÍTICA
               </Button>
             </div>
@@ -232,24 +282,106 @@ export function SecuritySettings({
       </div>
 
       <Confirmation
-        open={pending !== null}
-        title={
-          pending?.value
-            ? 'Activar verificación en dos pasos'
-            : 'Desactivar verificación en dos pasos'
-        }
-        message={
-          pending?.value
-            ? 'Se solicitará un código adicional en los próximos inicios de sesión.'
-            : 'La cuenta quedará protegida únicamente por contraseña. Esta acción requiere confirmación.'
-        }
-        confirmLabel={pending?.value ? 'Confirmar' : 'Desactivar'}
-        danger={Boolean(pending && !pending.value)}
-        onConfirm={confirmPending}
-        onCancel={() => setPending(null)}
+        open={pendingDisable}
+        title="Desactivar verificación en dos pasos"
+        message="La cuenta quedará protegida únicamente por contraseña. Esta acción requiere confirmación."
+        confirmLabel="Desactivar"
+        danger
+        onConfirm={() => {
+          void confirmDisable()
+        }}
+        onCancel={() => setPendingDisable(false)}
       />
 
-      <Modal open={recoveryOpen} onClose={closeRecovery} title="Códigos de recuperación">
+      <Modal
+        open={setupOpen}
+        onClose={() => {
+          setSetupOpen(false)
+          setSetupError(null)
+        }}
+        title="Configurar verificación en dos pasos"
+        size="lg"
+      >
+        {setupData && (
+          <div className="space-y-4">
+            <p className="text-sm text-stadio-gray dark:text-white/60">
+              Añade esta cuenta en tu aplicación de autenticación e introduce el código generado.
+            </p>
+
+            <div className="rounded-xl border border-gray-100 bg-stadio-gray-light p-3 dark:border-white/10 dark:bg-white/5">
+              <p className="text-xs font-bold uppercase tracking-wider text-stadio-gray">
+                Clave secreta
+              </p>
+              <code className="mt-1 block break-all text-sm font-bold text-stadio-black dark:text-white">
+                {setupData.secret}
+              </code>
+              <p className="mt-2 break-all text-[11px] text-stadio-gray dark:text-white/50">
+                {setupData.otpauthUrl}
+              </p>
+            </div>
+
+            <div>
+              <p className="text-sm font-bold text-stadio-black dark:text-white">
+                Códigos de recuperación
+              </p>
+              <p className="mt-0.5 text-xs text-stadio-gray dark:text-white/50">
+                Guárdalos en un lugar seguro. Solo se muestran ahora.
+              </p>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                {(setupData.recoveryCodes ?? []).map((code) => (
+                  <code
+                    key={code}
+                    className="rounded-lg border border-gray-100 bg-stadio-gray-light px-3 py-2 text-center text-xs font-bold text-stadio-black dark:border-white/10 dark:bg-white/5 dark:text-white"
+                  >
+                    {code}
+                  </code>
+                ))}
+              </div>
+            </div>
+
+            <Field label="Código de verificación">
+              <Input
+                value={setupCode}
+                onChange={(event) => setSetupCode(event.target.value)}
+                placeholder="123456"
+                autoComplete="one-time-code"
+              />
+            </Field>
+            {setupError && (
+              <p role="alert" className="text-xs font-semibold text-stadio-red">
+                {setupError}
+              </p>
+            )}
+
+            <div className="flex flex-wrap gap-2">
+              <Button
+                type="button"
+                variant="secondary"
+                className="flex-1"
+                onClick={() => setSetupOpen(false)}
+              >
+                CANCELAR
+              </Button>
+              <Button
+                type="button"
+                className="flex-1"
+                disabled={isWorking}
+                onClick={() => {
+                  void confirmSetup()
+                }}
+              >
+                CONFIRMAR
+              </Button>
+            </div>
+          </div>
+        )}
+      </Modal>
+
+      <Modal
+        open={recoveryOpen}
+        onClose={() => setRecoveryOpen(false)}
+        title="Códigos de recuperación"
+      >
         <div className="space-y-3">
           <p className="text-sm text-stadio-gray dark:text-white/60">
             Guarda estos códigos en un lugar seguro. Solo se muestran ahora; al cerrar esta ventana
@@ -266,13 +398,10 @@ export function SecuritySettings({
             ))}
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button variant="secondary" className="flex-1" onClick={copyCodes}>
+            <Button type="button" variant="secondary" className="flex-1" onClick={() => void copyCodes()}>
               <Copy size={14} /> COPIAR
             </Button>
-            <Button variant="secondary" className="flex-1" onClick={regenerateRecovery}>
-              REGENERAR
-            </Button>
-            <Button className="flex-1" onClick={closeRecovery}>
+            <Button type="button" className="flex-1" onClick={() => setRecoveryOpen(false)}>
               HECHO
             </Button>
           </div>

@@ -196,14 +196,14 @@ description: "Task list for STADIO authentication, accounts and permissions"
 
 ### Tests for User Story 7
 
-- [ ] T053 [P] [US7] Escribir `backend/tests/Unit/Auth/TwoFactorServiceTest.php` cubriendo generación de secreto/URL otpauth/códigos, confirmación, verificación TOTP, consumo único de recuperación, caducidad/intentos del desafío y cifrado de secretos.
-- [ ] T054 [P] [US7] Escribir `backend/tests/Feature/Auth/TwoFactorTest.php` cubriendo `/auth/login` y `/auth/token` con `202`, `/auth/2fa/verify` web/token, `/me/2fa/setup|confirm|2fa`, política obligatoria de admin, desactivación denegada y auditoría.
-- [ ] T055 [P] [US7] Escribir `frontend/src/pages/LoginPage.twofactor.test.tsx` y `frontend/src/components/SecuritySettings.test.tsx` cubriendo modal 2FA del mockup, envío de código, errores, setup/confirmación/desactivación y códigos de recuperación.
+- [X] T053 [P] [US7] Escribir `backend/tests/Unit/Auth/TwoFactorServiceTest.php` cubriendo generación de secreto/URL otpauth/códigos, confirmación, verificación TOTP, consumo único de recuperación, caducidad/intentos del desafío y cifrado de secretos.
+- [X] T054 [P] [US7] Escribir `backend/tests/Feature/Auth/TwoFactorTest.php` cubriendo `/auth/login` y `/auth/token` con `202`, `/auth/2fa/verify` web/token, `/me/2fa/setup|confirm|2fa`, política obligatoria de admin, desactivación denegada y auditoría.
+- [X] T055 [P] [US7] Escribir `frontend/src/pages/LoginPage.twofactor.test.tsx` y `frontend/src/components/SecuritySettings.test.tsx` cubriendo modal 2FA del mockup, envío de código, errores, setup/confirmación/desactivación y códigos de recuperación.
 
 ### Implementation for User Story 7
 
-- [ ] T056 [US7] Implementar `backend/app/Services/Auth/TwoFactorService.php`, `backend/app/Http/Controllers/Api/Auth/TwoFactorController.php`, requests y rutas `/me/2fa/setup`, `/me/2fa/confirm`, `/me/2fa`; ampliar `AuthService.php`/`AuthController.php` para devolver `202 TwoFactorChallenge` en login/token y crear `POST /auth/2fa/verify` con expiración, consumo único, límite de intentos, contexto web/token, política admin y auditoría.
-- [ ] T057 [US7] Ampliar `frontend/src/api/auth.ts` con `verifyTwoFactor`, `setupTwoFactor`, `confirmTwoFactor` y `disableTwoFactor`; adaptar el modal 2FA de `frontend/src/pages/LoginPage.tsx` al desafío real y conectar `frontend/src/components/SecuritySettings.tsx` y la pestaña Seguridad de `frontend/src/pages/admin/AdminSettings.tsx` a la API real de 2FA y códigos de recuperación, eliminando el store mock local.
+- [X] T056 [US7] Implementar `backend/app/Services/Auth/TwoFactorService.php`, `backend/app/Http/Controllers/Api/Auth/TwoFactorController.php`, requests y rutas `/me/2fa/setup`, `/me/2fa/confirm`, `/me/2fa`; ampliar `AuthService.php`/`AuthController.php` para devolver `202 TwoFactorChallenge` en login/token y crear `POST /auth/2fa/verify` con expiración, consumo único, límite de intentos, contexto web/token, política admin y auditoría.
+- [X] T057 [US7] Ampliar `frontend/src/api/auth.ts` con `verifyTwoFactor`, `setupTwoFactor`, `confirmTwoFactor` y `disableTwoFactor`; adaptar el modal 2FA de `frontend/src/pages/LoginPage.tsx` al desafío real y conectar `frontend/src/components/SecuritySettings.tsx` y la pestaña Seguridad de `frontend/src/pages/admin/AdminSettings.tsx` a la API real de 2FA y códigos de recuperación, eliminando el store mock local.
 
 **Checkpoint**: US7 operativa con flujo 2FA web y backend Bearer, sin bypass.
 

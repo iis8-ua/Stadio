@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react'
-import type { AuthSession } from '../../api/auth'
+import type { AuthLoginResponse, AuthSession } from '../../api/auth'
 import type { Role, TrainerProfile } from '../../types'
 
 export interface AuthUserSummary {
@@ -10,6 +10,7 @@ export interface AuthUserSummary {
   trainerProfiles: TrainerProfile[]
   activeProfile?: TrainerProfile | null
   permissions: string[]
+  twoFactorEnabled?: boolean
   avatarUrl?: string | null
   clientId?: string | null
   employeeId?: string | null
@@ -23,7 +24,8 @@ export interface AuthContextValue {
   permissions: string[]
   isLoading?: boolean
   refresh?: () => Promise<void>
-  login: (email: string, password: string) => Promise<AuthSession>
+  login: (email: string, password: string) => Promise<AuthLoginResponse>
+  verifyTwoFactor?: (challengeToken: string, code: string) => Promise<AuthSession>
   logout: () => void | Promise<void>
   setTrainerProfile: (profile: TrainerProfile) => void | Promise<void>
 }

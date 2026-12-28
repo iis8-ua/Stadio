@@ -5,6 +5,7 @@ import { RequireRole } from './features/auth/RequireRole'
 import { AccountActivationPage } from './pages/AccountActivationPage'
 import { AdminProfile } from './pages/AdminProfile'
 import { ClientProfile } from './pages/ClientProfile'
+import { AdminSettings } from './pages/admin/AdminSettings'
 import { EmailVerificationPage } from './pages/EmailVerificationPage'
 import { LoginPage } from './pages/LoginPage'
 import { MaintenanceProfile } from './pages/MaintenanceProfile'
@@ -104,6 +105,14 @@ export default function App() {
             <Route index element={<Navigate to="dashboard" replace />} />
             <Route path="dashboard" element={<RoleLandingPage role="admin" />} />
             <Route path="profile" element={<AdminProfile />} />
+            <Route
+              path="settings"
+              element={
+                <RequireRole role="admin">
+                  <AdminSettings />
+                </RequireRole>
+              }
+            />
           </Route>
 
           <Route

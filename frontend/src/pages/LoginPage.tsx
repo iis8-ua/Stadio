@@ -14,7 +14,11 @@ import {
   Sun,
   Trophy,
 } from 'lucide-react'
-import { forgotPassword } from '../api/auth'
+import {
+  forgotPassword,
+  isTwoFactorChallenge,
+  verifyTwoFactor as verifyTwoFactorRequest,
+} from '../api/auth'
 import { ApiError } from '../api/client'
 import { Logo } from '../components/Logo'
 import { Button } from '../components/Button'
@@ -44,6 +48,9 @@ export function LoginPage() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [twoFactorOpen, setTwoFactorOpen] = useState(false)
   const [twoFactorCode, setTwoFactorCode] = useState('')
+  const [challengeToken, setChallengeToken] = useState('')
+  const [twoFactorError, setTwoFactorError] = useState<string | null>(null)
+  const [isVerifyingTwoFactor, setIsVerifyingTwoFactor] = useState(false)
   const [rolePicker, setRolePicker] = useState<{
     name: string
     roles: TrainerProfile[]
@@ -52,7 +59,7 @@ export function LoginPage() {
   const [recoverStep, setRecoverStep] = useState<1 | 2>(1)
   const [recoverEmail, setRecoverEmail] = useState('')
   const [isSendingRecover, setIsSendingRecover] = useState(false)
-  const { role, login, setTrainerProfile } = useAuth()
+  const { role, login, verifyTwoFactor, setTrainerProfile } = useAuth()
   const { notify } = useToast()
   const { isDark, toggleTheme } = useTheme()
   const navigate = useNavigate()
@@ -105,9 +112,47 @@ export function LoginPage() {
     }
   }
 
-  const confirmTwoFactor = () => {
-    if (twoFactorCode.trim().length < 4) {
+  const confirmTwoFactor = async () => {
+    const code = twoFactorCode.trim()
+
+    if (!code) {
+      setTwoFactorError('Introduce el código de verificación')
       notify('Introduce el código de verificación', 'warning')
+      return
+    }
+
+    if (!challengeToken) {
+      setTwoFactorError('El desafío de verificación no es válido o ha caducado.')
+      return
+    }
+
+    setIsVerifyingTwoFactor(true)
+    setTwoFactorError(null)
+
+    try {
+      const verify =
+        verifyTwoFactor ??
+        ((token: string, verificationCode: string) =>
+          verifyTwoFactorRequest(token, verificationCode))
+      const session = await verify(challengeToken, code)
+      setTwoFactorOpen(false)
+      setChallengeToken('')
+      setTwoFactorCode('')
+      navigate(homeForRole(session.user.role), { replace: true })
+    } catch (error) {
+      let message = 'No se ha podido verificar el código. Inténtalo de nuevo.'
+
+      if (error instanceof ApiError) {
+        message =
+          error.errors?.code?.[0] ??
+          error.errors?.challengeToken?.[0] ??
+          error.message
+      }
+
+      setTwoFactorError(message)
+      notify(message, 'error')
+    } finally {
+      setIsVerifyingTwoFactor(false)
     }
   }
 
@@ -126,7 +171,17 @@ export function LoginPage() {
     setIsSubmitting(true)
 
     try {
-      const session = await login(trimmedEmail, password)
+      const result = await login(trimmedEmail, password)
+
+      if (isTwoFactorChallenge(result)) {
+        setChallengeToken(result.challengeToken)
+        setTwoFactorCode('')
+        setTwoFactorError(null)
+        setTwoFactorOpen(true)
+        return
+      }
+
+      const session = result
       const trainerProfiles = (session.user.trainerProfiles ?? []) as TrainerProfile[]
 
       if (
@@ -303,7 +358,10 @@ export function LoginPage() {
 
       <Modal
         open={twoFactorOpen}
-        onClose={() => setTwoFactorOpen(false)}
+        onClose={() => {
+          setTwoFactorOpen(false)
+          setTwoFactorError(null)
+        }}
         title="Verificación en dos pasos"
       >
         <div className="space-y-3">
@@ -315,9 +373,22 @@ export function LoginPage() {
               value={twoFactorCode}
               onChange={(event) => setTwoFactorCode(event.target.value)}
               placeholder="123456"
+              autoComplete="one-time-code"
             />
           </Field>
-          <Button className="w-full" onClick={confirmTwoFactor}>
+          {twoFactorError && (
+            <p role="alert" className="text-xs font-medium text-stadio-red">
+              {twoFactorError}
+            </p>
+          )}
+          <Button
+            type="button"
+            className="w-full"
+            disabled={isVerifyingTwoFactor}
+            onClick={() => {
+              void confirmTwoFactor()
+            }}
+          >
             VERIFICAR Y ENTRAR
           </Button>
         </div>

@@ -134,7 +134,7 @@ function AdminProfileContent() {
                 </Badge>
               </div>
               <Link
-                to="/admin/settings"
+                to="/admin/settings#security"
                 className="inline-flex items-center gap-1 text-xs font-semibold text-stadio-red hover:underline"
               >
                 Gestionar seguridad <ArrowRight size={13} />

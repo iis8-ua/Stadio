@@ -2,12 +2,15 @@
 
 namespace Database\Factories;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 class UserFactory extends Factory
 {
+    protected $model = User::class;
+
     protected static ?string $password;
 
     public function definition(): array
@@ -18,6 +21,19 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
+            'role' => 'client',
+            'status' => 'active',
+            'active_profile' => null,
+            'preferences' => [
+                'theme' => 'system',
+                'language' => 'es',
+                'weightUnit' => 'kg',
+                'notifications' => [
+                    'email' => true,
+                    'push' => true,
+                    'inApp' => true,
+                ],
+            ],
         ];
     }
 
@@ -25,6 +41,29 @@ class UserFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'email_verified_at' => null,
+        ]);
+    }
+
+    public function admin(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => 'admin',
+            'status' => 'active',
+        ]);
+    }
+
+    public function pendingActivation(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'email_verified_at' => null,
+            'status' => 'pending_activation',
+        ]);
+    }
+
+    public function disabled(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'status' => 'disabled',
         ]);
     }
 }

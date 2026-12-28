@@ -50,6 +50,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/auth/2fa/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+
+        post: operations["verifyTwoFactor"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/auth/logout": {
         parameters: {
             query?: never;
@@ -269,6 +286,23 @@ export interface paths {
         post?: never;
 
         delete: operations["disableTwoFactor"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me/2fa/recovery-codes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+
+        post: operations["regenerateTwoFactorRecoveryCodes"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -2642,14 +2676,36 @@ export interface components {
 
             email: string;
             name: string;
+            lastName?: string | null;
 
             role: "client" | "trainer" | "admin" | "reception" | "maintenance";
             clientId?: string | null;
             employeeId?: string | null;
             trainerProfiles?: components["schemas"]["TrainerProfile"][];
             activeProfile?: components["schemas"]["TrainerProfile"];
+
+            permissions?: string[];
+            phone?: string | null;
+            sex?: string | null;
+
+            birthDate?: string | null;
+            address?: string | null;
+            city?: string | null;
+            postalCode?: string | null;
+            goal?: string | null;
+            weight?: number | null;
+            targetWeight?: number | null;
+            frequency?: string | null;
+            skills?: string[] | null;
+            certifications?: string[] | null;
+            languages?: string | null;
+            bio?: string | null;
             emailVerified?: boolean;
             twoFactorEnabled?: boolean;
+
+            avatarUrl?: string | null;
+
+            joinedAt?: string | null;
         };
 
         TrainerProfile: "personal" | "class_instructor" | "fitness_instructor" | "sports_monitor";
@@ -2680,6 +2736,16 @@ export interface components {
             password: string;
             deviceName: string;
         };
+        TwoFactorChallenge: {
+            challengeToken: string;
+
+            expiresAt: string;
+            methods?: ("totp" | "recovery_code")[];
+        };
+        TwoFactorVerifyRequest: {
+            challengeToken: string;
+            code: string;
+        };
         ChangePasswordRequest: {
 
             currentPassword: string;
@@ -2690,16 +2756,25 @@ export interface components {
         };
         ProfileUpdateRequest: {
             name?: string;
+            lastName?: string | null;
 
             email?: string;
-            phone?: string;
+            phone?: string | null;
 
-            sex?: "Hombre" | "Mujer";
-            birthDate?: string;
-            goal?: string;
-            weight?: number;
-            targetWeight?: number;
-            frequency?: string;
+            sex?: "Hombre" | "Mujer" | null;
+
+            birthDate?: string | null;
+            address?: string | null;
+            city?: string | null;
+            postalCode?: string | null;
+            goal?: string | null;
+            weight?: number | null;
+            targetWeight?: number | null;
+            frequency?: string | null;
+            skills?: string[] | null;
+            certifications?: string[] | null;
+            languages?: string | null;
+            bio?: string | null;
         };
         Preferences: {
 
@@ -3944,6 +4019,9 @@ export interface components {
             otpauthUrl: string;
             recoveryCodes?: string[];
         };
+        TwoFactorRecoveryCodes: {
+            recoveryCodes: string[];
+        };
         AvatarResponse: {
             avatarUrl: string;
         };
@@ -4076,6 +4154,15 @@ export interface components {
                 "application/json": components["schemas"]["Error"];
             };
         };
+
+        TooManyRequests: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["Error"];
+            };
+        };
     };
     parameters: {
 
@@ -4144,7 +4231,17 @@ export interface operations {
                     "application/json": components["schemas"]["AuthSession"];
                 };
             };
+
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TwoFactorChallenge"];
+                };
+            };
             422: components["responses"]["ValidationError"];
+            429: components["responses"]["TooManyRequests"];
         };
     };
     createToken: {
@@ -4169,7 +4266,44 @@ export interface operations {
                     "application/json": components["schemas"]["AuthSession"];
                 };
             };
+
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TwoFactorChallenge"];
+                };
+            };
             422: components["responses"]["ValidationError"];
+            429: components["responses"]["TooManyRequests"];
+        };
+    };
+    verifyTwoFactor: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TwoFactorVerifyRequest"];
+            };
+        };
+        responses: {
+
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthSession"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            422: components["responses"]["ValidationError"];
+            429: components["responses"]["TooManyRequests"];
         };
     };
     logout: {
@@ -4215,6 +4349,7 @@ export interface operations {
                 content?: never;
             };
             422: components["responses"]["ValidationError"];
+            429: components["responses"]["TooManyRequests"];
         };
     };
     resetPassword: {
@@ -4246,6 +4381,7 @@ export interface operations {
                 content?: never;
             };
             422: components["responses"]["ValidationError"];
+            429: components["responses"]["TooManyRequests"];
         };
     };
     verifyEmail: {
@@ -4271,6 +4407,7 @@ export interface operations {
                 content?: never;
             };
             422: components["responses"]["ValidationError"];
+            429: components["responses"]["TooManyRequests"];
         };
     };
     resendVerification: {
@@ -4290,6 +4427,7 @@ export interface operations {
                 content?: never;
             };
             401: components["responses"]["Unauthorized"];
+            429: components["responses"]["TooManyRequests"];
         };
     };
     getMe: {
@@ -4508,6 +4646,7 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            429: components["responses"]["TooManyRequests"];
         };
     };
     confirmTwoFactor: {
@@ -4534,6 +4673,7 @@ export interface operations {
             };
             401: components["responses"]["Unauthorized"];
             422: components["responses"]["ValidationError"];
+            429: components["responses"]["TooManyRequests"];
         };
     };
     disableTwoFactor: {
@@ -4553,6 +4693,30 @@ export interface operations {
                 content?: never;
             };
             401: components["responses"]["Unauthorized"];
+        };
+    };
+    regenerateTwoFactorRecoveryCodes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TwoFactorRecoveryCodes"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            422: components["responses"]["ValidationError"];
+            429: components["responses"]["TooManyRequests"];
         };
     };
     listFavoriteExercises: {
@@ -9662,6 +9826,7 @@ export interface operations {
                 content?: never;
             };
             422: components["responses"]["ValidationError"];
+            429: components["responses"]["TooManyRequests"];
         };
     };
     listPayments: {

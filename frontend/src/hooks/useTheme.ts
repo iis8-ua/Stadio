@@ -1,37 +1,91 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 
-export type Theme = 'light' | 'dark'
+export type ThemeMode = 'light' | 'dark' | 'system'
 
 const STORAGE_KEY = 'stadio.theme'
 
-function getInitialTheme(): Theme {
-  if (typeof window === 'undefined') {
+function readStoredMode(): ThemeMode {
+  if (typeof window === 'undefined') return 'light'
+  try {
+    const value = window.localStorage.getItem(STORAGE_KEY)
+    if (value === 'dark' || value === 'light' || value === 'system') return value
+  } catch {
     return 'light'
   }
-
-  const stored = window.localStorage.getItem(STORAGE_KEY)
-  if (stored === 'light' || stored === 'dark') {
-    return stored
-  }
-
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  return 'light'
 }
 
-export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme)
+function systemPrefersDark(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-color-scheme: dark)').matches
+  )
+}
 
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark')
+let mode: ThemeMode = readStoredMode()
+const listeners = new Set<() => void>()
+
+function isDarkMode(): boolean {
+  return mode === 'dark' || (mode === 'system' && systemPrefersDark())
+}
+
+function applyTheme(): void {
+  if (typeof document === 'undefined') return
+  document.documentElement.classList.toggle('dark', isDarkMode())
+}
+
+function emit(): void {
+  applyTheme()
+  listeners.forEach((listener) => listener())
+}
+
+function subscribe(listener: () => void): () => void {
+  listeners.add(listener)
+  return () => {
+    listeners.delete(listener)
+  }
+}
+
+if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+  const media = window.matchMedia('(prefers-color-scheme: dark)')
+  const onChange = () => {
+    if (mode === 'system') emit()
+  }
+  if (typeof media.addEventListener === 'function') media.addEventListener('change', onChange)
+  else if (typeof media.addListener === 'function') media.addListener(onChange)
+}
+
+applyTheme()
+
+export function getThemeMode(): ThemeMode {
+  return mode
+}
+
+export function setThemeMode(next: ThemeMode): void {
+  mode = next
+  if (typeof window !== 'undefined') {
     try {
-      window.localStorage.setItem(STORAGE_KEY, theme)
+      window.localStorage.setItem(STORAGE_KEY, next)
     } catch {
       return
     }
-  }, [theme])
+  }
+  emit()
+}
 
-  const toggleTheme = useCallback(() => {
-    setTheme((current) => (current === 'dark' ? 'light' : 'dark'))
-  }, [])
+export function useTheme() {
+  const currentMode = useSyncExternalStore(subscribe, getThemeMode, getThemeMode)
+  const isDark = currentMode === 'dark' || (currentMode === 'system' && systemPrefersDark())
 
-  return { theme, toggleTheme, setTheme }
+  const toggleTheme = () => {
+    setThemeMode(isDark ? 'light' : 'dark')
+  }
+
+  return {
+    isDark,
+    mode: currentMode,
+    setMode: setThemeMode,
+    toggleTheme,
+  }
 }

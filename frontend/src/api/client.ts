@@ -120,7 +120,9 @@ async function sendRequest<T>(
   }
 
   let body: BodyInit | undefined
-  if (options.body !== undefined) {
+  if (typeof FormData !== 'undefined' && options.body instanceof FormData) {
+    body = options.body
+  } else if (options.body !== undefined) {
     headers.set('Content-Type', 'application/json')
     body = JSON.stringify(options.body)
   }
@@ -141,7 +143,11 @@ async function sendRequest<T>(
   if (!response.ok) {
     const payload = await parseErrorPayload(response)
     if (response.status === 401 && typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent(UNAUTHENTICATED_EVENT))
+      window.dispatchEvent(
+        new CustomEvent(UNAUTHENTICATED_EVENT, {
+          detail: { message: payload.message, code: payload.code },
+        }),
+      )
     }
     throw new ApiError(response.status, payload)
   }

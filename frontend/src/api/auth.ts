@@ -28,3 +28,12 @@ export function switchActiveProfile(profile: TrainerProfile): Promise<AuthSessio
     body: { profile },
   })
 }
+
+export type ActivateAccountRequest = components['schemas']['ActivateAccountRequest']
+
+export function activateAccount(payload: ActivateAccountRequest): Promise<void> {
+  return apiRequest<void>('/auth/activate-account', {
+    method: 'POST',
+    body: payload,
+  })
+}

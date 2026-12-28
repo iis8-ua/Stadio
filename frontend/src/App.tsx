@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './features/auth/AuthProvider'
 import { RequireProfile } from './features/auth/RequireProfile'
 import { RequireRole } from './features/auth/RequireRole'
+import { AccountActivationPage } from './pages/AccountActivationPage'
 import { LoginPage } from './pages/LoginPage'
 import { RoleLandingPage } from './pages/RoleLandingPage'
 import { ClientLayout } from './layouts/ClientLayout'
@@ -16,6 +17,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/activate-account" element={<AccountActivationPage />} />
 
           <Route
             path="/client"

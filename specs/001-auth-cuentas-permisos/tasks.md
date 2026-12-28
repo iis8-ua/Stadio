@@ -126,15 +126,15 @@ description: "Task list for STADIO authentication, accounts and permissions"
 
 ### Tests for User Story 4
 
-- [ ] T031 [P] [US4] Escribir `backend/tests/Unit/Auth/AccountServiceTest.php` cubriendo creación de cuenta pendiente, roles/perfiles, correo de acceso registrado sin secretos en claro, reenvío con nuevo token, permisos y auditoría.
-- [ ] T032 [P] [US4] Escribir `backend/tests/Feature/Auth/AccountActivationTest.php` cubriendo activación válida, contraseña fuera de política, token caducado/reutilizado/inválido, rate limit 429 y bloqueo de login antes de activar.
-- [ ] T033 [P] [US4] Escribir `frontend/src/pages/AccountActivationPage.test.tsx` cubriendo formulario de activación con diseño del mockup, validación, errores 422 y éxito, y ausencia de autorregistro.
+- [X] T031 [P] [US4] Escribir `backend/tests/Unit/Auth/AccountServiceTest.php` cubriendo creación de cuenta pendiente, roles/perfiles, correo de acceso registrado sin secretos en claro, reenvío con nuevo token, permisos y auditoría.
+- [X] T032 [P] [US4] Escribir `backend/tests/Feature/Auth/AccountActivationTest.php` cubriendo activación válida, contraseña fuera de política, token caducado/reutilizado/inválido, rate limit 429 y bloqueo de login antes de activar.
+- [X] T033 [P] [US4] Escribir `frontend/src/pages/AccountActivationPage.test.tsx` cubriendo formulario de activación con diseño del mockup, validación, errores 422 y éxito, y ausencia de autorregistro.
 
 ### Implementation for User Story 4
 
-- [ ] T034 [US4] Implementar `backend/app/Services/Auth/AccountService.php` (crear cuenta pendiente, asignar rol/perfiles, token de activación hasheado, registro en `account_emails`, método de reenvío) y `backend/app/Notifications/AccountAccessNotification.php` encolada con enlace de activación sin contraseña en claro; registrar auditoría.
-- [ ] T035 [US4] Implementar `backend/app/Http/Controllers/Api/Auth/AccountActivationController.php`, `backend/app/Http/Requests/Auth/ActivateAccountRequest.php` y la ruta `POST /auth/activate-account` en `backend/routes/api.php` con consumo único, caducidad, política de contraseña, rate limiting, activación de cuenta y auditoría.
-- [ ] T036 [US4] Añadir `activateAccount` a `frontend/src/api/auth.ts`, portar/crear `frontend/src/pages/AccountActivationPage.tsx` con el diseño y componentes exactos del mockup, y registrar la ruta pública en `frontend/src/App.tsx`.
+- [X] T034 [US4] Implementar `backend/app/Services/Auth/AccountService.php` (crear cuenta pendiente, asignar rol/perfiles, token de activación hasheado, registro en `account_emails`, método de reenvío) y `backend/app/Notifications/AccountAccessNotification.php` encolada con enlace de activación sin contraseña en claro; registrar auditoría.
+- [X] T035 [US4] Implementar `backend/app/Http/Controllers/Api/Auth/AccountActivationController.php`, `backend/app/Http/Requests/Auth/ActivateAccountRequest.php` y la ruta `POST /auth/activate-account` en `backend/routes/api.php` con consumo único, caducidad, política de contraseña, rate limiting, activación de cuenta y auditoría.
+- [X] T036 [US4] Añadir `activateAccount` a `frontend/src/api/auth.ts`, portar/crear `frontend/src/pages/AccountActivationPage.tsx` con el diseño y componentes exactos del mockup, y registrar la ruta pública en `frontend/src/App.tsx`.
 
 **Checkpoint**: US4 verificable desde pruebas de servicio/API y flujo web de activación.
 

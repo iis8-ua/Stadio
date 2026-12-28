@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\Auth\EmailVerificationController;
 use App\Http\Controllers\Api\Auth\PasswordResetController;
 use App\Http\Controllers\Api\Auth\PreferencesController;
 use App\Http\Controllers\Api\Auth\ProfileController;
+use App\Http\Controllers\Api\Auth\RolePermissionController;
 use App\Http\Controllers\Api\Auth\TwoFactorController;
 use Illuminate\Support\Facades\Route;
 
@@ -33,4 +34,9 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::post('/me/2fa/setup', [TwoFactorController::class, 'setup']);
     Route::post('/me/2fa/confirm', [TwoFactorController::class, 'confirm']);
     Route::delete('/me/2fa', [TwoFactorController::class, 'disable']);
+});
+
+Route::middleware(['auth:sanctum', 'permission:roles.gestionar'])->group(function (): void {
+    Route::get('/settings/roles', [RolePermissionController::class, 'index']);
+    Route::put('/settings/roles', [RolePermissionController::class, 'update']);
 });

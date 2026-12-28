@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { SecuritySettings } from '../../components/SecuritySettings'
 import { RolesPermissions } from '../../components/RolesPermissions'
 import { Card, CardBody } from '../../components/Card'
-import { DEFAULT_ROLES } from '../../features/settings/permissionsCatalog'
+import { ErrorState, LoadingState } from '../../components/AsyncState'
+import { useRolePermissions } from '../../features/settings/useRolePermissions'
 
 type SettingsTab =
   | 'gym'
@@ -32,6 +33,7 @@ function initialTab(): SettingsTab {
 export function AdminSettings() {
   const [tab, setTab] = useState<SettingsTab>(initialTab)
   const active = TABS.find((item) => item.id === tab) ?? TABS[0]
+  const { roles, isLoading, error, reload, saveRoles } = useRolePermissions()
 
   return (
     <div className="space-y-5">
@@ -66,7 +68,28 @@ export function AdminSettings() {
       </div>
 
       {tab === 'security' && <SecuritySettings />}
-      {tab === 'roles' && <RolesPermissions roles={DEFAULT_ROLES} />}
+      {tab === 'roles' &&
+        (isLoading ? (
+          <LoadingState />
+        ) : error ? (
+          <ErrorState
+            message={error}
+            onRetry={() => {
+              void reload()
+            }}
+          />
+        ) : (
+          <RolesPermissions
+            roles={roles}
+            onSaveRole={async (roleId, payload) => {
+              await saveRoles(
+                roles.map((role) =>
+                  role.id === roleId ? { ...role, permissions: payload.permissions } : role,
+                ),
+              )
+            }}
+          />
+        ))}
       {tab !== 'security' && tab !== 'roles' && (
         <Card>
           <CardBody>

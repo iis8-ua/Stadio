@@ -217,13 +217,13 @@ description: "Task list for STADIO authentication, accounts and permissions"
 
 ### Tests for User Story 8
 
-- [ ] T058 [P] [US8] Escribir `backend/tests/Feature/Auth/RolePermissionTest.php` cubriendo `GET/PUT /settings/roles` solo admin, validación 422, persistencia, protección de críticos, aplicación de permisos y auditoría.
-- [ ] T059 [P] [US8] Escribir `frontend/src/components/RolesPermissions.test.tsx` y `frontend/src/pages/admin/AdminSettings.test.tsx` cubriendo matriz exacta del mockup, edición, bloqueo de admin, guardado/cancelación, errores API y pestañas de esta spec.
+- [X] T058 [P] [US8] Escribir `backend/tests/Feature/Auth/RolePermissionTest.php` cubriendo `GET/PUT /settings/roles` solo admin, validación 422, persistencia, protección de críticos, aplicación de permisos y auditoría.
+- [X] T059 [P] [US8] Escribir `frontend/src/components/RolesPermissions.test.tsx` y `frontend/src/pages/admin/AdminSettings.test.tsx` cubriendo matriz exacta del mockup, edición, bloqueo de admin, guardado/cancelación, errores API y pestañas de esta spec.
 
 ### Implementation for User Story 8
 
-- [ ] T060 [US8] Implementar `backend/app/Http/Controllers/Api/Auth/RolePermissionController.php`, requests/resources y rutas `GET/PUT /settings/roles` en `backend/routes/api.php`, con validación de roles/permisos, protección de los permisos críticos de administración, actualización efectiva y auditoría.
-- [ ] T061 [US8] Crear `frontend/src/api/roles.ts` y hooks en `frontend/src/features/settings/`, adaptar `frontend/src/components/RolesPermissions.tsx` y `frontend/src/pages/admin/AdminSettings.tsx` a la API real, usando el catálogo estático de etiquetas del mockup y eliminando conteos/datos mock de `data/users` y `data/employees`.
+- [X] T060 [US8] Implementar `backend/app/Http/Controllers/Api/Auth/RolePermissionController.php`, requests/resources y rutas `GET/PUT /settings/roles` en `backend/routes/api.php`, con validación de roles/permisos, protección de los permisos críticos de administración, actualización efectiva y auditoría.
+- [X] T061 [US8] Crear `frontend/src/api/roles.ts` y hooks en `frontend/src/features/settings/`, adaptar `frontend/src/components/RolesPermissions.tsx` y `frontend/src/pages/admin/AdminSettings.tsx` a la API real, usando el catálogo estático de etiquetas del mockup y eliminando conteos/datos mock de `data/users` y `data/employees`.
 
 **Checkpoint**: US8 operativa con paridad visual con la pantalla del mockup.
 

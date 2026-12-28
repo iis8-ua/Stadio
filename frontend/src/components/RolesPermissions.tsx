@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Check, RotateCcw, Save, ShieldCheck, Users } from 'lucide-react'
+import { Check, RotateCcw, Save, ShieldCheck } from 'lucide-react'
+import { ApiError } from '../api/client'
 import { Badge } from './Badge'
 import { Button } from './Button'
 import { Card, CardBody, CardHeader } from './Card'
@@ -24,17 +25,14 @@ interface RolesPermissionsProps {
     role: RoleConfigId,
     payload: { name: string; permissions: string[] },
   ) => void | Promise<void>
-  userCounts?: Partial<Record<RoleConfigId, number>>
 }
 
-export function RolesPermissions({
-  roles,
-  onSaveRole,
-  userCounts = {},
-}: RolesPermissionsProps) {
+export function RolesPermissions({ roles, onSaveRole }: RolesPermissionsProps) {
   const { notify } = useToast()
   const [editingId, setEditingId] = useState<RoleConfigId | null>(null)
   const [draft, setDraft] = useState<{ name: string; permissions: Set<string> } | null>(null)
+  const [isSaving, setIsSaving] = useState(false)
+  const [saveError, setSaveError] = useState<string | null>(null)
 
   const editing = roles.find((role) => role.id === editingId) ?? null
   const locked = editing?.id === 'admin'
@@ -42,11 +40,13 @@ export function RolesPermissions({
   const openEditor = (role: RolePermissionConfig) => {
     setEditingId(role.id)
     setDraft({ name: role.name, permissions: new Set(role.permissions) })
+    setSaveError(null)
   }
 
   const closeEditor = () => {
     setEditingId(null)
     setDraft(null)
+    setSaveError(null)
   }
 
   const togglePermission = (id: string) => {
@@ -60,13 +60,27 @@ export function RolesPermissions({
     })
   }
 
-  const save = () => {
+  const save = async () => {
     if (!editing || !draft) return
     const name = draft.name.trim() || editing.name
     const payload = { name, permissions: [...draft.permissions] }
-    void onSaveRole?.(editing.id, payload)
-    notify(`Permisos de ${name} actualizados`, 'success')
-    closeEditor()
+    setIsSaving(true)
+    setSaveError(null)
+
+    try {
+      await onSaveRole?.(editing.id, payload)
+      notify(`Permisos de ${name} actualizados`, 'success')
+      closeEditor()
+    } catch (error) {
+      const message =
+        error instanceof ApiError
+          ? (error.errors?.roles?.[0] ?? error.message)
+          : 'No se han podido guardar los permisos.'
+      setSaveError(message)
+      notify(message, 'error')
+    } finally {
+      setIsSaving(false)
+    }
   }
 
   const restoreDefaults = () => {
@@ -117,9 +131,6 @@ export function RolesPermissions({
                 </div>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   <Badge variant="neutral">{role.permissions.length} permisos</Badge>
-                  <Badge variant="neutral">
-                    <Users size={11} /> {userCounts[role.id] ?? 0} usuarios
-                  </Badge>
                 </div>
               </div>
             ))}
@@ -185,7 +196,7 @@ export function RolesPermissions({
                           <td key={action} className="px-2 py-2 text-center">
                             <button
                               type="button"
-                              disabled={locked}
+                              disabled={locked || isSaving}
                               aria-pressed={checked}
                               aria-label={`${ACTION_LABELS[action]} ${module.label}`}
                               onClick={() => togglePermission(permissionId)}
@@ -206,20 +217,29 @@ export function RolesPermissions({
               </table>
             </div>
 
+            {saveError && (
+              <p
+                role="alert"
+                className="rounded-lg bg-red-50 p-2 text-xs font-semibold text-stadio-red dark:bg-red-950/30"
+              >
+                {saveError}
+              </p>
+            )}
+
             <div className="flex flex-wrap items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={restoreDefaults}
-                disabled={locked}
+                disabled={locked || isSaving}
                 className="inline-flex items-center gap-1 text-xs font-semibold text-stadio-gray-dark hover:text-stadio-red disabled:cursor-not-allowed disabled:opacity-50 dark:text-white/50"
               >
                 <RotateCcw size={13} /> Restaurar por defecto
               </button>
               <div className="flex gap-2">
-                <Button variant="ghost" onClick={closeEditor}>
+                <Button variant="ghost" onClick={closeEditor} disabled={isSaving}>
                   Cancelar
                 </Button>
-                <Button onClick={save} disabled={locked}>
+                <Button onClick={() => void save()} disabled={locked || isSaving}>
                   <Save size={15} /> Guardar cambios
                 </Button>
               </div>

@@ -7,7 +7,7 @@ use Illuminate\Database\Seeder;
 
 class RolePermissionSeeder extends Seeder
 {
-    private const ALL_PERMISSIONS = [
+    public const ALL_PERMISSIONS = [
         'dashboard.ver',
         'dashboard.administrar',
         'clientes.ver',

@@ -580,6 +580,29 @@ paths:
           description: Operación correcta sin contenido
         '401':
           $ref: '#/components/responses/Unauthorized'
+  /me/2fa/recovery-codes:
+    post:
+      tags:
+      - Auth
+      summary: Regenerar códigos de recuperación 2FA
+      operationId: regenerateTwoFactorRecoveryCodes
+      x-roles:
+      - admin
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TwoFactorRecoveryCodes'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
   /me/favorite-exercises:
     get:
       tags:
@@ -6770,45 +6793,77 @@ components:
         name:
           type: string
         lastName:
-          type: string
+          type:
+          - string
+          - 'null'
         email:
           type: string
           format: email
         phone:
-          type: string
+          type:
+          - string
+          - 'null'
         sex:
-          type: string
+          type:
+          - string
+          - 'null'
           enum:
           - Hombre
           - Mujer
+          - null
         birthDate:
-          type: string
+          type:
+          - string
+          - 'null'
+          format: date
         address:
-          type: string
+          type:
+          - string
+          - 'null'
         city:
-          type: string
+          type:
+          - string
+          - 'null'
         postalCode:
-          type: string
+          type:
+          - string
+          - 'null'
         goal:
-          type: string
+          type:
+          - string
+          - 'null'
         weight:
-          type: number
+          type:
+          - number
+          - 'null'
         targetWeight:
-          type: number
+          type:
+          - number
+          - 'null'
         frequency:
-          type: string
+          type:
+          - string
+          - 'null'
         skills:
-          type: array
+          type:
+          - array
+          - 'null'
           items:
             type: string
         certifications:
-          type: array
+          type:
+          - array
+          - 'null'
           items:
             type: string
         languages:
-          type: string
+          type:
+          - string
+          - 'null'
         bio:
-          type: string
+          type:
+          - string
+          - 'null'
     Preferences:
       type: object
       properties:
@@ -10067,6 +10122,15 @@ components:
       required:
       - secret
       - otpauthUrl
+    TwoFactorRecoveryCodes:
+      type: object
+      properties:
+        recoveryCodes:
+          type: array
+          items:
+            type: string
+      required:
+      - recoveryCodes
     AvatarResponse:
       type: object
       properties:

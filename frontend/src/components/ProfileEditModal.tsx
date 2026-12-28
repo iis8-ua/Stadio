@@ -1,32 +1,14 @@
 import { useState } from 'react'
-import type { FormEvent } from 'react'
+import type { FormEvent, ReactNode } from 'react'
 import { Plus, X } from 'lucide-react'
 import type { ProfileUpdateRequest, UserSummary } from '../api/profile'
 import { ApiError } from '../api/client'
 import { useToast } from '../hooks/useToast'
+import type { ProfileFieldKey } from '../features/profile/profileFields'
 import { Button } from './Button'
 import { Field, Input, Select, Textarea } from './Input'
 import { Modal } from './Modal'
 import { ProfilePasswordSection } from './ProfilePasswordSection'
-
-export type ProfileFieldKey =
-  | 'name'
-  | 'lastName'
-  | 'email'
-  | 'phone'
-  | 'sex'
-  | 'birthDate'
-  | 'address'
-  | 'city'
-  | 'postalCode'
-  | 'goal'
-  | 'weight'
-  | 'targetWeight'
-  | 'frequency'
-  | 'skills'
-  | 'certifications'
-  | 'languages'
-  | 'bio'
 
 interface ProfileEditModalProps {
   open: boolean
@@ -106,12 +88,14 @@ export function ProfileEditModal({
 }: ProfileEditModalProps) {
   const [draft, setDraft] = useState<DraftState>(() => draftFromProfile(profile))
   const [formErrors, setFormErrors] = useState<Record<string, string>>({})
+  const [generalError, setGeneralError] = useState<string | null>(null)
   const [isSaving, setIsSaving] = useState(false)
   const { notify } = useToast()
 
   const updateDraft = (key: ProfileFieldKey, value: string | string[]) => {
     setDraft((current) => ({ ...current, [key]: value }))
     if (Object.keys(formErrors).length > 0) setFormErrors({})
+    if (generalError) setGeneralError(null)
   }
 
   const validate = (): boolean => {
@@ -129,10 +113,11 @@ export function ProfileEditModal({
 
     if (fields.includes('phone')) {
       const phone = String(draft.phone).trim()
-      const digits = phone.replace(/\D/g, '')
-      if (!phone) errors.phone = 'El teléfono es obligatorio.'
-      else if (digits.length < 9 || digits.length > 15) {
-        errors.phone = 'Introduce un teléfono válido (9-15 dígitos).'
+      if (phone) {
+        const digits = phone.replace(/\D/g, '')
+        if (digits.length < 9 || digits.length > 15) {
+          errors.phone = 'Introduce un teléfono válido (9-15 dígitos).'
+        }
       }
     }
 
@@ -158,22 +143,27 @@ export function ProfileEditModal({
     }
 
     const payload: ProfileUpdateRequest = {}
+    const writable = payload as Record<ProfileFieldKey, unknown>
 
     for (const field of fields) {
       const value = draft[field]
-      if (field === 'skills' || field === 'certifications') {
-        payload[field] = value as string[]
+      const raw = String(value).trim()
+
+      if (field === 'name' || field === 'email') {
+        writable[field] = raw
+      } else if (field === 'skills' || field === 'certifications') {
+        writable[field] = Array.isArray(value) ? value : []
       } else if (field === 'weight' || field === 'targetWeight') {
-        const raw = String(value).trim()
-        if (raw !== '') payload[field] = Number(raw)
+        writable[field] = raw === '' ? null : Number(raw)
       } else if (field === 'sex') {
-        if (value === 'Hombre' || value === 'Mujer') payload.sex = value
+        writable[field] = value === 'Hombre' || value === 'Mujer' ? value : null
       } else {
-        payload[field] = String(value).trim()
+        writable[field] = raw === '' ? null : raw
       }
     }
 
     setIsSaving(true)
+    setGeneralError(null)
 
     try {
       const updated = await onSave(payload)
@@ -187,72 +177,120 @@ export function ProfileEditModal({
       if (error instanceof ApiError) {
         const serverErrors = error.errors ?? {}
         const nextErrors: Record<string, string> = {}
+        const unknownErrors: string[] = []
+
         for (const [key, messages] of Object.entries(serverErrors)) {
-          if (messages[0]) nextErrors[key] = messages[0]
+          const message = messages[0]
+          if (!message) continue
+          const rootKey = key.split('.')[0] as ProfileFieldKey
+          if (fields.includes(rootKey)) {
+            nextErrors[key] = message
+          } else {
+            unknownErrors.push(message)
+          }
         }
-        if (Object.keys(nextErrors).length > 0) setFormErrors(nextErrors)
-        else notify(error.message, 'error')
+
+        if (Object.keys(nextErrors).length > 0) {
+          setFormErrors(nextErrors)
+        }
+        if (unknownErrors.length > 0) {
+          setGeneralError(unknownErrors[0])
+        }
+        if (Object.keys(nextErrors).length === 0 && unknownErrors.length === 0) {
+          setGeneralError(error.message)
+        }
       } else {
-        notify('No se ha podido guardar el perfil. Inténtalo de nuevo.', 'error')
+        setGeneralError('No se ha podido guardar el perfil. Inténtalo de nuevo.')
       }
     } finally {
       setIsSaving(false)
     }
   }
 
+  const errorFor = (field: ProfileFieldKey): string | null => {
+    const direct = formErrors[field]
+    if (direct) return direct
+
+    const nested = Object.entries(formErrors).find(([key]) => key.startsWith(`${field}.`))
+    return nested?.[1] ?? null
+  }
+
+  const renderError = (field: ProfileFieldKey): ReactNode => {
+    const error = errorFor(field)
+    if (!error) return null
+
+    return (
+      <p role="alert" className="mt-1 text-xs font-semibold text-stadio-red">
+        {error}
+      </p>
+    )
+  }
+
   const renderField = (field: ProfileFieldKey) => {
+    const error = errorFor(field)
+
     if (field === 'skills' || field === 'certifications') {
       return (
-        <ProfileListEditor
-          key={field}
-          label={field === 'skills' ? 'Habilidades' : 'Certificaciones'}
-          placeholder={
-            field === 'skills'
-              ? 'Ej. Entrenamiento de fuerza'
-              : 'Ej. Certificación NSCA-CPT'
-          }
-          items={draft[field] as string[]}
-          onChange={(items) => updateDraft(field, items)}
-          emptyText={
-            field === 'skills'
-              ? 'Aún no has añadido habilidades.'
-              : 'Aún no has añadido certificaciones.'
-          }
-        />
+        <div key={field}>
+          <ProfileListEditor
+            label={field === 'skills' ? 'Habilidades' : 'Certificaciones'}
+            placeholder={
+              field === 'skills'
+                ? 'Ej. Entrenamiento de fuerza'
+                : 'Ej. Certificación NSCA-CPT'
+            }
+            items={draft[field] as string[]}
+            onChange={(items) => updateDraft(field, items)}
+            emptyText={
+              field === 'skills'
+                ? 'Aún no has añadido habilidades.'
+                : 'Aún no has añadido certificaciones.'
+            }
+          />
+          {renderError(field)}
+        </div>
       )
     }
 
     if (field === 'sex') {
       return (
-        <Field key={field} label="Sexo">
-          <Select
-            value={String(draft.sex)}
-            onChange={(event) => updateDraft('sex', event.target.value)}
-          >
-            <option value="">Sin especificar</option>
-            <option value="Hombre">Hombre</option>
-            <option value="Mujer">Mujer</option>
-          </Select>
-        </Field>
+        <div key={field}>
+          <Field label="Sexo">
+            <Select
+              value={String(draft.sex)}
+              aria-invalid={Boolean(error)}
+              onChange={(event) => updateDraft('sex', event.target.value)}
+            >
+              <option value="">Sin especificar</option>
+              <option value="Hombre">Hombre</option>
+              <option value="Mujer">Mujer</option>
+            </Select>
+          </Field>
+          {renderError(field)}
+        </div>
       )
     }
 
     if (field === 'goal') {
       const options = Array.from(new Set([...GOALS, String(draft.goal)].filter(Boolean)))
       return (
-        <Field key={field} label="Objetivo">
-          <Select
-            value={String(draft.goal)}
-            onChange={(event) => updateDraft('goal', event.target.value)}
-          >
-            <option value="">Sin objetivo</option>
-            {options.map((goal) => (
-              <option key={goal} value={goal}>
-                {goal}
-              </option>
-            ))}
-          </Select>
-        </Field>
+        <div key={field}>
+          <Field label="Objetivo">
+            <Select
+              value={String(draft.goal)}
+              aria-invalid={Boolean(error)}
+              onChange={(event) => updateDraft('goal', event.target.value)}
+            >
+              <option value="">Sin objetivo</option>
+              {options.map((goal) => (
+                <option key={goal} value={goal}>
+                  {goal}
+                </option>
+              ))}
+            </Select>
+          </Field>
+          {renderError(field)}
+        </div>
       )
     }
 
@@ -261,61 +299,74 @@ export function ProfileEditModal({
         new Set([...FREQUENCIES, String(draft.frequency)].filter(Boolean)),
       )
       return (
-        <Field key={field} label="Entrena por semana">
-          <Select
-            value={String(draft.frequency)}
-            onChange={(event) => updateDraft('frequency', event.target.value)}
-          >
-            <option value="">Sin frecuencia</option>
-            {options.map((frequency) => (
-              <option key={frequency} value={frequency}>
-                {frequency}
-              </option>
-            ))}
-          </Select>
-        </Field>
+        <div key={field}>
+          <Field label="Entrena por semana">
+            <Select
+              value={String(draft.frequency)}
+              aria-invalid={Boolean(error)}
+              onChange={(event) => updateDraft('frequency', event.target.value)}
+            >
+              <option value="">Sin frecuencia</option>
+              {options.map((frequency) => (
+                <option key={frequency} value={frequency}>
+                  {frequency}
+                </option>
+              ))}
+            </Select>
+          </Field>
+          {renderError(field)}
+        </div>
       )
     }
 
     if (field === 'birthDate') {
       return (
-        <Field key={field} label="Fecha de nacimiento">
-          <Input
-            type="date"
-            value={String(draft.birthDate)}
-            onChange={(event) => updateDraft('birthDate', event.target.value)}
-          />
-        </Field>
+        <div key={field}>
+          <Field label="Fecha de nacimiento">
+            <Input
+              type="date"
+              value={String(draft.birthDate)}
+              aria-invalid={Boolean(error)}
+              onChange={(event) => updateDraft('birthDate', event.target.value)}
+            />
+          </Field>
+          {renderError(field)}
+        </div>
       )
     }
 
     if (field === 'weight' || field === 'targetWeight') {
       return (
-        <Field
-          key={field}
-          label={field === 'weight' ? 'Peso' : 'Peso objetivo'}
-        >
-          <Input
-            type="number"
-            step="any"
-            min={0}
-            inputMode="decimal"
-            value={String(draft[field])}
-            onChange={(event) => updateDraft(field, event.target.value)}
-          />
-        </Field>
+        <div key={field}>
+          <Field label={field === 'weight' ? 'Peso' : 'Peso objetivo'}>
+            <Input
+              type="number"
+              step="any"
+              min={0}
+              inputMode="decimal"
+              value={String(draft[field])}
+              aria-invalid={Boolean(error)}
+              onChange={(event) => updateDraft(field, event.target.value)}
+            />
+          </Field>
+          {renderError(field)}
+        </div>
       )
     }
 
     if (field === 'bio') {
       return (
-        <Field key={field} label="Biografía">
-          <Textarea
-            value={String(draft.bio)}
-            onChange={(event) => updateDraft('bio', event.target.value)}
-            rows={3}
-          />
-        </Field>
+        <div key={field}>
+          <Field label="Biografía">
+            <Textarea
+              value={String(draft.bio)}
+              aria-invalid={Boolean(error)}
+              onChange={(event) => updateDraft('bio', event.target.value)}
+              rows={3}
+            />
+          </Field>
+          {renderError(field)}
+        </div>
       )
     }
 
@@ -333,38 +384,47 @@ export function ProfileEditModal({
     const inputType = field === 'email' ? 'email' : 'text'
 
     return (
-      <Field key={field} label={labels[field] ?? field}>
-        <div className={field === 'email' ? 'flex gap-2' : undefined}>
-          <Input
-            type={inputType}
-            value={String(draft[field])}
-            onChange={(event) => updateDraft(field, event.target.value)}
-            aria-invalid={Boolean(formErrors[field])}
-          />
-          {field === 'email' && !profile.emailVerified && onVerification && (
-            <Button
-              type="button"
-              variant="secondary"
-              className="shrink-0"
-              onClick={onVerification}
-            >
-              Verificar
-            </Button>
-          )}
-        </div>
-        {formErrors[field] && (
-          <span className="mt-1 block text-xs font-semibold text-stadio-red">
-            {formErrors[field]}
-          </span>
-        )}
-      </Field>
+      <div key={field}>
+        <Field label={labels[field] ?? field}>
+          <div className={field === 'email' ? 'flex gap-2' : undefined}>
+            <Input
+              type={inputType}
+              value={String(draft[field])}
+              onChange={(event) => updateDraft(field, event.target.value)}
+              aria-invalid={Boolean(error)}
+            />
+            {field === 'email' && !profile.emailVerified && onVerification && (
+              <Button
+                type="button"
+                variant="secondary"
+                className="shrink-0"
+                onClick={onVerification}
+              >
+                Verificar
+              </Button>
+            )}
+          </div>
+        </Field>
+        {renderError(field)}
+      </div>
     )
   }
 
   return (
     <Modal open={open} onClose={onClose} title="Editar perfil">
       <div className="space-y-4">
-        <div className="space-y-3">{fields.map((field) => renderField(field))}</div>
+        <div className="max-h-[65vh] space-y-3 overflow-y-auto pr-1">
+          {fields.map((field) => renderField(field))}
+        </div>
+
+        {generalError && (
+          <p
+            role="alert"
+            className="rounded-lg bg-red-50 p-2 text-xs font-semibold text-stadio-red dark:bg-red-950/30"
+          >
+            {generalError}
+          </p>
+        )}
 
         {showPasswordSection && <ProfilePasswordSection />}
 

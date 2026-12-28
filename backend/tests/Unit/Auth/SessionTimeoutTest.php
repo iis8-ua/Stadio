@@ -42,6 +42,10 @@ class SessionTimeoutTest extends TestCase
             'code' => 'SESSION_EXPIRED',
         ]);
         $this->assertGuest('web');
+        $this->assertDatabaseHas('audit_logs', [
+            'user_id' => $user->id,
+            'action' => 'auth.session_expired',
+        ]);
     }
 
     public function test_protected_route_expires_after_inactivity_and_refreshes_with_activity(): void
@@ -84,6 +88,10 @@ class SessionTimeoutTest extends TestCase
             'code' => 'ACCOUNT_INACTIVE',
         ]);
         $this->assertGuest('web');
+        $this->assertDatabaseHas('audit_logs', [
+            'user_id' => $pending->id,
+            'action' => 'auth.account_inactive',
+        ]);
 
         $disabled = User::factory()->disabled()->create();
 
@@ -94,5 +102,9 @@ class SessionTimeoutTest extends TestCase
             'code' => 'ACCOUNT_INACTIVE',
         ]);
         $this->assertGuest('web');
+        $this->assertDatabaseHas('audit_logs', [
+            'user_id' => $disabled->id,
+            'action' => 'auth.account_inactive',
+        ]);
     }
 }

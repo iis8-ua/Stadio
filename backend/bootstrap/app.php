@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\EnforceSessionTimeout;
 use App\Http\Middleware\EnsureActiveAccount;
+use App\Http\Middleware\EnsureAdminTwoFactor;
 use App\Http\Middleware\EnsurePermission;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
@@ -23,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->statefulApi();
         $middleware->alias([
             'active.account' => EnsureActiveAccount::class,
+            'admin.2fa' => EnsureAdminTwoFactor::class,
             'permission' => EnsurePermission::class,
             'session.timeout' => EnforceSessionTimeout::class,
         ]);
@@ -93,6 +95,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 404 => ['Recurso no encontrado.', 'NOT_FOUND'],
                 409 => ['Conflicto con el estado actual del recurso.', 'CONFLICT'],
                 422 => ['Los datos proporcionados no son válidos.', 'VALIDATION_ERROR'],
+                429 => ['Demasiados intentos. Inténtalo de nuevo más tarde.', 'TOO_MANY_REQUESTS'],
             ];
             [$defaultMessage, $defaultCode] = $defaults[$status] ?? ['Error en la petición.', 'HTTP_ERROR'];
 

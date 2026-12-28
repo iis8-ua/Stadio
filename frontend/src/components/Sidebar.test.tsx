@@ -128,6 +128,51 @@ describe('Sidebar', () => {
     expect(screen.queryByRole('link', { name: 'Configuración' })).not.toBeInTheDocument()
   })
 
+  it('oculta los enlaces a módulos aún no implementados', () => {
+    const navItems: NavItem[] = [
+      { to: '/client/dashboard', label: 'Inicio', icon: LayoutDashboard },
+      { to: '/client/training', label: 'Entrenamiento', icon: Activity },
+      { to: '/client/profile', label: 'Perfil', icon: Users },
+    ]
+
+    render(
+      <MemoryRouter>
+        <AuthContext.Provider
+          value={authValue({
+            role: 'client',
+            trainerProfile: null,
+            trainerProfiles: [],
+            user: {
+              id: '1',
+              name: 'Cliente Prueba',
+              email: 'cliente@stadio.test',
+              role: 'client',
+              trainerProfiles: [],
+              activeProfile: null,
+              permissions: [],
+              avatarUrl: null,
+              clientId: null,
+              employeeId: null,
+            },
+          })}
+        >
+          <LayoutShell
+            navItems={navItems}
+            userName="Cliente Prueba"
+            userRole="Cliente"
+            initials="CP"
+            color="#2563eb"
+            profileTo="/client/profile"
+          />
+        </AuthContext.Provider>
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByRole('link', { name: 'Inicio' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Perfil' })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Entrenamiento' })).not.toBeInTheDocument()
+  })
+
   it('actualiza el perfil activo desde la cabecera y refresca el menú', async () => {
     let setProfile: (profile: TrainerProfile) => void = () => {}
     const setTrainerProfile = vi.fn(async (profile: TrainerProfile) => {

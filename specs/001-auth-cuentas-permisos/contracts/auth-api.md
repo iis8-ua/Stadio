@@ -66,7 +66,10 @@ Validación obligatoria antes de implementar: `npm --prefix frontend run api:lin
 |---|---|---|
 | `POST /me/2fa/setup` | Admin autenticado | Genera secreto TOTP y códigos de recuperación cifrados; devuelve `TwoFactorSetup` (`secret`, `otpauthUrl`, `recoveryCodes`) sin activar hasta confirmar. |
 | `POST /me/2fa/confirm` | Admin autenticado | Valida `code` contra el secreto pendiente; marca `two_factor_confirmed_at`; `204`; `422` si inválido. |
+| `POST /me/2fa/recovery-codes` | Admin autenticado con 2FA | Regenera códigos de recuperación e invalida los anteriores; devuelve `TwoFactorRecoveryCodes`; auditado. |
 | `DELETE /me/2fa` | Admin autenticado | Desactiva 2FA solo si la política vigente lo permite; por defecto denegado para administración si `two_factor_required_for_admin=true`; `204` o `403`/`422`; auditado. |
+
+Si la política exige 2FA a administración, las cuentas de administración sin segundo factor confirmado solo pueden usar `/me`, `/auth/logout`, `/me/2fa/setup` y `/me/2fa/confirm`; el resto de endpoints protegidos responden `403 TWO_FACTOR_SETUP_REQUIRED` y `/auth/token` rechaza la emisión hasta completar la configuración.
 
 ### Matriz de roles y permisos
 

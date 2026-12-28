@@ -86,6 +86,17 @@ class AuthController extends Controller
                 (string) $request->input('password'),
             );
 
+            if ($user->role === 'admin'
+                && (bool) config('security.two_factor.required_for_admin', true)
+                && ! $user->hasTwoFactorEnabled()) {
+                RateLimiter::clear($key);
+
+                return response()->json([
+                    'message' => 'Debes configurar la verificación en dos pasos antes de usar la API.',
+                    'code' => 'TWO_FACTOR_SETUP_REQUIRED',
+                ], 403);
+            }
+
             if ($twoFactorService->requiresTwoFactor($user)) {
                 RateLimiter::clear($key);
                 $deviceName = (string) $request->input('deviceName');

@@ -175,6 +175,69 @@ describe('ProfilePages', () => {
     ).toBeInTheDocument()
   })
 
+  it('permite editar y limpiar campos opcionales del contrato', async () => {
+    renderPage(<ClientProfile />)
+
+    await screen.findByRole('heading', { name: 'Cliente Prueba' })
+    fireEvent.click(screen.getByRole('button', { name: /editar/i }))
+    const dialog = await screen.findByRole('dialog')
+
+    expect(within(dialog).getByLabelText('Teléfono')).toHaveValue('600123123')
+    expect(within(dialog).getByLabelText('Dirección')).toHaveValue('Calle Mayor 1')
+    expect(within(dialog).getByLabelText('Ciudad')).toHaveValue('Madrid')
+    expect(within(dialog).getByLabelText('Código postal')).toHaveValue('28001')
+    expect(within(dialog).getByLabelText('Peso')).toHaveValue(65)
+
+    fireEvent.change(within(dialog).getByLabelText('Teléfono'), { target: { value: '' } })
+    fireEvent.change(within(dialog).getByLabelText('Dirección'), { target: { value: '' } })
+    fireEvent.change(within(dialog).getByLabelText('Peso'), { target: { value: '' } })
+    fireEvent.change(within(dialog).getByLabelText('Objetivo'), { target: { value: '' } })
+    profileApi.updateProfile.mockResolvedValueOnce({
+      ...baseProfile,
+      phone: null,
+      address: null,
+      weight: null,
+      goal: null,
+    })
+    fireEvent.click(within(dialog).getByRole('button', { name: 'GUARDAR CAMBIOS' }))
+
+    await waitFor(() =>
+      expect(profileApi.updateProfile).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          phone: null,
+          address: null,
+          weight: null,
+          goal: null,
+        }),
+      ),
+    )
+  })
+
+  it('muestra errores 422 en campos select, fecha, número y listas', async () => {
+    renderPage(<ClientProfile />)
+
+    await screen.findByRole('heading', { name: 'Cliente Prueba' })
+    fireEvent.click(screen.getByRole('button', { name: /editar/i }))
+    const dialog = await screen.findByRole('dialog')
+    profileApi.updateProfile.mockRejectedValueOnce(
+      new ApiError(422, {
+        message: 'Los datos proporcionados no son válidos.',
+        code: 'VALIDATION_ERROR',
+        errors: {
+          weight: ['Introduce un peso válido.'],
+          birthDate: ['La fecha de nacimiento no es válida.'],
+          skills: ['Añade al menos una habilidad válida.'],
+        },
+      }),
+    )
+    fireEvent.click(within(dialog).getByRole('button', { name: 'GUARDAR CAMBIOS' }))
+
+    expect(await within(dialog).findByText('Introduce un peso válido.')).toBeInTheDocument()
+    expect(within(dialog).getByText('La fecha de nacimiento no es válida.')).toBeInTheDocument()
+    expect(within(dialog).getByText('Añade al menos una habilidad válida.')).toBeInTheDocument()
+    expect(within(dialog).getByLabelText('Peso')).toHaveValue(65)
+  })
+
   it('sube y elimina el avatar desde el perfil', async () => {
     profileApi.uploadAvatar.mockResolvedValue({
       avatarUrl: 'http://localhost:8000/storage/avatars/avatar.jpg',
@@ -245,8 +308,8 @@ describe('ProfilePages', () => {
 
     expect(await screen.findByRole('heading', { name: 'Marta Entrenadora' })).toBeInTheDocument()
     expect(screen.getByText('Instructor de clases')).toBeInTheDocument()
-    expect(screen.getByText('Fuerza')).toBeInTheDocument()
-    expect(screen.getByText('NSCA-CPT')).toBeInTheDocument()
+    expect(screen.getAllByText('Fuerza').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('NSCA-CPT').length).toBeGreaterThan(0)
     trainerView.unmount()
 
     const maintenanceProfile: UserSummary = {

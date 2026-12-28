@@ -13,6 +13,7 @@ use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 use Tests\TestCase;
 
 class AccountServiceTest extends TestCase
@@ -205,6 +206,27 @@ class AccountServiceTest extends TestCase
             'action' => 'account.access_email_resent',
             'entity_id' => (string) $user->id,
         ]);
+    }
+
+    public function test_resend_access_email_is_rate_limited(): void
+    {
+        config(['security.rate_limits.account_access_email_per_minute' => 2]);
+        $admin = User::factory()->admin()->create();
+        $user = $this->service->createAccount($admin, 'cliente@stadio.test', 'Cliente');
+
+        $this->service->resendAccessEmail($user, $admin);
+        $this->service->resendAccessEmail($user, $admin);
+
+        try {
+            $this->service->resendAccessEmail($user, $admin);
+            $this->fail('Debía limitar el reenvío de correo de acceso.');
+        } catch (TooManyRequestsHttpException $exception) {
+            $this->assertSame(429, $exception->getStatusCode());
+            $this->assertStringContainsString('Demasiados reenvíos', $exception->getMessage());
+        }
+
+        $this->assertDatabaseCount('account_emails', 3);
+        Notification::assertSentToTimes($user, AccountAccessNotification::class, 3);
     }
 
     public function test_resend_requires_permission_and_pending_account(): void

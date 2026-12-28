@@ -210,6 +210,36 @@ class TwoFactorServiceTest extends TestCase
         }
     }
 
+    public function test_regenerate_recovery_codes_invalidates_previous_codes(): void
+    {
+        [$user, $setup] = $this->enableTwoFactor(User::factory()->admin()->create());
+        $oldCode = $setup['recoveryCodes'][0];
+
+        $newCodes = $this->service->regenerateRecoveryCodes($user);
+
+        $this->assertCount(8, $newCodes);
+        $this->assertNotContains($oldCode, $newCodes);
+
+        $oldChallenge = $this->service->createChallenge($user, 'web');
+        try {
+            $this->service->verifyChallenge($oldChallenge['challengeToken'], $oldCode);
+            $this->fail('El código antiguo debía quedar invalidado.');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('code', $exception->errors());
+        }
+
+        $newChallenge = $this->service->createChallenge($user->refresh(), 'web');
+        $result = $this->service->verifyChallenge(
+            $newChallenge['challengeToken'],
+            $newCodes[0],
+        );
+        $this->assertSame($user->id, $result['user']->id);
+        $this->assertDatabaseHas('audit_logs', [
+            'user_id' => $user->id,
+            'action' => 'auth.two_factor_recovery_codes_regenerated',
+        ]);
+    }
+
     public function test_disable_respects_admin_policy_and_clears_secrets_when_allowed(): void
     {
         [$admin] = $this->enableTwoFactor(User::factory()->admin()->create());

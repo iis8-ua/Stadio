@@ -179,6 +179,67 @@ class TwoFactorTest extends TestCase
         ]);
     }
 
+    public function test_admin_without_confirmed_two_factor_is_confined_to_setup_and_cannot_get_token(): void
+    {
+        $admin = User::factory()->admin()->create(['email' => 'nuevo-admin@stadio.test']);
+
+        $login = $this->withHeaders($this->statefulHeaders())->postJson('/api/auth/login', [
+            'email' => 'nuevo-admin@stadio.test',
+            'password' => 'password',
+        ]);
+
+        $login->assertOk()
+            ->assertJsonPath('user.role', 'admin')
+            ->assertJsonPath('user.twoFactorEnabled', false);
+        $this->assertAuthenticatedAs($admin, 'web');
+
+        Sanctum::actingAs($admin);
+        $this->getJson('/api/me')->assertOk()->assertJsonPath('twoFactorEnabled', false);
+        $this->getJson('/api/me/preferences')
+            ->assertForbidden()
+            ->assertJsonPath('code', 'TWO_FACTOR_SETUP_REQUIRED');
+
+        $this->postJson('/api/auth/token', [
+            'email' => 'nuevo-admin@stadio.test',
+            'password' => 'password',
+            'deviceName' => 'Tablet Admin',
+        ])->assertForbidden()->assertJsonPath('code', 'TWO_FACTOR_SETUP_REQUIRED');
+
+        $setup = $this->postJson('/api/me/2fa/setup');
+        $setup->assertOk();
+        $secret = $setup->json('secret');
+
+        $this->postJson('/api/me/2fa/confirm', [
+            'code' => (new Google2FA)->getCurrentOtp($secret),
+        ])->assertNoContent();
+
+        $this->app['auth']->forgetGuards();
+        Sanctum::actingAs($admin->refresh());
+
+        $this->getJson('/api/me/preferences')->assertOk();
+        $this->postJson('/api/auth/token', [
+            'email' => 'nuevo-admin@stadio.test',
+            'password' => 'password',
+            'deviceName' => 'Tablet Admin',
+        ])->assertStatus(202)->assertJsonStructure(['challengeToken', 'expiresAt']);
+    }
+
+    public function test_admin_can_regenerate_recovery_codes(): void
+    {
+        [$admin, $setup] = $this->adminWithTwoFactor();
+        Sanctum::actingAs($admin);
+
+        $response = $this->postJson('/api/me/2fa/recovery-codes');
+
+        $response->assertOk()->assertJsonCount(8, 'recoveryCodes');
+        $codes = $response->json('recoveryCodes');
+        $this->assertNotContains($setup['recoveryCodes'][0], $codes);
+        $this->assertDatabaseHas('audit_logs', [
+            'user_id' => $admin->id,
+            'action' => 'auth.two_factor_recovery_codes_regenerated',
+        ]);
+    }
+
     public function test_admin_can_setup_confirm_and_disable_policy_controls_disable(): void
     {
         $admin = User::factory()->admin()->create();

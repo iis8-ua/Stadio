@@ -40,5 +40,6 @@ return [
         'activation_per_minute' => (int) env('RATE_LIMIT_ACTIVATION_PER_MINUTE', 5),
         'two_factor_per_minute' => (int) env('RATE_LIMIT_TWO_FACTOR_PER_MINUTE', 5),
         'token_per_minute' => (int) env('RATE_LIMIT_TOKEN_PER_MINUTE', 10),
+        'account_access_email_per_minute' => (int) env('RATE_LIMIT_ACCOUNT_ACCESS_EMAIL_PER_MINUTE', 5),
     ],
 ];

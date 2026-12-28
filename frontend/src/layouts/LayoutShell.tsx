@@ -14,6 +14,23 @@ import { useSwipe } from '../hooks/useSwipe'
 import { useIdleTimer } from '../hooks/useIdleTimer'
 import type { AppNotification } from '../types/notifications'
 
+const AVAILABLE_ROUTES = new Set([
+  '/client/dashboard',
+  '/client/profile',
+  '/trainer/dashboard',
+  '/trainer/profile',
+  '/trainer/clients',
+  '/trainer/classes',
+  '/trainer/sports-classes',
+  '/trainer/floor',
+  '/trainer/ai',
+  '/admin/dashboard',
+  '/admin/profile',
+  '/admin/settings',
+  '/maintenance/incidents',
+  '/maintenance/profile',
+])
+
 interface LayoutShellProps {
   navItems: NavItem[]
   userName: string
@@ -43,6 +60,7 @@ export function LayoutShell({
   const { role, logout, trainerProfile, permissions } = useAuth()
   const visibleNav = useMemo(() => {
     return navItems.filter((item) => {
+      if (!AVAILABLE_ROUTES.has(item.to)) return false
       if (item.permission && !permissions.includes(item.permission)) return false
       if (item.profiles && role === 'trainer') {
         return trainerProfile !== null && item.profiles.includes(trainerProfile)
@@ -79,7 +97,7 @@ export function LayoutShell({
     enabled: role !== null && idleTimeoutMinutes > 0,
   })
 
-  const viewAllTo =
+  const notificationsRoute =
     role === 'admin'
       ? '/admin/notifications'
       : role === 'client'
@@ -89,6 +107,10 @@ export function LayoutShell({
           : role === 'maintenance'
             ? '/maintenance/notifications'
             : undefined
+  const viewAllTo =
+    notificationsRoute && AVAILABLE_ROUTES.has(notificationsRoute)
+      ? notificationsRoute
+      : undefined
 
   const sidebar = (
     <SidebarContent

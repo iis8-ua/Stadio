@@ -71,6 +71,26 @@ class TwoFactorController extends Controller
         return response()->noContent();
     }
 
+    public function regenerateRecoveryCodes(
+        Request $request,
+        TwoFactorService $twoFactorService,
+    ): JsonResponse {
+        $user = $request->user();
+        $this->ensureAdmin($user->role);
+
+        $key = 'two-factor-recovery:'.$user->getKey();
+        $maxAttempts = max(1, (int) config('security.rate_limits.two_factor_per_minute', 5));
+
+        if (RateLimiter::tooManyAttempts($key, $maxAttempts)) {
+            return $this->tooManyRequestsResponse($key);
+        }
+
+        RateLimiter::hit($key, 60);
+        $recoveryCodes = $twoFactorService->regenerateRecoveryCodes($user);
+
+        return response()->json(['recoveryCodes' => $recoveryCodes]);
+    }
+
     public function verify(
         VerifyTwoFactorRequest $request,
         TwoFactorService $twoFactorService,

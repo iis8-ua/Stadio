@@ -21,18 +21,6 @@ function validatePassword(password: string, confirmation: string): FieldErrors {
     return { password: 'Introduce una contraseña.' }
   }
 
-  if (password.length < 8) {
-    return { password: 'La contraseña debe tener al menos 8 caracteres.' }
-  }
-
-  if (!/[a-z]/.test(password) || !/[A-Z]/.test(password)) {
-    return { password: 'La contraseña debe incluir mayúsculas y minúsculas.' }
-  }
-
-  if (!/\d/.test(password)) {
-    return { password: 'La contraseña debe incluir al menos un número.' }
-  }
-
   if (password !== confirmation) {
     return { confirmation: 'Las contraseñas no coinciden.' }
   }

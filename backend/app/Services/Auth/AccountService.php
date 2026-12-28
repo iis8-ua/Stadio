@@ -10,10 +10,12 @@ use App\Notifications\AccountAccessNotification;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 
 class AccountService
 {
@@ -160,6 +162,23 @@ class AccountService
                 'account' => ['La cuenta no está pendiente de activación.'],
             ]);
         }
+
+        $key = 'account-access-resend:'.$actor->getKey().':'.$user->getKey();
+        $maxAttempts = max(
+            1,
+            (int) config('security.rate_limits.account_access_email_per_minute', 5),
+        );
+
+        if (RateLimiter::tooManyAttempts($key, $maxAttempts)) {
+            $seconds = max(1, RateLimiter::availableIn($key));
+
+            throw new TooManyRequestsHttpException(
+                $seconds,
+                'Demasiados reenvíos de correo de acceso. Inténtalo de nuevo más tarde.',
+            );
+        }
+
+        RateLimiter::hit($key, 60);
 
         [$emailRecord, $plainToken] = DB::transaction(function () use ($user, $actor): array {
             $plainToken = $this->issueActivationToken($user);

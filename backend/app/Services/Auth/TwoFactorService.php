@@ -91,6 +91,34 @@ class TwoFactorService
         );
     }
 
+    public function regenerateRecoveryCodes(User $user): array
+    {
+        if ($user->two_factor_confirmed_at === null || $user->two_factor_secret === null) {
+            throw ValidationException::withMessages([
+                'twoFactor' => ['Activa la verificación en dos pasos antes de regenerar los códigos.'],
+            ]);
+        }
+
+        $recoveryCodes = $this->generateRecoveryCodes(
+            (int) config('security.two_factor.recovery_codes_count', 8),
+        );
+        $hashes = array_map(
+            fn (string $code): string => $this->hashRecoveryCode($code),
+            $recoveryCodes,
+        );
+
+        $user->forceFill(['two_factor_recovery_codes' => $hashes])->save();
+
+        $this->auditService->log(
+            'auth.two_factor_recovery_codes_regenerated',
+            $user,
+            'user',
+            $user->getKey(),
+        );
+
+        return $recoveryCodes;
+    }
+
     public function disable(User $user): void
     {
         if ($user->role === 'admin' && (bool) config('security.two_factor.required_for_admin', true)) {

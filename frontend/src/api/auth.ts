@@ -6,6 +6,7 @@ export type AuthSession = components['schemas']['AuthSession']
 export type UserSummary = components['schemas']['UserSummary']
 export type TwoFactorChallenge = components['schemas']['TwoFactorChallenge']
 export type TwoFactorSetup = components['schemas']['TwoFactorSetup']
+export type TwoFactorRecoveryCodes = components['schemas']['TwoFactorRecoveryCodes']
 export type AuthLoginResponse = AuthSession | TwoFactorChallenge
 
 /*Se encarga de hacer las llamadas a la API*/
@@ -44,6 +45,12 @@ export function confirmTwoFactor(code: string): Promise<void> {
 export function disableTwoFactor(): Promise<void> {
   return apiRequest<void>('/me/2fa', {
     method: 'DELETE',
+  })
+}
+
+export function regenerateRecoveryCodes(): Promise<TwoFactorRecoveryCodes> {
+  return apiRequest<TwoFactorRecoveryCodes>('/me/2fa/recovery-codes', {
+    method: 'POST',
   })
 }
 

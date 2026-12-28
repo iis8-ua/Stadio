@@ -291,6 +291,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/me/2fa/recovery-codes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+
+        post: operations["regenerateTwoFactorRecoveryCodes"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/me/favorite-exercises": {
         parameters: {
             query?: never;
@@ -2739,24 +2756,25 @@ export interface components {
         };
         ProfileUpdateRequest: {
             name?: string;
-            lastName?: string;
+            lastName?: string | null;
 
             email?: string;
-            phone?: string;
+            phone?: string | null;
 
-            sex?: "Hombre" | "Mujer";
-            birthDate?: string;
-            address?: string;
-            city?: string;
-            postalCode?: string;
-            goal?: string;
-            weight?: number;
-            targetWeight?: number;
-            frequency?: string;
-            skills?: string[];
-            certifications?: string[];
-            languages?: string;
-            bio?: string;
+            sex?: "Hombre" | "Mujer" | null;
+
+            birthDate?: string | null;
+            address?: string | null;
+            city?: string | null;
+            postalCode?: string | null;
+            goal?: string | null;
+            weight?: number | null;
+            targetWeight?: number | null;
+            frequency?: string | null;
+            skills?: string[] | null;
+            certifications?: string[] | null;
+            languages?: string | null;
+            bio?: string | null;
         };
         Preferences: {
 
@@ -4001,6 +4019,9 @@ export interface components {
             otpauthUrl: string;
             recoveryCodes?: string[];
         };
+        TwoFactorRecoveryCodes: {
+            recoveryCodes: string[];
+        };
         AvatarResponse: {
             avatarUrl: string;
         };
@@ -4672,6 +4693,30 @@ export interface operations {
                 content?: never;
             };
             401: components["responses"]["Unauthorized"];
+        };
+    };
+    regenerateTwoFactorRecoveryCodes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TwoFactorRecoveryCodes"];
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["Forbidden"];
+            422: components["responses"]["ValidationError"];
+            429: components["responses"]["TooManyRequests"];
         };
     };
     listFavoriteExercises: {

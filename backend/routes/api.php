@@ -22,8 +22,13 @@ Route::post('/auth/verify-email', [EmailVerificationController::class, 'verify']
 
 Route::middleware('auth:sanctum')->group(function (): void {
     Route::get('/me', [ProfileController::class, 'show']);
-    Route::patch('/me', [ProfileController::class, 'update']);
     Route::post('/auth/logout', [AuthController::class, 'logout']);
+    Route::post('/me/2fa/setup', [TwoFactorController::class, 'setup']);
+    Route::post('/me/2fa/confirm', [TwoFactorController::class, 'confirm']);
+});
+
+Route::middleware(['auth:sanctum', 'admin.2fa'])->group(function (): void {
+    Route::patch('/me', [ProfileController::class, 'update']);
     Route::post('/auth/resend-verification', [EmailVerificationController::class, 'resend']);
     Route::patch('/me/active-profile', [ActiveProfileController::class, 'update']);
     Route::put('/me/password', [ProfileController::class, 'updatePassword']);
@@ -31,12 +36,11 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::patch('/me/preferences', [PreferencesController::class, 'update']);
     Route::post('/me/avatar', [AvatarController::class, 'upload']);
     Route::delete('/me/avatar', [AvatarController::class, 'destroy']);
-    Route::post('/me/2fa/setup', [TwoFactorController::class, 'setup']);
-    Route::post('/me/2fa/confirm', [TwoFactorController::class, 'confirm']);
     Route::delete('/me/2fa', [TwoFactorController::class, 'disable']);
+    Route::post('/me/2fa/recovery-codes', [TwoFactorController::class, 'regenerateRecoveryCodes']);
 });
 
-Route::middleware(['auth:sanctum', 'permission:roles.gestionar'])->group(function (): void {
+Route::middleware(['auth:sanctum', 'admin.2fa', 'permission:roles.gestionar'])->group(function (): void {
     Route::get('/settings/roles', [RolePermissionController::class, 'index']);
     Route::put('/settings/roles', [RolePermissionController::class, 'update']);
 });

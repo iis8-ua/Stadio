@@ -6,15 +6,6 @@ import { useToast } from '../hooks/useToast'
 import { Button } from './Button'
 import { Field, Input } from './Input'
 
-function passesPasswordPolicy(password: string): boolean {
-  return (
-    password.length >= 8 &&
-    /[a-z]/.test(password) &&
-    /[A-Z]/.test(password) &&
-    /\d/.test(password)
-  )
-}
-
 export function ProfilePasswordSection() {
   const [currentPassword, setCurrentPassword] = useState('')
   const [newPassword, setNewPassword] = useState('')
@@ -38,13 +29,6 @@ export function ProfilePasswordSection() {
 
     if (newPassword !== confirmPassword) {
       setError('Las dos contraseñas nuevas no coinciden.')
-      return
-    }
-
-    if (!passesPasswordPolicy(newPassword)) {
-      setError(
-        'La contraseña debe tener al menos 8 caracteres, mayúsculas y minúsculas, al menos un número.',
-      )
       return
     }
 

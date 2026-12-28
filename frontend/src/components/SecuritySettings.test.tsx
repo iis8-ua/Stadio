@@ -10,12 +10,14 @@ const api = vi.hoisted(() => ({
   setupTwoFactor: vi.fn(),
   confirmTwoFactor: vi.fn(),
   disableTwoFactor: vi.fn(),
+  regenerateRecoveryCodes: vi.fn(),
 }))
 
 vi.mock('../api/auth', () => ({
   setupTwoFactor: api.setupTwoFactor,
   confirmTwoFactor: api.confirmTwoFactor,
   disableTwoFactor: api.disableTwoFactor,
+  regenerateRecoveryCodes: api.regenerateRecoveryCodes,
 }))
 
 const baseSummary: UserSummary = {
@@ -72,6 +74,7 @@ describe('SecuritySettings 2FA', () => {
     api.setupTwoFactor.mockReset()
     api.confirmTwoFactor.mockReset()
     api.disableTwoFactor.mockReset()
+    api.regenerateRecoveryCodes.mockReset()
   })
 
   it('configura 2FA, muestra códigos de recuperación y confirma el código', async () => {
@@ -103,6 +106,20 @@ describe('SecuritySettings 2FA', () => {
     expect(refresh).toHaveBeenCalled()
     expect(await screen.findByRole('heading', { name: 'Códigos de recuperación' })).toBeInTheDocument()
     expect(screen.getByText('IJKL-MNOP')).toBeInTheDocument()
+  })
+
+  it('regenera códigos de recuperación reales e invalida los anteriores', async () => {
+    api.regenerateRecoveryCodes.mockResolvedValue({
+      recoveryCodes: ['NUEVO1-COD2', 'NUEVO3-COD4'],
+    })
+    renderSecurity({ twoFactorEnabled: true })
+
+    fireEvent.click(screen.getByRole('button', { name: 'Generar nuevos' }))
+
+    await waitFor(() => expect(api.regenerateRecoveryCodes).toHaveBeenCalledTimes(1))
+    expect(await screen.findByRole('heading', { name: 'Códigos de recuperación' })).toBeInTheDocument()
+    expect(screen.getByText('NUEVO1-COD2')).toBeInTheDocument()
+    expect(screen.getByText('NUEVO3-COD4')).toBeInTheDocument()
   })
 
   it('muestra el error de confirmación sin activar 2FA', async () => {

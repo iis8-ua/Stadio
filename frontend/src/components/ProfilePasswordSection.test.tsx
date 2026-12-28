@@ -69,6 +69,13 @@ describe('ProfilePasswordSection', () => {
     expect(api.changePassword).not.toHaveBeenCalled()
     expect(await screen.findByText('Las dos contraseñas nuevas no coinciden.')).toBeInTheDocument()
 
+    api.changePassword.mockRejectedValueOnce(
+      new ApiError(422, {
+        message: 'Los datos proporcionados no son válidos.',
+        code: 'VALIDATION_ERROR',
+        errors: { newPassword: ['La contraseña debe tener al menos 8 caracteres.'] },
+      }),
+    )
     fireEvent.change(screen.getByLabelText('Nueva contraseña'), {
       target: { value: 'debil' },
     })
@@ -76,11 +83,15 @@ describe('ProfilePasswordSection', () => {
       target: { value: 'debil' },
     })
     fireEvent.click(submit)
-    expect(api.changePassword).not.toHaveBeenCalled()
+    await waitFor(() =>
+      expect(api.changePassword).toHaveBeenCalledWith({
+        currentPassword: 'Password1',
+        newPassword: 'debil',
+        newPasswordConfirmation: 'debil',
+      }),
+    )
     expect(
-      await screen.findByText(
-        'La contraseña debe tener al menos 8 caracteres, mayúsculas y minúsculas, al menos un número.',
-      ),
+      await screen.findByText('La contraseña debe tener al menos 8 caracteres.'),
     ).toBeInTheDocument()
   })
 

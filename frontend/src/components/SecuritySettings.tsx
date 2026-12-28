@@ -3,6 +3,7 @@ import { Copy, Fingerprint, Save, ShieldCheck } from 'lucide-react'
 import {
   confirmTwoFactor,
   disableTwoFactor,
+  regenerateRecoveryCodes,
   setupTwoFactor,
   type TwoFactorSetup,
 } from '../api/auth'
@@ -150,15 +151,22 @@ export function SecuritySettings({
     }
   }
 
-  const openCodes = () => {
-    if (codes.length === 0) {
+  const regenerateCodes = async () => {
+    setIsWorking(true)
+
+    try {
+      const result = await regenerateRecoveryCodes()
+      setCodes(result.recoveryCodes)
+      setRecoveryOpen(true)
+      notify('Nuevos códigos generados; los anteriores quedan invalidados.', 'success')
+    } catch (error) {
       notify(
-        'Los códigos de recuperación solo se muestran al configurar la verificación en dos pasos.',
-        'info',
+        error instanceof ApiError ? error.message : 'No se han podido regenerar los códigos.',
+        'error',
       )
-      return
+    } finally {
+      setIsWorking(false)
     }
-    setRecoveryOpen(true)
   }
 
   const copyCodes = async () => {
@@ -211,7 +219,15 @@ export function SecuritySettings({
                     Se muestran una única vez. Al regenerarlos, los anteriores dejan de ser válidos.
                   </p>
                 </div>
-                <Button variant="secondary" size="sm" onClick={openCodes}>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  disabled={isWorking}
+                  onClick={() => {
+                    void regenerateCodes()
+                  }}
+                >
                   Generar nuevos
                 </Button>
               </div>

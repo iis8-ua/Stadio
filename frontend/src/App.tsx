@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './features/auth/AuthProvider'
+import { RequireAdminTwoFactor } from './features/auth/RequireAdminTwoFactor'
 import { RequireProfile } from './features/auth/RequireProfile'
 import { RequireRole } from './features/auth/RequireRole'
 import { AccountActivationPage } from './pages/AccountActivationPage'
@@ -98,7 +99,9 @@ export default function App() {
             path="/admin"
             element={
               <RequireRole role={['admin', 'reception']}>
-                <AdminLayout />
+                <RequireAdminTwoFactor>
+                  <AdminLayout />
+                </RequireAdminTwoFactor>
               </RequireRole>
             }
           >

@@ -19,6 +19,7 @@ class RolePermissionTest extends TestCase
     {
         parent::setUp();
 
+        config(['security.two_factor.required_for_admin' => false]);
         $this->seed(RolePermissionSeeder::class);
     }
 

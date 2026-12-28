@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { Award, Mail, Pencil, Phone, Sparkles, User } from 'lucide-react'
+import { Award, CalendarDays, Languages, Mail, MapPin, Pencil, Phone, Sparkles, Target, User, Weight } from 'lucide-react'
 import { ApiError } from '../api/client'
 import { Badge } from '../components/Badge'
 import { Button } from '../components/Button'
 import { Card, CardBody, CardHeader } from '../components/Card'
 import { ErrorState, LoadingState } from '../components/AsyncState'
 import { ProfileEditModal } from '../components/ProfileEditModal'
+import { ALL_PROFILE_FIELDS } from '../features/profile/profileFields'
 import { ProfileInfoRow } from '../components/ProfileInfoRow'
 import { ProfilePreferencesCard } from '../components/ProfilePreferencesCard'
 import { ProfileView } from '../components/ProfileView'
@@ -100,6 +101,22 @@ export function TrainerProfile() {
             />
             <ProfileInfoRow icon={Mail} label="Correo electrónico" value={profile.email} />
             <ProfileInfoRow icon={Phone} label="Teléfono" value={profile.phone} />
+            <ProfileInfoRow
+              icon={CalendarDays}
+              label="Fecha de nacimiento"
+              value={profile.birthDate ?? undefined}
+            />
+            <ProfileInfoRow icon={Target} label="Objetivo" value={profile.goal} />
+            <ProfileInfoRow
+              icon={Weight}
+              label="Peso"
+              value={profile.weight != null ? String(profile.weight) : undefined}
+            />
+            <ProfileInfoRow icon={MapPin} label="Dirección" value={profile.address} />
+            <ProfileInfoRow icon={MapPin} label="Ciudad" value={profile.city} />
+            <ProfileInfoRow icon={MapPin} label="Código postal" value={profile.postalCode} />
+            <ProfileInfoRow icon={Languages} label="Idiomas" value={profile.languages} />
+            <ProfileInfoRow icon={User} label="Biografía" value={profile.bio} />
           </CardBody>
         </Card>
 
@@ -168,7 +185,7 @@ export function TrainerProfile() {
           open
           onClose={() => setEditOpen(false)}
           profile={profile}
-          fields={['name', 'email', 'phone', 'skills', 'certifications', 'languages', 'bio']}
+          fields={ALL_PROFILE_FIELDS}
           onSave={async (payload) => {
             const updated = await saveProfile(payload)
             await refresh?.()

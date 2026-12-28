@@ -68,8 +68,9 @@ Si el puerto 8000 o 5173 está ocupado en tu máquina, cambia `API_PORT` o `FRON
 
 - 2FA TOTP con `pragmarx/google2fa` obligatoria para administración cuando está configurada la política (`TWO_FACTOR_REQUIRED_FOR_ADMIN=true`).
 - `POST /api/auth/login` y `POST /api/auth/token` devuelven `202` con `TwoFactorChallenge` cuando la cuenta requiere segundo factor; `POST /api/auth/2fa/verify` valida TOTP o código de recuperación de un solo uso y crea la sesión web o el token Bearer.
+- Si la política exige 2FA a administración, una cuenta de administración sin 2FA confirmada queda confinada al flujo de configuración (`/admin/settings`); el panel y el resto de endpoints protegidos permanecen bloqueados hasta confirmar la 2FA.
 - Desafíos con caducidad, consumo único y límite de intentos; secretos cifrados y códigos de recuperación hasheados/cifrados.
-- `POST /api/me/2fa/setup`, `POST /api/me/2fa/confirm` y `DELETE /api/me/2fa` gestionan la configuración desde la pestaña Seguridad de `/admin/settings`; la desactivación se bloquea si la política la exige para administración.
+- `POST /api/me/2fa/setup`, `POST /api/me/2fa/confirm`, `POST /api/me/2fa/recovery-codes` y `DELETE /api/me/2fa` gestionan la configuración desde la pestaña Seguridad de `/admin/settings`; regenerar códigos invalida los anteriores y la desactivación se bloquea si la política la exige para administración.
 
 ### Roles, permisos y auditoría
 

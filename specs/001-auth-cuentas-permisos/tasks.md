@@ -356,3 +356,16 @@ Task: "Escribir frontend/src/pages/EmailVerificationPage.test.tsx"
 - No se implementan endpoints/pantallas de `/clients` o `/employees` (specs 003/004), ni `/settings/security` o `/security/sessions*` (spec 018), ni UI móvil completa (spec 020).
 - No se añaden comentarios en el código y no se usan datos mock, accesos demo ni almacenes locales de dominio en el frontend.
 - Si una prueba o validación del mockup revela un dato/endpoint inexistente, se actualiza primero `docs/api/openapi.yaml` y se regeneran tipos antes de continuar.
+
+---
+
+## Phase 13: Convergence
+
+- [X] T070 CRITICAL: Garantizar que una cuenta de administración sin 2FA confirmada no pueda acceder al panel administrativo ni saltarse el segundo factor, definiendo y aplicando el flujo de alta obligatoria de 2FA y cubriéndolo en backend y frontend per FR-034, SC-009 (contradicts)
+- [X] T071 Implementar la regeneración real de códigos de recuperación 2FA con invalidación de los códigos anteriores: ampliar primero OpenAPI, añadir endpoint/servicio/auditoría, conectar el botón de `SecuritySettings` y cubrir el consumo único de los códigos antiguos per FR-035 (missing)
+- [X] T072 Filtrar o bloquear los enlaces de navegación a módulos aún no implementados en layouts/sidebar (por ejemplo client/trainer/admin/maintenance) para que solo enlacen a pantallas disponibles en la spec 001 o a rutas protegidas existentes, manteniendo la estructura del mockup per FR-040 (contradicts)
+- [X] T073 Completar los formularios y vistas de perfil por rol para que todos los campos editables del contrato (`phone`, `lastName`, `address`, `city`, `postalCode`, `weight`, `skills`, `certifications`, `languages`, `bio`, etc.) sean editables y visibles según corresponda, incluyendo la posibilidad de limpiar valores opcionales per FR-022, SC-007 (partial)
+- [X] T074 Mostrar los errores de validación 422 del backend en todos los tipos de campo de `ProfileEditModal` (select, fecha, número, textarea y listas) y conservar los datos introducidos, añadiendo pruebas de mapeo de errores per FR-041, SC-013 (partial)
+- [X] T075 Aplicar limitación de frecuencia al reenvío de correo de acceso de `AccountService` (con configuración y pruebas de rechazo) para cumplir el requisito de reenvío controlado per FR-018 (partial)
+- [X] T076 Registrar en auditoría los cierres de sesión forzados por expiración de inactividad y por cuenta desactivada en los middlewares correspondientes, sin incluir secretos y con pruebas per FR-036 (partial)
+- [X] T077 Alinear la validación local de contraseñas del frontend con la política configurable del backend (o delegar en el backend) para que cambios en `security.password_policy` no bloqueen contraseñas válidas ni permitan incoherencias entre formularios per FR-015 (partial)

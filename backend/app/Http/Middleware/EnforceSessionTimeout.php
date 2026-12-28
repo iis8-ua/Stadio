@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Services\Auth\AuditService;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -9,6 +10,8 @@ use Symfony\Component\HttpFoundation\Response;
 
 class EnforceSessionTimeout
 {
+    public function __construct(private readonly AuditService $auditService) {}
+
     public function handle(Request $request, Closure $next): Response
     {
         $user = $request->user();
@@ -28,6 +31,15 @@ class EnforceSessionTimeout
                 Auth::guard('web')->logout();
                 $session->invalidate();
                 $session->regenerateToken();
+
+                $this->auditService->log(
+                    'auth.session_expired',
+                    $user,
+                    'user',
+                    $user->getKey(),
+                    ['reason' => 'inactivity'],
+                    $request->ip(),
+                );
 
                 return response()->json([
                     'message' => 'La sesión ha expirado por inactividad.',

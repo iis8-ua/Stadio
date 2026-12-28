@@ -39,10 +39,10 @@ La API REST MUST definirse en `docs/api/openapi.yaml` con enfoque **spec-first**
 
 **Rationale**: garantiza un contrato único, evita lógica duplicada y permite que web y app móvil mantengan el mismo comportamiento.
 
-### VIII. Código sin comentarios
-No se añaden comentarios en el código, la configuración, los scripts, las migraciones ni los estilos. El código MUST ser legible por sí mismo mediante nombres claros y una estructura sencilla. Solo se conservan las líneas funcionales obligatorias del lenguaje o la herramienta (por ejemplo, el shebang de un script ejecutable o anotaciones del compilador), nunca comentarios explicativos. La documentación vive en `docs/`, los README y las specs.
+### VIII. Código sin comentarios generados por el agente
+Los comentarios explicativos escritos por el usuario son válidos y MUST conservarse intactos; el agente no debe eliminarlos ni reescribirlos al modificar el código. La prohibición de añadir comentarios aplica únicamente a los comentarios generados por el agente: este MUST NOT añadir comentarios en el código, la configuración, los scripts, las migraciones ni los estilos. El código MUST ser legible por sí mismo mediante nombres claros y una estructura sencilla. Solo se conservan las líneas funcionales obligatorias del lenguaje o la herramienta (por ejemplo, el shebang de un script ejecutable o anotaciones del compilador), nunca comentarios explicativos generados por el agente. La documentación vive en `docs/`, los README y las specs.
 
-**Rationale**: mantiene el código limpio, evita comentarios obsoletos y obliga a que la intención se exprese con nombres y estructura claros; la documentación se mantiene en su lugar correspondiente.
+**Rationale**: mantiene el código limpio, evita comentarios obsoletos generados por el agente y obliga a que la intención se exprese con nombres y estructura claros, sin borrar las anotaciones que el usuario haya decidido mantener; la documentación se mantiene en su lugar correspondiente.
 
 ### IX. Paridad con mockup/v4 y frontend conectado al backend
 El frontend web final MUST reproducir fielmente `mockup/v4`: mismas rutas, layouts, componentes, estilos, textos, estados e interacciones, no solo una inspiración visual. Cada pantalla MUST alimentarse con datos y acciones reales del backend mediante el contrato OpenAPI; los datos mock de `mockup/v4/src/data`, los almacenes locales de dominio y los accesos rápidos de demostración MUST NOT utilizarse en la implementación final. El almacenamiento local del navegador queda reservado a preferencias visuales permitidas. Si una pantalla del mockup necesita un dato o endpoint que no existe, MUST actualizarse primero `docs/api/openapi.yaml` y validarse antes de implementar.
@@ -127,4 +127,4 @@ Las enmiendas se proponen mediante un cambio documentado, quedan registradas en 
 
 Versionado: MAYOR si se elimina o redefine un principio; MENOR si se añade un principio o se amplía de forma material; PARCHE para aclaraciones o correcciones de redacción.
 
-**Version**: 1.6.0 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-27
+**Version**: 1.6.1 | **Ratified**: 2026-12-27 | **Last Amended**: 2026-12-28

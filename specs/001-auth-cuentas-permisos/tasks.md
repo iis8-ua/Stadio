@@ -148,16 +148,16 @@ description: "Task list for STADIO authentication, accounts and permissions"
 
 ### Tests for User Story 5
 
-- [ ] T037 [P] [US5] Escribir `backend/tests/Feature/Auth/PasswordResetTest.php` cubriendo `forgot-password` genérico 204, token `password_reset` válido/caducado/reutilizado, política de contraseña, rate limiting, correo sin contraseña y login con nueva contraseña.
-- [ ] T038 [P] [US5] Escribir `backend/tests/Feature/Auth/ChangePasswordTest.php` cubriendo contraseña actual incorrecta, nueva inválida, confirmación no coincidente, éxito y auditoría.
-- [ ] T039 [P] [US5] Escribir `frontend/src/pages/PasswordRecoveryPage.test.tsx` y `frontend/src/components/ProfilePasswordSection.test.tsx` cubriendo solicitud, confirmación de correo enviado, restablecimiento y cambio desde perfil con errores/éxito.
+- [X] T037 [P] [US5] Escribir `backend/tests/Feature/Auth/PasswordResetTest.php` cubriendo `forgot-password` genérico 204, token `password_reset` válido/caducado/reutilizado, política de contraseña, rate limiting, correo sin contraseña y login con nueva contraseña.
+- [X] T038 [P] [US5] Escribir `backend/tests/Feature/Auth/ChangePasswordTest.php` cubriendo contraseña actual incorrecta, nueva inválida, confirmación no coincidente, éxito y auditoría.
+- [X] T039 [P] [US5] Escribir `frontend/src/pages/PasswordRecoveryPage.test.tsx` y `frontend/src/components/ProfilePasswordSection.test.tsx` cubriendo solicitud, confirmación de correo enviado, restablecimiento y cambio desde perfil con errores/éxito.
 
 ### Implementation for User Story 5
 
-- [ ] T040 [US5] Implementar `backend/app/Services/Auth/PasswordResetService.php`, `backend/app/Notifications/ResetPasswordNotification.php`, `backend/app/Http/Controllers/Api/Auth/PasswordResetController.php`, requests y rutas `POST /auth/forgot-password` y `POST /auth/reset-password` en `backend/routes/api.php`, con token hasheado de un solo uso, caducidad, rate limit y auditoría.
-- [ ] T041 [US5] Implementar `PUT /me/password` en `backend/app/Http/Controllers/Api/Auth/ProfileController.php` (o controlador dedicado), `ChangePasswordRequest` y ruta en `backend/routes/api.php`, validando contraseña actual, política y confirmación con auditoría.
-- [ ] T042 [US5] Portar la recuperación de contraseña del mockup a `frontend/src/pages/PasswordRecoveryPage.tsx` y al modal de recuperación de `frontend/src/pages/LoginPage.tsx`, conectando `forgotPassword`/`resetPassword` de `frontend/src/api/auth.ts` y registrando la ruta pública en `frontend/src/App.tsx`.
-- [ ] T043 [US5] Crear `frontend/src/components/ProfilePasswordSection.tsx` y el hook/servicio en `frontend/src/features/profile/` con el diseño exacto del mockup, conectado a `PUT /me/password`, con validaciones y feedback de éxito/error para integrarlo en las páginas de perfil.
+- [X] T040 [US5] Implementar `backend/app/Services/Auth/PasswordResetService.php`, `backend/app/Notifications/ResetPasswordNotification.php`, `backend/app/Http/Controllers/Api/Auth/PasswordResetController.php`, requests y rutas `POST /auth/forgot-password` y `POST /auth/reset-password` en `backend/routes/api.php`, con token hasheado de un solo uso, caducidad, rate limit y auditoría.
+- [X] T041 [US5] Implementar `PUT /me/password` en `backend/app/Http/Controllers/Api/Auth/ProfileController.php` (o controlador dedicado), `ChangePasswordRequest` y ruta en `backend/routes/api.php`, validando contraseña actual, política y confirmación con auditoría.
+- [X] T042 [US5] Portar la recuperación de contraseña del mockup a `frontend/src/pages/PasswordRecoveryPage.tsx` y al modal de recuperación de `frontend/src/pages/LoginPage.tsx`, conectando `forgotPassword`/`resetPassword` de `frontend/src/api/auth.ts` y registrando la ruta pública en `frontend/src/App.tsx`.
+- [X] T043 [US5] Crear `frontend/src/components/ProfilePasswordSection.tsx` y el hook/servicio en `frontend/src/features/profile/` con el diseño exacto del mockup, conectado a `PUT /me/password`, con validaciones y feedback de éxito/error para integrarlo en las páginas de perfil.
 
 **Checkpoint**: US5 operativa de extremo a extremo.
 

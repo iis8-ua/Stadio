@@ -4,6 +4,7 @@ import { RequireProfile } from './features/auth/RequireProfile'
 import { RequireRole } from './features/auth/RequireRole'
 import { AccountActivationPage } from './pages/AccountActivationPage'
 import { LoginPage } from './pages/LoginPage'
+import { PasswordRecoveryPage } from './pages/PasswordRecoveryPage'
 import { RoleLandingPage } from './pages/RoleLandingPage'
 import { ClientLayout } from './layouts/ClientLayout'
 import { TrainerLayout } from './layouts/TrainerLayout'
@@ -18,6 +19,7 @@ export default function App() {
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/activate-account" element={<AccountActivationPage />} />
+          <Route path="/reset-password" element={<PasswordRecoveryPage />} />
 
           <Route
             path="/client"

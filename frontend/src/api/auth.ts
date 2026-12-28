@@ -37,3 +37,33 @@ export function activateAccount(payload: ActivateAccountRequest): Promise<void> 
     body: payload,
   })
 }
+
+export function forgotPassword(email: string): Promise<void> {
+  return apiRequest<void>('/auth/forgot-password', {
+    method: 'POST',
+    body: { email },
+  })
+}
+
+export interface ResetPasswordPayload {
+  email: string
+  token: string
+  password: string
+  passwordConfirmation: string
+}
+
+export function resetPassword(payload: ResetPasswordPayload): Promise<void> {
+  return apiRequest<void>('/auth/reset-password', {
+    method: 'POST',
+    body: payload,
+  })
+}
+
+export type ChangePasswordRequest = components['schemas']['ChangePasswordRequest']
+
+export function changePassword(payload: ChangePasswordRequest): Promise<void> {
+  return apiRequest<void>('/me/password', {
+    method: 'PUT',
+    body: payload,
+  })
+}

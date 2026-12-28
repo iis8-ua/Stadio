@@ -14,6 +14,8 @@ import {
   Sun,
   Trophy,
 } from 'lucide-react'
+import { forgotPassword } from '../api/auth'
+import { ApiError } from '../api/client'
 import { Logo } from '../components/Logo'
 import { Button } from '../components/Button'
 import { Modal } from '../components/Modal'
@@ -49,8 +51,7 @@ export function LoginPage() {
   const [recoverOpen, setRecoverOpen] = useState(false)
   const [recoverStep, setRecoverStep] = useState<1 | 2>(1)
   const [recoverEmail, setRecoverEmail] = useState('')
-  const [newPass, setNewPass] = useState('')
-  const [confirmPass, setConfirmPass] = useState('')
+  const [isSendingRecover, setIsSendingRecover] = useState(false)
   const { role, login, setTrainerProfile } = useAuth()
   const { notify } = useToast()
   const { isDark, toggleTheme } = useTheme()
@@ -65,31 +66,31 @@ export function LoginPage() {
   const openRecover = () => {
     setRecoverEmail(email)
     setRecoverStep(1)
-    setNewPass('')
-    setConfirmPass('')
     setRecoverOpen(true)
   }
 
-  const sendRecoverLink = () => {
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(recoverEmail.trim())) {
+  const sendRecoverLink = async () => {
+    const trimmedEmail = recoverEmail.trim()
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(trimmedEmail)) {
       notify('Introduce un correo válido', 'warning')
       return
     }
-    notify('Te hemos enviado un enlace de recuperación a tu correo')
-    setRecoverStep(2)
-  }
 
-  const resetPassword = () => {
-    if (newPass.length < 6) {
-      notify('La contraseña debe tener al menos 6 caracteres', 'warning')
-      return
+    setIsSendingRecover(true)
+
+    try {
+      await forgotPassword(trimmedEmail)
+      setRecoverStep(2)
+      notify('Te hemos enviado un enlace de recuperación a tu correo')
+    } catch (error) {
+      if (error instanceof ApiError) {
+        notify(error.errors?.email?.[0] ?? error.message, 'error')
+      } else {
+        notify('No se ha podido enviar el enlace. Inténtalo de nuevo.', 'error')
+      }
+    } finally {
+      setIsSendingRecover(false)
     }
-    if (newPass !== confirmPass) {
-      notify('Las contraseñas no coinciden', 'warning')
-      return
-    }
-    setRecoverOpen(false)
-    notify('Contraseña actualizada. Ya puedes iniciar sesión')
   }
 
   const chooseRole = async (profile: TrainerProfile) => {
@@ -340,33 +341,27 @@ export function LoginPage() {
                 placeholder="tu@email.com"
               />
             </Field>
-            <Button className="w-full" onClick={sendRecoverLink}>
+            <Button
+              type="button"
+              className="w-full"
+              onClick={() => {
+                void sendRecoverLink()
+              }}
+              disabled={isSendingRecover}
+            >
               ENVIAR ENLACE DE RECUPERACIÓN
             </Button>
           </div>
         ) : (
           <div className="space-y-3">
             <p className="text-sm text-stadio-gray dark:text-white/60">
-              Enlace verificado. Establece tu nueva contraseña.
+              Te hemos enviado un enlace de recuperación a tu correo
             </p>
-            <Field label="Nueva contraseña">
-              <Input
-                type="password"
-                value={newPass}
-                onChange={(event) => setNewPass(event.target.value)}
-                placeholder="••••••••"
-              />
-            </Field>
-            <Field label="Confirmar contraseña">
-              <Input
-                type="password"
-                value={confirmPass}
-                onChange={(event) => setConfirmPass(event.target.value)}
-                placeholder="••••••••"
-              />
-            </Field>
-            <Button className="w-full" onClick={resetPassword}>
-              CAMBIAR CONTRASEÑA
+            <p className="text-sm text-stadio-gray dark:text-white/60">
+              Revisa tu bandeja de entrada y sigue el enlace para restablecer tu contraseña.
+            </p>
+            <Button type="button" className="w-full" onClick={() => setRecoverOpen(false)}>
+              ENTENDIDO
             </Button>
           </div>
         )}

@@ -6554,6 +6554,11 @@ components:
             $ref: '#/components/schemas/TrainerProfile'
         activeProfile:
           $ref: '#/components/schemas/TrainerProfile'
+        permissions:
+          type: array
+          items:
+            type: string
+          description: Permisos efectivos del rol y perfil activo; solo lectura
         emailVerified:
           type: boolean
         twoFactorEnabled:

@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\EnforceSessionTimeout;
 use App\Http\Middleware\EnsureActiveAccount;
+use App\Http\Middleware\EnsurePermission;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -22,6 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->statefulApi();
         $middleware->alias([
             'active.account' => EnsureActiveAccount::class,
+            'permission' => EnsurePermission::class,
             'session.timeout' => EnforceSessionTimeout::class,
         ]);
         $middleware->appendToGroup('api', [

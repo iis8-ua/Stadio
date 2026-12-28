@@ -92,11 +92,16 @@ export function LoginPage() {
     notify('Contraseña actualizada. Ya puedes iniciar sesión')
   }
 
-  const chooseRole = (profile: TrainerProfile) => {
+  const chooseRole = async (profile: TrainerProfile) => {
     if (!rolePicker) return
-    setRolePicker(null)
-    void setTrainerProfile(profile)
-    navigate(homeForRole('trainer'), { replace: true })
+
+    try {
+      await setTrainerProfile(profile)
+      setRolePicker(null)
+      navigate(homeForRole('trainer'), { replace: true })
+    } catch {
+      notify('No se ha podido cambiar el perfil activo.', 'error')
+    }
   }
 
   const confirmTwoFactor = () => {
@@ -267,7 +272,9 @@ export function LoginPage() {
                   <button
                     key={profile}
                     type="button"
-                    onClick={() => chooseRole(profile)}
+                    onClick={() => {
+                      void chooseRole(profile)
+                    }}
                     className="flex w-full items-center gap-3 rounded-xl border border-gray-100 p-3 text-left transition-colors hover:border-stadio-red/50 dark:border-white/10"
                   >
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-stadio-red/10 text-stadio-red">

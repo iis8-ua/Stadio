@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './features/auth/AuthProvider'
+import { RequireProfile } from './features/auth/RequireProfile'
 import { RequireRole } from './features/auth/RequireRole'
 import { LoginPage } from './pages/LoginPage'
 import { RoleLandingPage } from './pages/RoleLandingPage'
@@ -38,6 +39,46 @@ export default function App() {
           >
             <Route index element={<Navigate to="dashboard" replace />} />
             <Route path="dashboard" element={<RoleLandingPage role="trainer" />} />
+            <Route
+              path="clients"
+              element={
+                <RequireProfile profile="personal">
+                  <RoleLandingPage role="trainer" title="Clientes" />
+                </RequireProfile>
+              }
+            />
+            <Route
+              path="classes"
+              element={
+                <RequireProfile profile="class_instructor">
+                  <RoleLandingPage role="trainer" title="Clases" />
+                </RequireProfile>
+              }
+            />
+            <Route
+              path="sports-classes"
+              element={
+                <RequireProfile profile="sports_monitor">
+                  <RoleLandingPage role="trainer" title="Clases" />
+                </RequireProfile>
+              }
+            />
+            <Route
+              path="floor"
+              element={
+                <RequireProfile profile="fitness_instructor">
+                  <RoleLandingPage role="trainer" title="Sala" />
+                </RequireProfile>
+              }
+            />
+            <Route
+              path="ai"
+              element={
+                <RequireProfile profile={['personal', 'fitness_instructor', 'sports_monitor']}>
+                  <RoleLandingPage role="trainer" title="IA" />
+                </RequireProfile>
+              }
+            />
           </Route>
 
           <Route

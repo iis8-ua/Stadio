@@ -25,7 +25,7 @@ const COPY: Record<Role, { title: (name: string) => string; subtitle: string }> 
 }
 
 //se encarga de imprimir el mensaje de entrada según el perfil, que esta configurado arriba
-export function RoleLandingPage({ role }: { role: Role }) {
+export function RoleLandingPage({ role, title }: { role: Role; title?: string }) {
   const { user } = useAuth()
   const firstName = (user?.name ?? '').split(' ')[0] || 'STADIO'
   const copy = COPY[role]
@@ -34,9 +34,11 @@ export function RoleLandingPage({ role }: { role: Role }) {
     <div className="space-y-5">
       <div>
         <h1 className="text-2xl font-extrabold tracking-tight text-stadio-black dark:text-white">
-          {copy.title(firstName)}
+          {title ?? copy.title(firstName)}
         </h1>
-        <p className="mt-1 text-sm text-stadio-gray dark:text-white/50">{copy.subtitle}</p>
+        {!title && (
+          <p className="mt-1 text-sm text-stadio-gray dark:text-white/50">{copy.subtitle}</p>
+        )}
       </div>
     </div>
   )

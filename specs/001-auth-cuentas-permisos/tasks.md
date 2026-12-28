@@ -104,15 +104,15 @@ description: "Task list for STADIO authentication, accounts and permissions"
 
 ### Tests for User Story 3
 
-- [ ] T025 [P] [US3] Escribir `backend/tests/Feature/Auth/ActiveProfileTest.php` y `backend/tests/Feature/Auth/AuthorizationTest.php` cubriendo cambio de perfil permitido/denegado, auditoría del cambio de perfil activo, permisos efectivos por rol/perfil, restricciones de recepción, mantenimiento, cliente y acciones no autorizadas.
-- [ ] T026 [P] [US3] Escribir `frontend/src/features/auth/RequireRole.test.tsx`, `RequireProfile.test.tsx` y `frontend/src/components/Sidebar.test.tsx` cubriendo redirecciones, bloqueo de URL directa, filtrado de menú por rol/perfil/permisos y cambio de perfil activo.
+- [X] T025 [P] [US3] Escribir `backend/tests/Feature/Auth/ActiveProfileTest.php` y `backend/tests/Feature/Auth/AuthorizationTest.php` cubriendo cambio de perfil permitido/denegado, auditoría del cambio de perfil activo, permisos efectivos por rol/perfil, restricciones de recepción, mantenimiento, cliente y acciones no autorizadas.
+- [X] T026 [P] [US3] Escribir `frontend/src/features/auth/RequireRole.test.tsx`, `RequireProfile.test.tsx` y `frontend/src/components/Sidebar.test.tsx` cubriendo redirecciones, bloqueo de URL directa, filtrado de menú por rol/perfil/permisos y cambio de perfil activo.
 
 ### Implementation for User Story 3
 
-- [ ] T027 [US3] Implementar `backend/app/Http/Controllers/Api/Auth/ActiveProfileController.php` con `PATCH /me/active-profile`, validación de perfil asignado, actualización de `users.active_profile`, registro en `AuditService`, respuesta `AuthSession` y ruta en `backend/routes/api.php`.
-- [ ] T028 [US3] Implementar la autorización efectiva en `backend/app/Http/Middleware/EnsurePermission.php`, `backend/app/Providers/AppServiceProvider.php` (Gates/Policies) y `backend/routes/api.php` para exigir `auth:sanctum`, cuenta activa y permisos efectivos según rol/perfil en los endpoints de esta spec.
-- [ ] T029 [US3] Portar `mockup/v4/src/features/auth/RequireRole.tsx` y `RequireProfile.tsx` a `frontend/src/features/auth/`, exponer en `AuthProvider.tsx` permisos/rol/perfil activo desde `GET /me`, añadir el servicio `PATCH /me/active-profile` en `frontend/src/api/auth.ts` y filtrar `frontend/src/components/Sidebar.tsx` y layouts con los permisos reales.
-- [ ] T030 [US3] Portar el selector de perfil activo de la cabecera del mockup (layout de personal) en `frontend/src/layouts/`/`frontend/src/components/` conectado a `PATCH /me/active-profile`, y configurar en `frontend/src/App.tsx` las rutas de aterrizaje protegidas por rol y perfil.
+- [X] T027 [US3] Implementar `backend/app/Http/Controllers/Api/Auth/ActiveProfileController.php` con `PATCH /me/active-profile`, validación de perfil asignado, actualización de `users.active_profile`, registro en `AuditService`, respuesta `AuthSession` y ruta en `backend/routes/api.php`.
+- [X] T028 [US3] Implementar la autorización efectiva en `backend/app/Http/Middleware/EnsurePermission.php`, `backend/app/Providers/AppServiceProvider.php` (Gates/Policies) y `backend/routes/api.php` para exigir `auth:sanctum`, cuenta activa y permisos efectivos según rol/perfil en los endpoints de esta spec.
+- [X] T029 [US3] Portar `mockup/v4/src/features/auth/RequireRole.tsx` y `RequireProfile.tsx` a `frontend/src/features/auth/`, exponer en `AuthProvider.tsx` permisos/rol/perfil activo desde `GET /me`, añadir el servicio `PATCH /me/active-profile` en `frontend/src/api/auth.ts` y filtrar `frontend/src/components/Sidebar.tsx` y layouts con los permisos reales.
+- [X] T030 [US3] Portar el selector de perfil activo de la cabecera del mockup (layout de personal) en `frontend/src/layouts/`/`frontend/src/components/` conectado a `PATCH /me/active-profile`, y configurar en `frontend/src/App.tsx` las rutas de aterrizaje protegidas por rol y perfil.
 
 **Checkpoint**: US1, US2 y US3 operativas con autorización efectiva.
 

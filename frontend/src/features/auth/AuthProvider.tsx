@@ -5,6 +5,7 @@ import {
   getMe,
   login as loginRequest,
   logout as logoutRequest,
+  switchActiveProfile as switchActiveProfileRequest,
   type AuthSession,
   type UserSummary,
 } from '../../api/auth'
@@ -27,6 +28,7 @@ function mapUser(summary: UserSummary, sessionActiveProfile?: TrainerProfile | n
     role: summary.role as Role,
     trainerProfiles,
     activeProfile,
+    permissions: summary.permissions ?? [],
     avatarUrl: summary.avatarUrl ?? null,
     clientId: summary.clientId ?? null,
     employeeId: summary.employeeId ?? null,
@@ -91,12 +93,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [navigate])
 
   const setTrainerProfile = useCallback(async (profile: TrainerProfile) => {
-    setUser((current) => {
-      if (!current || current.role !== 'trainer' || !current.trainerProfiles.includes(profile)) {
-        return current
-      }
-      return { ...current, activeProfile: profile }
-    })
+    const session = await switchActiveProfileRequest(profile)
+    setUser(
+      mapUser(session.user, (session.activeProfile as TrainerProfile | null) ?? profile),
+    )
   }, [])
 
   const value = useMemo<AuthContextValue>(
@@ -105,7 +105,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       role: user?.role ?? null,
       trainerProfile: user?.activeProfile ?? null,
       trainerProfiles: user?.trainerProfiles ?? [],
-      permissions: [],
+      permissions: user?.permissions ?? [],
       isLoading,
       login,
       logout,

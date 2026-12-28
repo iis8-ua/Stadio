@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Services\Auth\PermissionService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Storage;
@@ -19,6 +20,7 @@ class UserResource extends JsonResource
             'employeeId' => $this->employee_id !== null ? (string) $this->employee_id : null,
             'trainerProfiles' => $this->profiles->pluck('profile')->values()->all(),
             'activeProfile' => $this->active_profile,
+            'permissions' => app(PermissionService::class)->effectivePermissions($this->resource),
             'emailVerified' => $this->email_verified_at !== null,
             'twoFactorEnabled' => $this->two_factor_confirmed_at !== null,
             'avatarUrl' => $this->avatar_path !== null

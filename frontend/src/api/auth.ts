@@ -1,4 +1,5 @@
 import type { components } from './schema'
+import type { TrainerProfile } from '../types'
 import { apiRequest } from './client'
 
 export type AuthSession = components['schemas']['AuthSession']
@@ -19,4 +20,11 @@ export function getMe(): Promise<UserSummary> {
 
 export function logout(): Promise<void> {
   return apiRequest<void>('/auth/logout', { method: 'POST' })
+}
+
+export function switchActiveProfile(profile: TrainerProfile): Promise<AuthSession> {
+  return apiRequest<AuthSession>('/me/active-profile', {
+    method: 'PATCH',
+    body: { profile },
+  })
 }

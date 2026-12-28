@@ -9,6 +9,7 @@ export interface AuthUserSummary {
   role: Role
   trainerProfiles: TrainerProfile[]
   activeProfile?: TrainerProfile | null
+  permissions: string[]
   avatarUrl?: string | null
   clientId?: string | null
   employeeId?: string | null

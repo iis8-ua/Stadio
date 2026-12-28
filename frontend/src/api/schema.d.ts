@@ -2665,6 +2665,8 @@ export interface components {
             employeeId?: string | null;
             trainerProfiles?: components["schemas"]["TrainerProfile"][];
             activeProfile?: components["schemas"]["TrainerProfile"];
+
+            permissions?: string[];
             emailVerified?: boolean;
             twoFactorEnabled?: boolean;
 

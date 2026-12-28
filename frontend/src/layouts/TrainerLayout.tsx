@@ -17,6 +17,7 @@ import { LayoutShell } from './LayoutShell'
 import type { NavItem } from '../components/Sidebar'
 import { trainerProfileLabel, useAuth } from '../features/auth/authContext'
 import { TRAINER_PROFILE_SHORT_LABELS } from '../features/trainer/trainerProfiles'
+import { useToast } from '../hooks/useToast'
 import type { TrainerProfile } from '../types'
 import { initialsForName } from '../utils/user'
 
@@ -68,6 +69,7 @@ const navItems: NavItem[] = [
 
 export function TrainerLayout() {
   const { user, trainerProfile, trainerProfiles, setTrainerProfile } = useAuth()
+  const { notify } = useToast()
   const name = user?.name ?? 'Entrenador'
 
   const profileSwitch =
@@ -79,7 +81,13 @@ export function TrainerLayout() {
         <select
           value={trainerProfile ?? trainerProfiles[0]}
           onChange={(event) => {
-            void setTrainerProfile(event.target.value as TrainerProfile)
+            const profile = event.target.value as TrainerProfile
+            const select = event.currentTarget
+            const previous = trainerProfile ?? trainerProfiles[0] ?? null
+            Promise.resolve(setTrainerProfile(profile)).catch(() => {
+              select.value = previous ?? ''
+              notify('No se ha podido cambiar el perfil activo.', 'error')
+            })
           }}
           className="max-w-[5.5rem] bg-transparent text-[11px] font-semibold text-stadio-black focus:outline-none dark:text-white sm:max-w-[7rem] sm:text-xs"
           aria-label="Cambiar de rol"

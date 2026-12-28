@@ -237,13 +237,13 @@ description: "Task list for STADIO authentication, accounts and permissions"
 
 ### Tests for User Story 9
 
-- [ ] T062 [P] [US9] Escribir `backend/tests/Feature/Auth/BearerTokenTest.php` cubriendo `POST /auth/token` 201, `TokenLoginRequest` (422, `deviceName`), ability `api:access`, caducidad 30 días, rate limit 429, uso en `GET /me`, logout revoca, token caducado/revocado 401 y desafío 2FA con contexto token.
-- [ ] T063 [P] [US9] Escribir `frontend/src/features/auth/sessionPersistence.test.tsx` comprobando que la sesión web solo usa cookie/GET `/me`, no lee/escribe tokens Bearer ni datos de dominio en `localStorage` y mantiene únicamente la preferencia visual de tema.
+- [X] T062 [P] [US9] Escribir `backend/tests/Feature/Auth/BearerTokenTest.php` cubriendo `POST /auth/token` 201, `TokenLoginRequest` (422, `deviceName`), ability `api:access`, caducidad 30 días, rate limit 429, uso en `GET /me`, logout revoca, token caducado/revocado 401 y desafío 2FA con contexto token.
+- [X] T063 [P] [US9] Escribir `frontend/src/features/auth/sessionPersistence.test.tsx` comprobando que la sesión web solo usa cookie/GET `/me`, no lee/escribe tokens Bearer ni datos de dominio en `localStorage` y mantiene únicamente la preferencia visual de tema.
 
 ### Implementation for User Story 9
 
-- [ ] T064 [US9] Implementar `POST /auth/token` en `backend/app/Http/Controllers/Api/Auth/AuthController.php` y `AuthService.php` con `TokenLoginRequest`, `deviceName`, rate limiting, token Sanctum de ability mínima y caducidad configurada; integrar contexto token en `TwoFactorService`/`verify`, auditoría y revocación en logout; actualizar `backend/config/sanctum.php`.
-- [ ] T065 [US9] Revisar y ajustar `frontend/src/api/client.ts` y `frontend/src/features/auth/AuthProvider.tsx` para garantizar que la web nunca almacena/lee Bearer tokens, mantiene cookie de sesión con CSRF y maneja 401/419 según contrato; actualizar pruebas si procede.
+- [X] T064 [US9] Implementar `POST /auth/token` en `backend/app/Http/Controllers/Api/Auth/AuthController.php` y `AuthService.php` con `TokenLoginRequest`, `deviceName`, rate limiting, token Sanctum de ability mínima y caducidad configurada; integrar contexto token en `TwoFactorService`/`verify`, auditoría y revocación en logout; actualizar `backend/config/sanctum.php`.
+- [X] T065 [US9] Revisar y ajustar `frontend/src/api/client.ts` y `frontend/src/features/auth/AuthProvider.tsx` para garantizar que la web nunca almacena/lee Bearer tokens, mantiene cookie de sesión con CSRF y maneja 401/419 según contrato; actualizar pruebas si procede.
 
 **Checkpoint**: Backend Bearer listo para spec 020 y web sin tokens almacenados.
 
